@@ -4401,7 +4401,7 @@ function arenaGameLaunch(deckId, gameFile, opts) {
       '<span id="arenaGameXcNote" style="font-family:Orbitron,monospace;font-size:0.55rem;color:#ffd740"></span>' +
       '<button class="btn-arena btn-arena-red" style="font-size:0.55rem;padding:6px 14px" onclick="arenaGameClose()">✕ CLOSE</button>' +
     '</div>' +
-    '<iframe id="arenaGameFrame" src="' + (gameFile || 'games/quiz-card-duel.html') + ((opts && opts.dev && /nexus-frontiers/.test(gameFile || '')) ? '?dev=1' : '') + '" style="flex:1;border:none;width:100%"></iframe>';
+    '<iframe id="arenaGameFrame" allow="gamepad; fullscreen; autoplay" src="' + (gameFile || 'games/quiz-card-duel.html') + ((opts && opts.dev && /nexus-frontiers/.test(gameFile || '')) ? '?dev=1' : '') + '" style="flex:1;border:none;width:100%"></iframe>';
   document.body.appendChild(ov);
   arenaGame.frame = document.getElementById('arenaGameFrame');
   SFX.click();
@@ -13371,5 +13371,7 @@ body.pflx-in-iframe [class*="login"]:not([data-pflx-keep]) { display: none !impo
   setTimeout(tick, 1200);
 })();
 </script>
+<!-- PFLX game controllers (PS5, Backbone, Xbox): d-pad/stick moves a highlight, ✕/A selects, ○/B goes back -->
+<script src="/vendor/pflx-gamepad.js" defer></script>
 </body>
 </html>

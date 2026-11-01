@@ -69,7 +69,7 @@
   #padM .row { grid-column:1/-1; display:flex; gap:.6em; justify-content:flex-end; }
   #joy { position:absolute; left:3%; bottom:6%; width:16%; aspect-ratio:1; border-radius:50%; border:2px solid rgba(0,229,255,.35); background:rgba(0,229,255,.06); display:none; pointer-events:auto; }
   #joy i { position:absolute; left:50%; top:50%; width:42%; height:42%; margin:-21% 0 0 -21%; border-radius:50%; background:rgba(0,229,255,.35); border:1px solid #00e5ff; }
-  body.touch #joy { display:block; } body.touch #exitBtn { bottom:auto; top:2%; left:auto; right:1.5%; } body.touch #hudR { top:14%; }
+  body.touch #joy { display:block; } body.gp.touch #joy { display:none; } body.touch #exitBtn { bottom:auto; top:2%; left:auto; right:1.5%; } body.touch #hudR { top:14%; }
   /* menus / panels */
   .panel { margin:auto; background:rgba(4,8,22,.94); border:1px solid rgba(0,229,255,.4); border-radius:1em; padding:1.4em 1.8em; box-shadow:0 0 3em rgba(0,160,255,.2); }
   #menu { background:radial-gradient(ellipse at 50% 0, rgba(20,10,60,.55), rgba(2,4,10,.96) 70%); flex-direction:column; align-items:center; justify-content:center; text-align:center; }
@@ -1680,6 +1680,64 @@ let joy = { x: 0, y: 0, id: null };
 })();
 $('useBtn').onclick = function () { useTerminal(); }; $('pzClose').onclick = function () { closePuzzle(); };
 
+// ── v0.10 game controllers (Ennis, 2 Nov): PS5 DualSense, Backbone, Xbox and other standard pads via pflx-gamepad.js.
+// In the field the stick moves the Evo and the buttons are the moves; on every other screen (LINK questions, boss cards,
+// puzzles, shop, lobby, loadout) the stick/d-pad moves a highlight and ✕/A selects, ○/B goes back. Fire stays automatic.
+const GP = { map: { a: 'dash', x: 'melee', r2: 'melee', b: 'special', l2: 'special', y: 'link', r1: 'hack', l1: 'shop', start: 'shop' }, owns: false, vit: null };
+const GP_HINT = { clawBtn: 'x', dashBtn: 'a', surgeBtn: 'b', shopBtn: 'l1', useBtn: 'r1', linkBtn: 'y' };
+function gpField() { return S.role !== 'host' && S.mode === 'play' && !S.quizOpen && !S.shopOpen && !S.puzOpen && !S.rg && !S.ending && !!S.p && !S.p.down; }
+function kh(k) { // keyboard hint or the controller button, e.g. kh('q') -> '[Q]' or '[△]'
+  const m = { q: 'y', c: 'x', e: 'r1', f: 'b', b: 'l1', ' ': 'a' };
+  return '[' + (window.PFLXPad && PFLXPad.connected && m[k] ? PFLXPad.glyph(m[k]) : (k === ' ' ? 'SPACE' : k.toUpperCase())) + ']';
+}
+function gpHints() {
+  Object.keys(GP_HINT).forEach(function (id) { const s = $(id) && $(id).querySelector('small'); if (!s) return; if (!s.dataset.k) s.dataset.k = s.textContent; s.textContent = window.PFLXPad && PFLXPad.connected ? '[' + PFLXPad.glyph(GP_HINT[id]) + ']' : s.dataset.k; });
+  const w = $('ammoWarn'); if (w) w.textContent = 'OUT OF AMMO — LINK ' + kh('q') + ' TO RELOAD';
+  document.body.classList.toggle('gp', !!(window.PFLXPad && PFLXPad.connected));
+}
+function gpButton(n) {
+  SFX.unlock && SFX.unlock();
+  if (S.role === 'host') return;
+  if (S.mode === 'cut') { if (n === 'a') cutAdvance(false); else if (n === 'b' || n === 'start') cutAdvance(true); return; }
+  if (!gpField()) return; // menus are handled by PFLXPad's highlight navigation
+  const act = GP.map[n]; if (!act) return;
+  if (act === 'melee') melee(); else if (act === 'dash') { dash(); PFLXPad.rumble(.1, .3, 60); }
+  else if (act === 'special') surge(); else if (act === 'link') openQuiz('field'); else if (act === 'hack') useTerminal();
+  else if (act === 'shop') openShop();
+}
+function gpLoop() {
+  requestAnimationFrame(gpLoop);
+  const P = window.PFLXPad; if (!P || !P.connected) { if (GP.owns) { joy.x = joy.y = 0; GP.owns = false; } return; }
+  if (gpField()) {
+    const s = P.stick();
+    let x = s.x + (P.held('right') ? 1 : 0) - (P.held('left') ? 1 : 0), y = s.y + (P.held('down') ? 1 : 0) - (P.held('up') ? 1 : 0);
+    const m = Math.hypot(x, y); if (m > 1) { x /= m; y /= m; }
+    const phone = typeof PAD !== 'undefined' && PAD.ok && performance.now() - PAD.joyAt < 300;
+    if (joy.id == null && !phone) { if (m > .05) { joy.x = x; joy.y = y; GP.owns = true; } else if (GP.owns) { joy.x = joy.y = 0; GP.owns = false; } }
+  } else if (GP.owns) { joy.x = joy.y = 0; GP.owns = false; }
+  // rumble when your Evo takes damage; a long one when it goes down
+  const p = S.p; if (p && S.mode !== 'lobby') {
+    const v = p.vit;
+    if (GP.vit != null && v < GP.vit - .5) { const hit = Math.min(1, (GP.vit - v) / Math.max(20, (p.maxVit || 100) * .25)); if (v <= 0 || p.down) P.rumble(1, 1, 650); else P.rumble(.35 + hit * .6, .5, 120 + hit * 160); }
+    GP.vit = v;
+  } else GP.vit = null;
+}
+(function gpInit() {
+  function ready() {
+    const P = window.PFLXPad; if (!P) return;
+    P.quiet = true; // the game shows its own toast
+    P.extraSelector = '.qo, .card:not(.off), .wire, .pad, #qClose';
+    P.menuWhen = function () { return !gpField() && S.mode !== 'cut' && S.mode !== 'blocked'; };
+    P.on('down', gpButton);
+    P.on('connect', function (fam) { gpHints(); toast('🎮 ' + (fam === 'ps' ? 'PlayStation controller' : /backbone/i.test(P.name) ? 'Backbone' : 'Controller') + ' connected — stick moves, ' + P.glyph('a') + ' dash · ' + P.glyph('x') + ' claw · ' + P.glyph('b') + ' special · ' + P.glyph('y') + ' LINK'); });
+    P.on('disconnect', function () { gpHints(); toast('🎮 Controller disconnected'); });
+    if (P.connected) gpHints();
+    requestAnimationFrame(gpLoop);
+  }
+  if (window.PFLXPad) return ready();
+  const sc = document.createElement('script'); sc.src = new URL('../vendor/pflx-gamepad.js', location.href).href; sc.onload = ready; document.head.appendChild(sc);
+})();
+
 // ── v0.9 low-ammo alert: at 25% or less, the screen tells the player to go answer LINK questions
 function ammoAlert(p, fill, sl) {
   const live = S.mode === 'play' && !p.down && !S.quizOpen && !S.shopOpen && !S.puzOpen && !S.rg && !S.ending;
@@ -1692,8 +1750,8 @@ function ammoAlert(p, fill, sl) {
   if (lvl) {
     $('aaT').textContent = lvl === 2 ? 'OUT OF AMMO' : 'AMMO LOW — ' + sl + ' SHOT' + (sl === 1 ? '' : 'S') + ' LEFT';
     const wait = lk || lcd;
-    $('aaS').textContent = wait ? 'LINK opens in ' + wait + ' s — CLAW [C] up close until then' : 'Answer LINK questions now to reload your Evo';
-    const b = $('aaBtn'); b.disabled = !!wait; b.textContent = wait ? 'LINK IN ' + wait + 's' : 'RELOAD: LINK [Q]';
+    $('aaS').textContent = wait ? 'LINK opens in ' + wait + ' s — CLAW ' + kh('c') + ' up close until then' : 'Answer LINK questions now to reload your Evo';
+    const b = $('aaBtn'); b.disabled = !!wait; b.textContent = wait ? 'LINK IN ' + wait + 's' : 'RELOAD: LINK ' + kh('q');
     const now = performance.now();
     if (lvl !== S.aaLvl) { S.aaLvl = lvl; S.aaBeep = now; padAmmoBuzz(lvl); }
     else if (lvl === 2 && !wait && now - (S.aaBeep || 0) > 4500) { S.aaBeep = now; SFX.play('low', 60, .7); }
@@ -1725,7 +1783,7 @@ function openQuiz(ctxName, cb) {
   if (S.quizOpen || (S.rg && ctxName === 'field')) return;
   if (linkLocked()) { toast('BREACH — LINK locked for ' + linkLocked() + ' s'); SFX.play('empty'); return; }
   if (ctxName === 'field') {
-    if (S.meter.isFull()) { toast('Ammo is full — use your special (F)'); return; }
+    if (S.meter.isFull()) { toast('Ammo is full — use your special ' + kh('f')); return; }
     if (linkCdLeft() > 0) { toast('LINK recharging: ' + linkCdLeft() + ' s — fight up close with melee!'); SFX.play('empty'); return; }
     netAct({ k: 'turbo' }); // a Turbo Reload in the loadout powers this LINK round
     S.sprint = new L.Sprint(S.meter, (S.cfg.linkSec || L.SPRINT_SEC) + (has('linkext') ? L.tierFx('linkext', L.bestTier(S.eq.list, 'linkext')).v : 0)); S.sprintEnding = false;
@@ -2060,7 +2118,7 @@ function playEv(ev) {
     case 'banner': banner(ev.t); break;
     case 'shake': shake(ev.n); break;
     case 'sfx': SFX.play(ev.s, ev.q ? 70 : 40); break;
-    case 'ammo': if (ev.e === 0) { SFX.play('empty'); toast('OUT OF AMMO — LINK [Q] to reload'); } else { SFX.play('low'); toast('LOW AMMO'); } break;
+    case 'ammo': if (ev.e === 0) { SFX.play('empty'); toast('OUT OF AMMO — LINK ' + kh('q') + ' to reload'); } else { SFX.play('low'); toast('LOW AMMO'); } break;
     case 'breach': S.linkLock = performance.now() + (ev.lock || 6) * 1000; S.wrongLocal = 0; SFX.play('breach'); banner('BATTLE ARENA BREACH');
       toast('3 wrong answers in a row: LINK locked ' + (ev.lock || 6) + ' s' + (ev.fine ? ' · −' + ev.fine + ' XC from the team bank' : ''));
       document.body.classList.remove('breach'); void document.body.offsetWidth; document.body.classList.add('breach'); setTimeout(function () { document.body.classList.remove('breach'); }, 1900);
@@ -2287,7 +2345,7 @@ function dash() {
 function dashRecharge(p) { return (p.boost && p.boost.overdrive > 0 && p.studio === 'innov8') ? .25 : 1.1; }
 function surge() { // v0.6: the studio's SPECIAL move (one charge = a fifth of the ammo bar)
   const p = S.p; if (!p || S.mode !== 'play' || S.quizOpen || S.shopOpen || S.rg || p.down || (p.spCd || 0) > 0) return;
-  if (!S.quiz.spend(1)) { toast('No charge — LINK (Q) to reload'); SFX.play('empty'); return; }
+  if (!S.quiz.spend(1)) { toast('No charge — LINK ' + kh('q') + ' to reload'); SFX.play('empty'); return; }
   p.charge = S.quiz.charge; p.spCd = 1.2; renderHud();
   const a = { k: 'surge' }; if (p.studio === 'innov8') Object.assign(a, blinkLocal(p));
   netAct(a); showCutin(p, kitOf(p).special.name, true);
@@ -3244,7 +3302,7 @@ function puzzleHint() {
   if (pz.sab) return '⚠ SABOTAGE ' + Math.max(0, Math.ceil(pz.sab.t)) + 's — fix both emergency terminals';
   if (!a) return ''; const v = pz.terms.filter(function (t) { return t.type === 'vault' && t.room === a.idx && !t.solved; })[0];
   if (v) { const have = pz.shards.filter(function (x) { return x.vault === v.id && x.got; }).length; return 'VAULT: shards ' + have + '/3 · code ' + (pz.vd[v.id] || '___').split('').join(' '); }
-  const tt = pz.terms.filter(function (t) { return !t.sab && t.room === a.idx && !t.solved; })[0]; return tt ? 'Terminal online — hack it [E] for ammo' : '';
+  const tt = pz.terms.filter(function (t) { return !t.sab && t.room === a.idx && !t.solved; })[0]; return tt ? 'Terminal online — hack it ' + kh('e') + ' for ammo' : '';
 }
 function drawPuzzles() {
   const pz = S.pz; if (!pz) return; const t = S.t;
@@ -3258,7 +3316,7 @@ function drawPuzzles() {
     ctx.restore();
     const near = S.p && Math.hypot(S.p.x - tm.x, S.p.y - tm.y) < 42;
     ctx.fillStyle = col; ctx.font = '800 9px Orbitron, sans-serif'; ctx.textAlign = 'center';
-    ctx.fillText(tm.solved ? (tm.type === 'vault' ? 'VAULT OPEN' : 'ONLINE') : (tm.sab ? 'EMERGENCY' : tm.type === 'vault' ? 'VAULT ' + (S.pz.vd[tm.id] || '___').split('').join(' ') : tm.type === 'signal' ? 'SIGNAL LOCK' : 'WIRING') + (near && !tm.solved ? ' · [E]' : ''), tm.x, tm.y - 30);
+    ctx.fillText(tm.solved ? (tm.type === 'vault' ? 'VAULT OPEN' : 'ONLINE') : (tm.sab ? 'EMERGENCY' : tm.type === 'vault' ? 'VAULT ' + (S.pz.vd[tm.id] || '___').split('').join(' ') : tm.type === 'signal' ? 'SIGNAL LOCK' : 'WIRING') + (near && !tm.solved ? ' · ' + kh('e') : ''), tm.x, tm.y - 30);
   });
 }
 
@@ -4177,7 +4235,7 @@ function padState() {
   else if (S.puzOpen) { o.c = 'puz'; o.pt = S.puzOpen.type; o.ti = $('pzT').textContent; o.msg = $('pzMsg').textContent; o.code = $('pzCode') ? $('pzCode').textContent : ''; o.it = padPzEls().map(function (el) { return [el.closest('.wcol.r') ? 1 : 0, el.dataset.c || el.style.background || '', el.dataset.k || '', (el.classList.contains('sel') ? 's' : '') + (el.classList.contains('done') ? 'd' : '') + (el.classList.contains('lit') ? 'l' : '')]; }); }
   else if (S.shopOpen) o.c = 'shop';
   else if (S.mode === 'boss') { o.c = 'boss'; o.turn = bossState.turn === 'players' && !S.bossBusy && (bossState.acted || []).indexOf(S.me) < 0; o.cards = ['strike', 'surge', 'guard', 'super'].map(function (id) { const mv = L.BOSS_MOVES[id]; const nm = id === 'super' && p ? L.superFor(p.studio, p.branch, p.lvl).name : (mv ? mv.name : id); const ok = id === 'super' ? (p && (p.superE | 0) >= L.SUPER_COST) : !(mv && mv.cost > S.quiz.charge); return [nm, ok ? 1 : 0]; }); o.e = p ? p.superE | 0 : 0; }
-  else if (S.mode === 'play') { o.c = 'field'; o.al = S.aaLvl | 0; o.h = !!nearTerminal(); o.hl = $('useBtn').textContent.replace(/\s*\[E\]\s*$/, ''); o.ob = S.obj ? S.obj.t : ''; }
+  else if (S.mode === 'play') { o.c = 'field'; o.al = S.aaLvl | 0; o.h = !!nearTerminal(); o.hl = $('useBtn').textContent.replace(/\s*\[[^\]]*\]\s*$/, ''); o.ob = S.obj ? S.obj.t : ''; }
   else { o.c = 'wait'; o.w = S.mode === 'end' ? 'Round over — look at the big screen' : S.mode === 'lobby' ? 'In the squad lobby — get ready' : S.mode === 'loadout' ? 'Pick your loadout on the big screen' : 'Waiting for the round to start'; }
   return o;
 }
