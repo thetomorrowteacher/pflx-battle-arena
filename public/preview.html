@@ -1388,6 +1388,75 @@ nav .avatar-sub{font-size:9px;color:#666}
   .ann-row { display:flex; align-items:center; gap:8px; flex-wrap:wrap; margin-top:10px; }
   .ann-row .ann-k { font-family:Orbitron,monospace; font-size:0.52rem; letter-spacing:0.12em; color:#8a9ab8; }
 </style>
+<style id="ba-design-v2">
+/* Battle Arena design upgrade (Ennis, 16 Dec: "Battle Arena ... need design improvements and upgrades").
+   Same HUD language as the new PFLX Home Base: LED rules, corner brackets, lit bays, sheen on hover.
+   Colours come from --pflx-cyan, which the PFLX Reality Warp skin receiver repaints. */
+:root { --ba-led: var(--pflx-cyan, #00e5ff); }
+
+/* top bar: breathing room, no clipped avatar, LED underline */
+nav { border-bottom: 1px solid color-mix(in srgb, var(--ba-led) 22%, transparent) !important; box-shadow: 0 1px 0 rgba(0,0,0,.4), 0 10px 30px -18px var(--ba-led); }
+nav .inner { gap: 18px; }
+nav .links { gap: 4px !important; flex-wrap: nowrap; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+nav .links a { position: relative; padding: 8px 12px !important; border-radius: 8px; white-space: nowrap; }
+nav .links a.active::after { content: ''; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--ba-led); box-shadow: 0 0 10px var(--ba-led); }
+nav .links a:hover { background: color-mix(in srgb, var(--ba-led) 8%, transparent); }
+nav .player-info { gap: 10px !important; flex-shrink: 0; }
+nav .avatar { flex-shrink: 0; overflow: hidden; }
+@media (max-width: 1480px) { nav .logo-text p { display: none; } nav .links a { padding: 8px 9px !important; } }
+@media (max-width: 1180px) { nav .avatar-wrap > div:last-child { display: none; } }
+
+/* hero: an arena stage under a spotlight */
+.home-hero { position: relative; padding-top: 8px; isolation: isolate; }
+.home-hero::before { content: ''; position: absolute; left: 50%; top: -40px; width: min(760px, 90vw); height: 380px; translate: -50% 0; z-index: -1; pointer-events: none;
+  background: conic-gradient(from 180deg at 50% 0%, transparent 160deg, color-mix(in srgb, var(--ba-led) 16%, transparent) 180deg, transparent 200deg);
+  filter: blur(6px); animation: baSpot 6s ease-in-out infinite; }
+@keyframes baSpot { 50% { opacity: .55; } }
+.home-hero::after { content: ''; position: absolute; left: 50%; top: 168px; width: 420px; height: 70px; translate: -50% 0; z-index: -1; border-radius: 50%; pointer-events: none;
+  border: 2px solid color-mix(in srgb, var(--ba-led) 55%, transparent); box-shadow: 0 0 30px color-mix(in srgb, var(--ba-led) 35%, transparent), inset 0 0 24px color-mix(in srgb, var(--ba-led) 25%, transparent);
+  animation: baFloor 3.2s ease-in-out infinite; }
+@keyframes baFloor { 50% { scale: 1.06; opacity: .6; } }
+.home-hero > img { animation: baHover 5s ease-in-out infinite; }
+@keyframes baHover { 50% { translate: 0 -6px; } }
+.home-hero h2 { display: flex; align-items: center; justify-content: center; gap: 18px; font-size: clamp(1.6rem, 3vw, 2.3rem) !important; letter-spacing: .14em !important; }
+.home-hero h2::before, .home-hero h2::after { content: ''; width: clamp(40px, 10vw, 140px); height: 2px; background: linear-gradient(90deg, transparent, var(--ba-led)); }
+.home-hero h2::after { transform: scaleX(-1); }
+.home-hero p { color: #9aa6c4 !important; font-size: 14px !important; }
+
+/* battle bays: the poster art sits framed at the top, text on a solid deck below */
+.cat-grid { gap: 22px !important; }
+.cat-card { --acc: var(--ba-led); min-height: 400px !important; padding: 0 !important; justify-content: flex-end !important; border: 1px solid color-mix(in srgb, var(--acc) 28%, transparent) !important; border-radius: 20px !important; background: #070b16 !important; }
+.cat-card[data-cat="esports"] { --acc: #ffb02e; }
+.cat-card[data-cat="side_quests"] { --acc: #a78bfa; }
+.cat-card[data-cat="live_play"] { --acc: #ff4d6d; }
+.cat-card .cat-art { inset: 0 0 auto 0 !important; aspect-ratio: 16 / 7; height: auto; opacity: .95 !important; background-size: cover !important; background-position: center !important; }
+.cat-card:hover .cat-art { opacity: 1 !important; transform: scale(1.05); }
+.cat-card .cat-art-fade { background: linear-gradient(180deg, transparent 0%, transparent 30%, #070b16 46%, #070b16 100%) !important; }
+.cat-card > div:not(.cat-art):not(.cat-art-fade) { padding: 0 26px; }
+.cat-card > div:has(> .cat-tag) { position: static !important; padding: 0 !important; }
+.cat-card .cat-tag { z-index: 4; top: 14px !important; right: 14px !important; backdrop-filter: blur(6px); background: rgba(5,8,16,.6); }
+.cat-card > div:last-child { padding-bottom: 24px !important; }
+.cat-card .cat-icon { font-size: 2.1rem !important; margin-bottom: 8px !important; filter: drop-shadow(0 0 14px var(--acc)) !important; }
+.cat-card .cat-name { color: #f2f6ff; }
+.cat-card .cat-desc { color: #a3aec9 !important; font-size: .76rem !important; min-height: 3.2em; }
+.cat-card .cat-arrow { display: inline-flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: 999px; font-family: 'Orbitron', monospace; font-size: .62rem; letter-spacing: .16em; text-transform: uppercase;
+  color: #05070f; background: var(--acc); box-shadow: 0 0 20px -4px var(--acc); transition: box-shadow .2s, gap .2s; }
+.cat-card:hover { transform: none !important; border-color: color-mix(in srgb, var(--acc) 75%, transparent) !important; box-shadow: 0 18px 50px -16px color-mix(in srgb, var(--acc) 60%, transparent) !important; }
+.cat-card:hover .cat-arrow { gap: 14px; box-shadow: 0 0 30px 0 var(--acc); }
+.cat-card::before, .cat-card::after { content: ''; position: absolute; width: 16px; height: 16px; z-index: 3; pointer-events: none; border: 2px solid var(--acc); opacity: .0; transition: opacity .2s; }
+.cat-card::before { top: 10px; left: 10px; border-right: 0; border-bottom: 0; border-radius: 6px 0 0 0; }
+.cat-card::after { bottom: 10px; right: 10px; border-left: 0; border-top: 0; border-radius: 0 0 6px 0; }
+.cat-card:hover::before, .cat-card:hover::after { opacity: .9; }
+.cat-card .cat-art-fade::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 35%, rgba(255,255,255,.09) 48%, transparent 60%) no-repeat; background-size: 250% 100%; background-position: 160% 0; }
+.cat-card:hover .cat-art-fade::after { animation: baSheen .9s ease-out; }
+@keyframes baSheen { to { background-position: -60% 0; } }
+
+/* game-mode cards inside Side Quests etc. get the same frame */
+.mode-card { border-radius: 16px !important; }
+.mode-card:hover { box-shadow: 0 14px 40px -16px color-mix(in srgb, var(--ba-led) 55%, transparent) !important; }
+
+@media (prefers-reduced-motion: reduce) { .home-hero::before, .home-hero::after, .home-hero > img, .cat-card:hover .cat-art-fade::after { animation: none !important; } }
+</style>
 </head>
 <body>
 
