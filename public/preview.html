@@ -1457,6 +1457,34 @@ nav .avatar { flex-shrink: 0; overflow: hidden; }
 
 @media (prefers-reduced-motion: reduce) { .home-hero::before, .home-hero::after, .home-hero > img, .cat-card:hover .cat-art-fade::after { animation: none !important; } }
 </style>
+<style id="ba-layout-v3">
+/* Battle Arena layout v3 (Ennis, 18 Dec: "Update the layout in Battle Arena as well").
+   Bays: cover art on top, text directly under it (no dead band in the middle), equal-height cards.
+   Hero: shorter on laptop screens and inside PFLX, so the battle bays show without scrolling. */
+.cat-grid { align-items: stretch; }
+.cat-card { min-height: 0 !important; justify-content: flex-start !important; overflow: hidden; }
+.cat-card .cat-art { position: relative !important; inset: auto !important; width: 100%; flex: none; aspect-ratio: 16 / 7; z-index: 0; }
+.cat-card .cat-art-fade { inset: 0 0 auto 0 !important; aspect-ratio: 16 / 7; height: auto;
+  background: linear-gradient(180deg, transparent 55%, #070b16 100%) !important; }
+.cat-card > div:has(> .cat-tag) { position: absolute !important; top: 0; right: 0; z-index: 4; }
+.cat-card > div:last-child { flex: 1; display: flex; flex-direction: column; padding: 18px 24px 22px !important; position: relative; z-index: 2; }
+.cat-card > div:last-child .cat-arrow { margin-top: auto !important; align-self: flex-start; }
+.cat-card > div:last-child .cat-desc { margin-bottom: 16px; }
+.cat-card:has(.cat-art) .cat-icon { display: none; }
+.cat-card .cat-name { font-size: 1.15rem !important; margin-bottom: 6px; }
+
+@media (max-height: 900px) {
+  .home-wrap { padding-top: 18px !important; }
+  .home-hero { margin-bottom: 24px !important; }
+  .home-hero > img { height: 118px !important; margin-bottom: 10px !important; }
+  .home-hero::after { top: 96px; width: 280px; height: 46px; }
+  .home-hero::before { height: 240px; }
+  .home-hero h2 { font-size: clamp(1.3rem, 2.4vw, 1.8rem) !important; }
+}
+@media (max-width: 900px) { .cat-grid { grid-template-columns: 1fr !important; } }
+/* leaderboard: smaller crest on short screens so the podium shows */
+@media (max-height: 900px) { .lb-hero > img { height: 64px !important; margin-bottom: 6px !important; } }
+</style>
 </head>
 <body>
 
@@ -7141,7 +7169,7 @@ function renderLeaderboard() {
     return `<div class="podium-slot">
       <div class="podium-avatar" style="border:2px solid ${borderGlows[i]};box-shadow:0 0 20px ${borderGlows[i]};background:linear-gradient(135deg,rgba(0,229,255,0.12),rgba(124,77,255,0.12))">${avatarHTML(p)}</div>
       <div class="name" style="${isMe?'color:#ffd740':''}">${p.brand} ${exoMini(p.id, 18)}</div>
-      <div class="pathway">${p.pathway}</div>
+      <div class="pathway">${p.pathway || ''}</div>
       <div class="ap">${p.stats.ap.toLocaleString()} AP</div>
       <div class="podium-bar" style="height:${heights[i]}px;background:linear-gradient(to top,${colors[i]}33,${colors[i]}08);border:1px solid ${colors[i]}44;border-bottom:none">${medals[i]}</div>
     </div>`;
