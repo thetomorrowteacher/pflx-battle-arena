@@ -13552,5 +13552,138 @@ body.pflx-in-iframe [class*="login"]:not([data-pflx-keep]) { display: none !impo
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
+<!-- v320 UX round 2: in-HUD dialogs in place of the browser's alert / confirm / prompt -->
+<style id="pflx-dialogs-v320">
+#pflx-dlg-root { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center; padding: 20px; background: rgba(2, 6, 14, 0.62); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity .16s ease; }
+#pflx-dlg-root.on { opacity: 1; }
+#pflx-dlg-root .pflx-dlg { width: min(440px, 100%); max-height: calc(100vh - 40px); overflow: auto; background: linear-gradient(180deg, rgba(10, 18, 36, 0.97), rgba(6, 11, 24, 0.98)); border: 1px solid color-mix(in srgb, var(--cyan, #00f0ff) 38%, transparent); border-radius: 14px; box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 18px 60px rgba(0,0,0,.6), 0 0 28px color-mix(in srgb, var(--cyan, #00f0ff) 16%, transparent); padding: 20px 20px 16px; color: #e0e6ff; transform: translateY(8px) scale(.98); transition: transform .16s ease; font-family: 'Rajdhani', 'Inter', sans-serif; }
+#pflx-dlg-root.on .pflx-dlg { transform: none; }
+#pflx-dlg-root .pflx-dlg.danger { border-color: rgba(255, 90, 110, 0.55); box-shadow: 0 0 0 1px rgba(0,0,0,.4), 0 18px 60px rgba(0,0,0,.6), 0 0 28px rgba(255, 60, 90, 0.18); }
+#pflx-dlg-root .pflx-dlg-k { font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--cyan, #00f0ff); margin-bottom: 10px; }
+#pflx-dlg-root .danger .pflx-dlg-k { color: #ff6b81; }
+#pflx-dlg-root .pflx-dlg-m { font-size: 16px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; margin: 0 0 16px; }
+#pflx-dlg-root label.pflx-dlg-l { display: block; font-family: 'Orbitron', sans-serif; font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; color: #8a92b0; margin: -4px 0 6px; }
+#pflx-dlg-root .pflx-dlg-i { width: 100%; box-sizing: border-box; background: rgba(4, 10, 22, 0.9); border: 1px solid color-mix(in srgb, var(--cyan, #00f0ff) 30%, transparent); border-radius: 8px; color: #fff; font: 500 16px 'Rajdhani', 'Inter', sans-serif; padding: 10px 12px; margin-bottom: 16px; outline: none; }
+#pflx-dlg-root .pflx-dlg-i:focus { border-color: var(--cyan, #00f0ff); box-shadow: 0 0 0 3px color-mix(in srgb, var(--cyan, #00f0ff) 18%, transparent); }
+#pflx-dlg-root .pflx-dlg-b { display: flex; gap: 10px; justify-content: flex-end; flex-wrap: wrap; }
+#pflx-dlg-root .pflx-dlg-b button { min-height: 40px; min-width: 96px; padding: 8px 16px; border-radius: 9px; font: 700 12px 'Orbitron', sans-serif; letter-spacing: 1.2px; text-transform: uppercase; cursor: pointer; border: 1px solid rgba(255,255,255,0.16); background: rgba(255,255,255,0.05); color: #c8d0e8; }
+#pflx-dlg-root .pflx-dlg-b button:hover { color: #fff; border-color: rgba(255,255,255,0.32); }
+#pflx-dlg-root .pflx-dlg-b button.go { background: color-mix(in srgb, var(--cyan, #00f0ff) 22%, transparent); border-color: color-mix(in srgb, var(--cyan, #00f0ff) 60%, transparent); color: #fff; }
+#pflx-dlg-root .danger .pflx-dlg-b button.go { background: rgba(255, 60, 90, 0.22); border-color: rgba(255, 90, 110, 0.7); }
+@media (max-width: 480px) { #pflx-dlg-root { align-items: flex-end; } #pflx-dlg-root .pflx-dlg-b button { flex: 1; } }
+</style>
+<script id="pflx-dialogs-v320-js">
+(function () {
+  'use strict';
+  if (window.__pflxDialogs) return; window.__pflxDialogs = true;
+  var nAlert = window.alert.bind(window), nConfirm = window.confirm.bind(window), nPrompt = window.prompt.bind(window);
+  // The click that is running right now (set in the capture phase, cleared after this task).
+  var cur = null;
+  window.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target.closest('button, a, [role=button], [onclick], .pflx-dlg-trigger') || e.target : e.target;
+    cur = { el: t }; setTimeout(function () { cur = null; }, 0);
+  }, true);
+  // Answers from the HUD dialog, replayed when the same click runs again.
+  var replay = null;   // { el, answers: {kind|msg: value}, at }
+  var opened = false;  // a new dialog opened during the current replay
+  var queue = [], showing = false;
+
+  var DANGER = /\b(delete|remove|kick|revoke|clear|reset|wipe|end|cancel|deny|reject|discard|overwrite|undo|leave|ban|block|unpublish|archive)\b/i;
+  var VERBS = /^(delete|remove|kick|revoke|clear|reset|approve|deny|reject|start|post|send|end|merge|convert|generate|restore|enforce|undo|publish|unpublish|archive|leave|join|import|export|save|apply|replace|create|duplicate|copy|move|switch|launch|award|grant|close|open|sign out|log out)\b/i;
+  function verb(msg, kind) {
+    var m = String(msg || '').trim().replace(/^[^A-Za-z]+/, '').match(VERBS);
+    if (m) { var v = m[1]; return v.charAt(0).toUpperCase() + v.slice(1).toLowerCase(); }
+    return kind === 'prompt' ? 'Save' : 'Confirm';
+  }
+  function trigger(el) { return !!el && el.nodeType === 1 && !/^(INPUT|SELECT|TEXTAREA|OPTION|LABEL)$/.test(el.tagName); }
+
+  function show(d) { queue.push(d); if (!showing) next(); }
+  function next() {
+    var d = queue.shift(); if (!d) { showing = false; return; }
+    showing = true;
+    var last = document.activeElement;
+    var root = document.createElement('div'); root.id = 'pflx-dlg-root';
+    var box = document.createElement('div'); box.className = 'pflx-dlg pflx-win' + (d.danger ? ' danger' : '');
+    box.setAttribute('role', d.kind === 'alert' ? 'alertdialog' : 'dialog'); box.setAttribute('aria-modal', 'true');
+    var k = document.createElement('div'); k.className = 'pflx-dlg-k'; k.textContent = d.kind === 'alert' ? 'PFLX' : (d.danger ? 'Please confirm' : (d.kind === 'prompt' ? 'Input needed' : 'Confirm'));
+    var m = document.createElement('p'); m.className = 'pflx-dlg-m'; m.id = 'pflx-dlg-msg'; m.textContent = d.msg;
+    box.setAttribute('aria-labelledby', 'pflx-dlg-msg');
+    box.appendChild(k); box.appendChild(m);
+    var inp = null;
+    if (d.kind === 'prompt') {
+      var l = document.createElement('label'); l.className = 'pflx-dlg-l'; l.htmlFor = 'pflx-dlg-in'; l.textContent = 'Your answer';
+      inp = document.createElement('input'); inp.className = 'pflx-dlg-i'; inp.id = 'pflx-dlg-in'; inp.type = 'text'; inp.value = d.def == null ? '' : String(d.def); inp.autocomplete = 'off';
+      box.appendChild(l); box.appendChild(inp);
+    }
+    var bar = document.createElement('div'); bar.className = 'pflx-dlg-b';
+    var no = null;
+    if (d.kind !== 'alert') { no = document.createElement('button'); no.type = 'button'; no.textContent = 'Cancel'; bar.appendChild(no); }
+    var yes = document.createElement('button'); yes.type = 'button'; yes.className = 'go'; yes.textContent = d.kind === 'alert' ? 'Got it' : d.verb;
+    bar.appendChild(yes); box.appendChild(bar); root.appendChild(box);
+    document.body.appendChild(root);
+    requestAnimationFrame(function () { root.classList.add('on'); });
+    setTimeout(function () { (inp || (d.danger && no) || yes).focus(); if (inp) inp.select(); }, 30);
+    function done(ok) {
+      document.removeEventListener('keydown', key, true);
+      root.classList.remove('on'); setTimeout(function () { root.remove(); }, 170);
+      try { if (last && last.focus) last.focus(); } catch (e) {}
+      showing = false;
+      if (d.after) d.after(ok, inp ? inp.value : null);
+      setTimeout(next, 0);
+    }
+    function key(e) {
+      if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); done(false); }
+      else if (e.key === 'Enter' && (document.activeElement === inp || document.activeElement === yes || document.activeElement === document.body)) { e.preventDefault(); e.stopPropagation(); done(true); }
+      else if (e.key === 'Tab') { var f = [inp, no, yes].filter(Boolean), i = f.indexOf(document.activeElement); e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus(); }
+    }
+    document.addEventListener('keydown', key, true);
+    yes.addEventListener('click', function (e) { e.stopPropagation(); done(true); });
+    if (no) no.addEventListener('click', function (e) { e.stopPropagation(); done(false); });
+    root.addEventListener('click', function (e) { if (e.target === root && d.kind === 'alert') done(true); });
+  }
+
+  // Run the same click again with the answers given so far.
+  function rerun(el, key, value) {
+    if (!replay || replay.el !== el) replay = { el: el, answers: {} };
+    replay.answers[key] = value; replay.at = Date.now();
+    if (!el.isConnected && !el.hasAttribute('onclick')) {
+      replay.loose = true;  // the button went away: the next identical question passes
+      return;
+    }
+    opened = false;
+    try { el.click(); } catch (e) { console.warn('[pflx dialogs] replay failed', e); }
+    if (!opened) replay = null;
+  }
+  function fromReplay(key) {
+    if (!replay || Date.now() - replay.at > 60000) return undefined;
+    if (!replay.loose && !(cur && cur.el === replay.el)) return undefined;
+    if (!Object.prototype.hasOwnProperty.call(replay.answers, key)) return undefined;
+    var v = replay.answers[key]; if (replay.loose) replay = null; return v;
+  }
+
+  window.alert = function (msg) {
+    try { show({ kind: 'alert', msg: msg == null ? '' : String(msg) }); } catch (e) { nAlert(msg); }
+  };
+  window.confirm = function (msg) {
+    msg = msg == null ? '' : String(msg);
+    var r = fromReplay('c|' + msg); if (r !== undefined) return r;
+    var el = cur && cur.el;
+    if (!trigger(el) || !document.body) return nConfirm(msg);   // not from a tap on a button: keep the browser box
+    opened = true;
+    show({ kind: 'confirm', msg: msg, danger: DANGER.test(msg), verb: verb(msg, 'confirm'), after: function (ok) { if (ok) rerun(el, 'c|' + msg, true); else replay = null; } });
+    return false;
+  };
+  window.prompt = function (msg, def) {
+    msg = msg == null ? '' : String(msg);
+    var r = fromReplay('p|' + msg); if (r !== undefined) return r;
+    var el = cur && cur.el;
+    if (!trigger(el) || !document.body) return nPrompt(msg, def);
+    opened = true;
+    show({ kind: 'prompt', msg: msg, def: def, danger: false, verb: verb(msg, 'prompt'), after: function (ok, v) { if (ok) rerun(el, 'p|' + msg, v); else replay = null; } });
+    return null;
+  };
+  window.pflxNativeDialogs = { alert: nAlert, confirm: nConfirm, prompt: nPrompt };
+})();
+</script>
 </body>
 </html>
