@@ -5772,7 +5772,7 @@ function renderNav() {
   const ri = getRankInfo(p.stats.ap);
   return `<nav><div class="inner">
     <div style="display:flex;align-items:center;gap:16px">
-      <button class="menu-btn ${state.panelOpen ? 'open' : ''}" id="menuBtn" onclick="togglePanel()">
+      <button class="menu-btn ${state.panelOpen ? 'open' : ''}" id="menuBtn" type="button" aria-label="Menu" aria-expanded="${state.panelOpen ? 'true' : 'false'}" onclick="togglePanel()">
         <span class="bar"></span><span class="bar"></span><span class="bar"></span>
       </button>
       <a class="logo" href="#" onclick="goHome()">
@@ -13685,5 +13685,10 @@ body.pflx-in-iframe [class*="login"]:not([data-pflx-keep]) { display: none !impo
   window.pflxNativeDialogs = { alert: nAlert, confirm: nConfirm, prompt: nPrompt };
 })();
 </script>
+<!-- v322 UX round 3: battle cards show their Enter button at rest (no blank space), so they read as clickable -->
+<style id="pflx-arena-v322">
+.cat-card .cat-arrow { opacity: 1 !important; }
+@media (hover: hover) { .cat-card .cat-arrow { opacity: .85 !important; } .cat-card:hover .cat-arrow, .cat-card:focus-visible .cat-arrow { opacity: 1 !important; } }
+</style>
 </body>
 </html>
