@@ -1,0 +1,1038 @@
+{
+ "v": 1,
+ "set": "neon-harbor",
+ "name": "Neon Harbor",
+ "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+ "packs": [
+  {
+   "id": "nh-beat_lab",
+   "set": "neon-harbor",
+   "mode": "beat_lab",
+   "studio": "sound",
+   "name": "Harbor Nights sound pack",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "The song so far: the city at night. Chords and the Harbor hook, then the full band, then the power cuts out on the last beat.",
+   "start": "song",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "song",
+     "kind": "audio",
+     "name": "The song so far (8 bars)",
+     "file": "song-so-far.mp3",
+     "main": true,
+     "start": true
+    },
+    {
+     "id": "stem-drums",
+     "kind": "audio",
+     "name": "Drums loop (100 BPM)",
+     "file": "stem-drums.mp3"
+    },
+    {
+     "id": "stem-bass",
+     "kind": "audio",
+     "name": "Bass loop (A minor)",
+     "file": "stem-bass.mp3"
+    },
+    {
+     "id": "stem-chords",
+     "kind": "audio",
+     "name": "Chords pad: Am F C G",
+     "file": "stem-chords.mp3"
+    },
+    {
+     "id": "stem-hook",
+     "kind": "audio",
+     "name": "The Harbor hook (5 notes)",
+     "file": "stem-hook.mp3"
+    },
+    {
+     "id": "sfx-power-down",
+     "kind": "audio",
+     "name": "Power-down sound",
+     "file": "sfx-power-down.mp3"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "lo-fi",
+    "orchestral",
+    "retro chiptune",
+    "junkanoo and Afrobeats",
+    "synthwave"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Make a 30 to 60 second track for the Neon Harbor Light Festival using the pack loops."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Make the next part of the song: the moment the lights come back on. Start where the song so far cuts out."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Remake the song so far as {style}. Same loops and the same hook, a brand new style."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Use at least 3 of the pack loops",
+     "Keep 100 BPM",
+     "Have a clear drop or change"
+    ],
+    "continue": [
+     "Pick up from where the song so far stops",
+     "The Harbor hook comes back at least once",
+     "Build from dark to bright"
+    ],
+    "remix": [
+     "Keep the Harbor hook recognisable",
+     "Sound clearly like {style}",
+     "Use at least 2 pack loops"
+    ]
+   }
+  },
+  {
+   "id": "nh-pixel_forge",
+   "set": "neon-harbor",
+   "mode": "pixel_forge",
+   "studio": "art",
+   "name": "Neon Harbor art kit",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "Panel 1: 9:14 PM. Every light in Neon Harbor goes out. Mira: \"Kai, the grid is gone. We have till sunrise.\"",
+   "start": "panel-1",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "panel-1",
+     "kind": "image",
+     "name": "Panel 1 of the comic",
+     "file": "panel-1.png",
+     "main": true,
+     "start": true
+    },
+    {
+     "id": "kai",
+     "kind": "image",
+     "name": "Kai (K-1), courier robot",
+     "file": "kai.png"
+    },
+    {
+     "id": "mira",
+     "kind": "image",
+     "name": "Mira, engineer",
+     "file": "mira.png"
+    },
+    {
+     "id": "icon-sun",
+     "kind": "image",
+     "name": "Sun icon",
+     "file": "icon-sun.png"
+    },
+    {
+     "id": "icon-wave",
+     "kind": "image",
+     "name": "Wave icon",
+     "file": "icon-wave.png"
+    },
+    {
+     "id": "icon-bolt",
+     "kind": "image",
+     "name": "Bolt icon",
+     "file": "icon-bolt.png"
+    },
+    {
+     "id": "icon-leaf",
+     "kind": "image",
+     "name": "Leaf icon",
+     "file": "icon-leaf.png"
+    },
+    {
+     "id": "harbor-skyline",
+     "kind": "image",
+     "name": "Harbor skyline at night",
+     "file": "harbor-skyline.png"
+    },
+    {
+     "id": "texture-hex",
+     "kind": "image",
+     "name": "Hex texture",
+     "file": "texture-hex.png"
+    },
+    {
+     "id": "logo",
+     "kind": "image",
+     "name": "Neon Harbor logo",
+     "file": "logo.png"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "comic ink",
+    "pixel art",
+    "watercolour",
+    "paper cut-out",
+    "anime"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Design a poster for the Neon Harbor Light Festival using the pack art and colours."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Draw panel 2 of the comic: what Kai and Mira do first to bring the light back."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Redraw Kai and Mira in a {style} style, using the pack as your reference."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Use the Neon Harbor colours only",
+     "Include Kai or Mira",
+     "The festival name is readable from far away"
+    ],
+    "continue": [
+     "Kai and Mira both appear",
+     "Add a caption or speech bubble",
+     "It follows on from panel 1"
+    ],
+    "remix": [
+     "Both characters are still recognisable",
+     "The whole piece is in {style} style",
+     "Keep one colour from the pack"
+    ]
+   }
+  },
+  {
+   "id": "nh-cut_room",
+   "set": "neon-harbor",
+   "mode": "cut_room",
+   "studio": "video",
+   "name": "Neon Harbor footage pack",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "Scene 1: the skyline is bright, then the lights go out building by building. Sunrise is coming.",
+   "start": "clip-blackout",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "clip-blackout",
+     "kind": "video",
+     "name": "Scene 1: the blackout",
+     "file": "clip-blackout.mp4",
+     "main": true,
+     "start": true
+    },
+    {
+     "id": "clip-skyline",
+     "kind": "video",
+     "name": "The skyline at night (pan)",
+     "file": "clip-skyline.mp4"
+    },
+    {
+     "id": "clip-sunrise",
+     "kind": "video",
+     "name": "Sunrise over the harbor",
+     "file": "clip-sunrise.mp4"
+    },
+    {
+     "id": "song",
+     "kind": "audio",
+     "name": "Music: Harbor Nights",
+     "file": "song-so-far.mp3"
+    },
+    {
+     "id": "stem-chords",
+     "kind": "audio",
+     "name": "Calm chords bed",
+     "file": "stem-chords.mp3"
+    },
+    {
+     "id": "logo",
+     "kind": "image",
+     "name": "Neon Harbor logo",
+     "file": "logo.png"
+    },
+    {
+     "id": "panel-1",
+     "kind": "image",
+     "name": "Story still: Kai and Mira",
+     "file": "panel-1.png"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "movie trailer",
+    "evening news report",
+    "silent film",
+    "spooky teaser",
+    "music video"
+   ],
+   "nexus": {
+    "template": {
+     "fresh": "reel",
+     "continue": "trailer",
+     "remix": "trailer"
+    }
+   },
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Cut a 20 to 40 second promo for the Neon Harbor Light Festival from the pack clips."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Cut scene 2: from the blackout to the first light. Use titles to tell us what Kai and Mira do."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Re-cut the same clips as a {style}."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Use at least 2 pack clips",
+     "Add a title with the festival name",
+     "Music from the pack"
+    ],
+    "continue": [
+     "Starts right after the blackout",
+     "Ends on first light",
+     "At least one title tells the story"
+    ],
+    "remix": [
+     "Only pack clips and music",
+     "It clearly feels like a {style}",
+     "Keep it under 45 seconds"
+    ]
+   }
+  },
+  {
+   "id": "nh-dimension_lab",
+   "set": "neon-harbor",
+   "mode": "dimension_lab",
+   "studio": "world",
+   "name": "Harbor dock 3D kit",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "The dock so far: a landing pad, two habitat pods, a catwalk and Kai, all dark.",
+   "start": "dock",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "dock",
+     "kind": "nexus-scene",
+     "name": "The dock so far",
+     "start": true,
+     "main": true,
+     "place": [
+      [
+       "landingpad",
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       "hab",
+       [
+        -5,
+        0,
+        -3
+       ]
+      ],
+      [
+       "hab",
+       [
+        5,
+        0,
+        -3
+       ]
+      ],
+      [
+       "catwalk",
+       [
+        0,
+        0,
+        4
+       ]
+      ],
+      [
+       "robot",
+       [
+        1.5,
+        0,
+        1
+       ]
+      ],
+      [
+       "lantern",
+       [
+        -2,
+        0,
+        2
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "kit",
+     "kind": "nexus-kit",
+     "name": "3D pieces",
+     "assets": [
+      "landingpad",
+      "hab",
+      "catwalk",
+      "solar",
+      "turbine",
+      "generator",
+      "lantern",
+      "robot",
+      "crate",
+      "railing",
+      "hoverpad",
+      "reactor"
+     ]
+    },
+    {
+     "id": "texture-hex",
+     "kind": "image",
+     "name": "Hex texture",
+     "file": "texture-hex.png"
+    },
+    {
+     "id": "harbor-skyline",
+     "kind": "image",
+     "name": "Skyline backdrop",
+     "file": "harbor-skyline.png"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "underwater",
+    "desert",
+    "candy land",
+    "ancient temple",
+    "snowy north"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Build a floating home for one family using only pack pieces."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Build the next part of the dock: the power station that brings the lights back."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Rebuild the dock as if Neon Harbor were {style}."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Only pack pieces (you can scale and colour them)",
+     "A place to sleep, cook and charge",
+     "It floats"
+    ],
+    "continue": [
+     "Connects to the dock so far",
+     "Uses sun, wind or wave power",
+     "Kai can reach it"
+    ],
+    "remix": [
+     "Same pieces, {style} look",
+     "Keep the landing pad",
+     "Change the lighting to fit"
+    ]
+   }
+  },
+  {
+   "id": "nh-game_jam",
+   "set": "neon-harbor",
+   "mode": "game_jam",
+   "studio": "world",
+   "name": "Blackout game pack",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "Level 1: Kai crosses the dark docks collecting energy coins. One drone patrols.",
+   "start": "level1",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "level1",
+     "kind": "nexus-scene",
+     "name": "Level 1 so far",
+     "start": true,
+     "main": true,
+     "place": [
+      [
+       "player",
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       "hoverpad",
+       [
+        0,
+        0,
+        0
+       ]
+      ],
+      [
+       "coin",
+       [
+        3,
+        1,
+        0
+       ]
+      ],
+      [
+       "coin",
+       [
+        6,
+        1,
+        0
+       ]
+      ],
+      [
+       "jumppad",
+       [
+        9,
+        0,
+        0
+       ]
+      ],
+      [
+       "drone",
+       [
+        12,
+        2,
+        0
+       ]
+      ],
+      [
+       "flag",
+       [
+        16,
+        0,
+        0
+       ]
+      ]
+     ]
+    },
+    {
+     "id": "kit",
+     "kind": "nexus-kit",
+     "name": "Game pieces",
+     "assets": [
+      "player",
+      "coin",
+      "jumppad",
+      "hazard",
+      "checkpoint",
+      "mover",
+      "flag",
+      "drone",
+      "battery",
+      "crate",
+      "portal"
+     ]
+    },
+    {
+     "id": "sprites",
+     "kind": "image",
+     "name": "Sprites: Kai, coin, drone",
+     "file": "sprites.png"
+    },
+    {
+     "id": "tileset",
+     "kind": "image",
+     "name": "Tileset (32 px)",
+     "file": "tileset.png"
+    },
+    {
+     "id": "sfx-coin",
+     "kind": "audio",
+     "name": "Coin sound",
+     "file": "sfx-coin.mp3"
+    },
+    {
+     "id": "sfx-jump",
+     "kind": "audio",
+     "name": "Jump sound",
+     "file": "sfx-jump.mp3"
+    },
+    {
+     "id": "stem-hook",
+     "kind": "audio",
+     "name": "Level music: the hook",
+     "file": "stem-hook.mp3"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "racing",
+    "puzzle",
+    "stealth",
+    "rhythm",
+    "endless runner"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Make a 60-second game where Kai collects 10 energy coins."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Make level 2: Kai carries the battery across the darkest part of the docks."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Use the same pieces to make a {style} game."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "10 coins to collect",
+     "A way to lose",
+     "Uses pack sounds"
+    ],
+    "continue": [
+     "Harder than level 1",
+     "Kai has to carry the battery",
+     "Ends at a goal flag"
+    ],
+    "remix": [
+     "Plays clearly like a {style} game",
+     "Uses at least 4 pack pieces",
+     "Has a win condition"
+    ]
+   }
+  },
+  {
+   "id": "nh-code_arena",
+   "set": "neon-harbor",
+   "mode": "code_arena",
+   "studio": "world",
+   "name": "Grid restart code pack",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "The code so far lists five districts and 70 kW of solar power. Nothing is switched on yet.",
+   "start": "starter",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "starter",
+     "kind": "text",
+     "name": "Starter code",
+     "text": "",
+     "main": true,
+     "start": true,
+     "file": "grid-starter.js"
+    },
+    {
+     "id": "data",
+     "kind": "text",
+     "name": "District data (JSON)",
+     "file": "grid-data.json"
+    },
+    {
+     "id": "icon-bolt",
+     "kind": "image",
+     "name": "Bolt icon",
+     "file": "icon-bolt.png"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "a text adventure",
+    "a chatbot",
+    "a quiz game",
+    "a data dashboard",
+    "a smart-home controller"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Write a program that helps Neon Harbor share its power fairly."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Finish the starter code: switch districts on in order of need while the power lasts, then explain your choice."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Turn the grid data into {style}."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Uses the district data",
+     "Explains its result in plain words",
+     "Runs without errors"
+    ],
+    "continue": [
+     "Builds on the starter code",
+     "Never uses more than the power available",
+     "Prints which districts are on"
+    ],
+    "remix": [
+     "Works as {style}",
+     "Uses the district data",
+     "Someone else can use it without help"
+    ]
+   }
+  },
+  {
+   "id": "nh-pitch_arena",
+   "set": "neon-harbor",
+   "mode": "pitch_arena",
+   "studio": "design",
+   "name": "Harbor Light brand kit",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "The campaign so far: Ad 1 launched with the headline \"Light that floats.\"",
+   "start": "facts",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "facts",
+     "kind": "text",
+     "name": "Product facts and Ad 1",
+     "text": "HARBOR LIGHT: product facts\n- Solar lantern that floats. Charges in 6 hours of sun, lights for 12 hours.\n- Made for flood-prone homes in Neon Harbor.\n- Weighs 2.4 kg (v1). Costs 18 X-Coin to make.\n- Ad 1 headline (already out): \"Light that floats.\"",
+     "main": true,
+     "start": true
+    },
+    {
+     "id": "product",
+     "kind": "image",
+     "name": "Product shot: Harbor Light",
+     "file": "product.jpg"
+    },
+    {
+     "id": "logo",
+     "kind": "image",
+     "name": "Neon Harbor logo",
+     "file": "logo.png"
+    },
+    {
+     "id": "icon-sun",
+     "kind": "image",
+     "name": "Sun icon",
+     "file": "icon-sun.png"
+    },
+    {
+     "id": "icon-wave",
+     "kind": "image",
+     "name": "Wave icon",
+     "file": "icon-wave.png"
+    },
+    {
+     "id": "icon-bolt",
+     "kind": "image",
+     "name": "Bolt icon",
+     "file": "icon-bolt.png"
+    },
+    {
+     "id": "icon-leaf",
+     "kind": "image",
+     "name": "Leaf icon",
+     "file": "icon-leaf.png"
+    },
+    {
+     "id": "harbor-skyline",
+     "kind": "image",
+     "name": "Harbor skyline",
+     "file": "harbor-skyline.png"
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "luxury",
+    "playful",
+    "retro 80s",
+    "super minimal",
+    "eco and natural"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Design the launch poster and a 3-slide pitch for the Harbor Light."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Make Ad 2 of the campaign: same brand, a new reason to buy."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Rebrand the Harbor Light as {style}. Same product, same facts."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Uses the product shot",
+     "States one real fact from the sheet",
+     "Has a clear call to action"
+    ],
+    "continue": [
+     "Fits beside Ad 1 (same colours and logo)",
+     "A different reason to buy",
+     "Headline under 8 words"
+    ],
+    "remix": [
+     "Feels clearly {style}",
+     "The product and facts are unchanged",
+     "Logo still readable"
+    ]
+   }
+  },
+  {
+   "id": "nh-form_lab",
+   "set": "neon-harbor",
+   "mode": "form_lab",
+   "studio": "world",
+   "name": "Harbor Light design pack",
+   "world": "Neon Harbor is a city that floats on the sea. At 9:14 PM the power grid failed and every light went out. Kai (a courier robot, K-1) and Mira (a 13-year-old engineer) have until sunrise to bring the lights back with sun, wind and wave power.",
+   "soFar": "Version 1 is on the blueprint: 360 mm tall and 2.4 kg, too heavy to carry in a flood.",
+   "start": "sketch",
+   "palette": [
+    "#0a0f24",
+    "#25e4ff",
+    "#ff3df0",
+    "#ffb22e",
+    "#39ff88",
+    "#eaf2ff"
+   ],
+   "items": [
+    {
+     "id": "sketch",
+     "kind": "image",
+     "name": "Blueprint: Harbor Light v1",
+     "file": "sketch.png",
+     "main": true,
+     "start": true
+    },
+    {
+     "id": "product",
+     "kind": "image",
+     "name": "Product shot of v1",
+     "file": "product.jpg"
+    },
+    {
+     "id": "kit",
+     "kind": "nexus-kit",
+     "name": "3D parts",
+     "assets": [
+      "lantern",
+      "solar",
+      "battery",
+      "toolbox",
+      "crate"
+     ]
+    },
+    {
+     "id": "facts",
+     "kind": "text",
+     "name": "Product facts",
+     "text": "HARBOR LIGHT: product facts\n- Solar lantern that floats. Charges in 6 hours of sun, lights for 12 hours.\n- Made for flood-prone homes in Neon Harbor.\n- Weighs 2.4 kg (v1). Costs 18 X-Coin to make.\n- Ad 1 headline (already out): \"Light that floats.\""
+    },
+    {
+     "id": "palette",
+     "kind": "palette",
+     "name": "Neon Harbor colours",
+     "colors": [
+      "#0a0f24",
+      "#25e4ff",
+      "#ff3df0",
+      "#ffb22e",
+      "#39ff88",
+      "#eaf2ff"
+     ]
+    }
+   ],
+   "styles": [
+    "a younger child",
+    "a cyclist",
+    "a fishing boat crew",
+    "someone in a wheelchair",
+    "a hiker"
+   ],
+   "nexus": {},
+   "types": {
+    "fresh": {
+     "label": "Start fresh",
+     "prompt": "Design a solar charging spot for the harbor docks."
+    },
+    "continue": {
+     "label": "Continue the story",
+     "prompt": "Design Harbor Light v2: half the weight and still floats."
+    },
+    "remix": {
+     "label": "New style",
+     "prompt": "Redesign the Harbor Light for {style}."
+    }
+   },
+   "rules": {
+    "fresh": [
+     "Shows where the sun hits",
+     "Fits on the dock",
+     "Label 3 parts"
+    ],
+    "continue": [
+     "Lighter than v1, and you say how",
+     "Still floats",
+     "Show v1 and v2 side by side"
+    ],
+    "remix": [
+     "Clearly made for {style}",
+     "Uses at least 2 pack parts",
+     "Label what changed"
+    ]
+   }
+  }
+ ]
+}

@@ -34,6 +34,14 @@
     {
       "source": "/assets/:path*",
       "destination": "/public/assets/:path*"
+    },
+    {
+      "source": "/creator-showdown.js",
+      "destination": "/public/creator-showdown.js"
+    },
+    {
+      "source": "/showdown-packs/:path*",
+      "destination": "/public/showdown-packs/:path*"
     }
   ],
   "headers": [
@@ -47,6 +55,19 @@
         {
           "key": "Content-Security-Policy",
           "value": "frame-ancestors *"
+        }
+      ]
+    },
+    {
+      "source": "/showdown-packs/(.*)",
+      "headers": [
+        {
+          "key": "Access-Control-Allow-Origin",
+          "value": "*"
+        },
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=3600"
         }
       ]
     }

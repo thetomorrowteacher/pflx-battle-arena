@@ -26,6 +26,15 @@
   const REVIEW_AUTO_MS = 3 * 60 * 1000;   // review/vote phases advance on their own after this
   const SWAP_WINDOW_MS = 45 * 1000;        // solo: one brief swap in the first 45 s
   const COVER = 'games/covers/creator-showdown-hero.png'; // motif only, no lettering
+  // Asset packs: every contestant in a match gets the same pack, and builds with it in Nexus Studio.
+  const PACK_URL = '/showdown-packs/neon-harbor/packs.json';
+  const NEXUS_URL = 'https://nexusstudio.thetomorrowteacher.org/';
+  const NEXUS_ORIGINS = ['https://nexusstudio.thetomorrowteacher.org', 'https://thetomorrowteacher.github.io'];
+  const CHALLENGES = [
+    { id: 'continue', icon: '📖', name: 'Continue the story', sub: 'Make the next scene, part or level' },
+    { id: 'remix', icon: '🎛', name: 'New style', sub: 'Same pack, a brand new style' },
+    { id: 'fresh', icon: '✨', name: 'Start fresh', sub: 'Build something new from the pack' },
+  ];
 
   // ── small helpers ─────────────────────────────────────────────────
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -43,6 +52,41 @@
   const nameOf = (c) => esc((c && (c.brand || c.name)) || 'Player');
   const tierOf = (id) => DIFF_TIERS.find((d) => d.id === id) || DIFF_TIERS[0];
   const playOf = (id) => PLAY_MODES.find((p) => p.id === id) || PLAY_MODES[0];
+  const challengeOf = (id) => CHALLENGES.find((c) => c.id === id) || CHALLENGES[0];
+
+  // ── asset packs ───────────────────────────────────────────────────
+  let PACKS = null, packsLoading = null;
+  function loadPacks() {
+    if (PACKS || packsLoading) return;
+    packsLoading = fetch(PACK_URL, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+      .then((j) => { PACKS = { set: j, byMode: {}, byId: {} }; (j.packs || []).forEach((pk) => { PACKS.byMode[pk.mode] = pk; PACKS.byId[pk.id] = pk; }); rerender(); })
+      .catch(() => { packsLoading = null; });
+  }
+  const packFor = (modeId) => (PACKS && PACKS.byMode[modeId]) || null;
+  const packOfMatch = (m) => (m && m.pack && PACKS && PACKS.byId[m.pack.id]) || null;
+  const packBase = () => new URL(PACK_URL, location.href).href.replace(/[^/]*$/, '');
+  const packFile = (f) => packBase() + String(f || '').replace(/^\/+/, '');
+  function challengeBrief(pk, type, style) {
+    const t = (pk.types && pk.types[type]) || pk.types.fresh;
+    const fill = (x) => String(x || '').replace(/\{style\}/g, style || 'a new style');
+    return { prompt: fill(t.prompt), kit: { label: t.label + ' rules', items: ((pk.rules && pk.rules[type]) || []).map((r, i) => ({ label: 'Rule ' + (i + 1), value: fill(r) })) } };
+  }
+  const textCache = {};
+  function packText(it) {
+    if (it.text) return it.text;
+    if (!it.file) return '';
+    const u = packFile(it.file);
+    if (textCache[u] === undefined) { textCache[u] = null; fetch(u).then((r) => r.text()).then((t) => { textCache[u] = t; rerender(); }).catch(() => { textCache[u] = ''; }); }
+    return textCache[u] || '';
+  }
+  const mediaKind = (u, k) => k || (/\.(png|jpe?g|gif|webp|svg)(\?|$)/i.test(u) ? 'image' : /\.(mp3|wav|ogg|m4a|aac)(\?|$)/i.test(u) ? 'audio' : /\.(mp4|webm|mov|m4v)(\?|$)/i.test(u) ? 'video' : '');
+  function mediaHtml(url, kind, alt) {
+    const u = safeUrl(url); const k = mediaKind(u, kind); if (!u || !k) return '';
+    if (k === 'image') return `<img class="cs-media" src="${esc(u)}" alt="${esc(alt || '')}" loading="lazy">`;
+    if (k === 'audio') return `<audio class="cs-media-a" controls preload="none" src="${esc(u)}"></audio>`;
+    if (k === 'video') return `<video class="cs-media" controls preload="metadata" playsinline src="${esc(u)}"></video>`;
+    return '';
+  }
 
   // ── plot twists: drop at half time; meeting one earns a bonus ─────
   const TWISTS = {
@@ -228,6 +272,31 @@
   }
   const pendingFile = {}; // matchId -> { name, type, isImage, dataUrl }
   const drafts = {};      // matchId -> { link, notes, twist } so a refresh of the screen never loses typing
+  window.csSetChallenge = function (id) { esportsState.selectedChallenge = challengeOf(id).id; sfx('click'); rerender(); };
+  // (messages use a nexus_ prefix: the Arena's guard drops pflx_* messages from origins outside PFLX)
+  // Open Nexus Studio with this match's pack. Only the brief and pack go over; no tokens or player data.
+  window.csOpenNexus = function (matchId) {
+    const m = esportsState.matches.find((x) => x.id === matchId); const pk = packOfMatch(m); if (!m || !pk) return;
+    const payload = { v: 1, match: m.id, mode: m.modeId, modeName: m.modeName, studio: pk.studio, title: m.title, prompt: m.prompt,
+      rules: ((m.materialKit && m.materialKit.items) || []).map((it) => it.value), twist: (m.twist && Math.max(0, (m.endsAt || 0) - now()) <= (m.timeMins * 60000) / 2) ? m.twist : '',
+      challenge: m.challenge, style: m.style, pack: pk.id, packs: new URL(PACK_URL, location.href).href, endsAt: m.endsAt || 0, from: location.origin };
+    const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+    sfx('click');
+    const w = window.open(NEXUS_URL + '#showdown=' + b64, 'pflx-nexus-' + m.id);
+    if (!w) alert('Your browser blocked the new tab. Allow pop-ups for the Arena, then press Open in Nexus Studio again.');
+  };
+  window.addEventListener('message', (ev) => {
+    if (NEXUS_ORIGINS.indexOf(ev.origin) < 0) return;
+    let d = ev.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+    if (!d || d.type !== 'nexus_showdown_submit' || !d.match) return;
+    const m = esportsState.matches.find((x) => x.id === d.match); const url = safeUrl(d.url);
+    if (!m || !url || m.status !== 'in_progress') return;
+    const dr = drafts[m.id] = drafts[m.id] || {};
+    dr.link = url; dr.kind = mediaKind(url, d.kind); dr.nexus = true;
+    if (!dr.notes && d.title) dr.notes = 'Made in Nexus Studio: ' + String(d.title).slice(0, 80);
+    try { ev.source && ev.source.postMessage({ type: 'nexus_showdown_received', match: m.id }, ev.origin); } catch (e) {}
+    sfx('keyCollect'); esportsState.activeMatch = m.id; rerender();
+  });
   window.csDraft = function (matchId, field, value) { if (field === null) drafts[matchId] = value; else (drafts[matchId] = drafts[matchId] || {})[field] = value; };
 
   // ═══════════════════ personal record (ranks, streaks) ═══════════════════
@@ -290,6 +359,13 @@
     const kit = kitDef ? withRandom(rng, () => ({ label: kitDef.label, ...kitDef.generate() })) : null;
     const twistList = TWISTS[mode.id] || [];
     const twist = twistList.length ? twistList[Math.floor(rng() * twistList.length)] : null;
+    const pk = packFor(mode.id);
+    if (pk) {
+      const challenge = CHALLENGES[Math.floor(rng() * CHALLENGES.length)].id;
+      const style = pk.styles[Math.floor(rng() * pk.styles.length)];
+      const cb = challengeBrief(pk, challenge, style);
+      return { key, mode, prompt: cb.prompt, kit: cb.kit, twist, challenge, style, pack: pk };
+    }
     return { key, mode, prompt, kit, twist };
   }
 
@@ -305,10 +381,15 @@
     const cfg = esportsHostConfig[mode.id] || {};
     const mins = getEsportsTimer(mode.id, diffId);
     const baseXC = getEsportsBaseXc(mode.id);
+    const pk = opts.noPack ? null : packFor(mode.id);
+    const challenge = pk ? (opts.challenge || esportsState.selectedChallenge || 'continue') : null;
+    const style = pk ? (opts.style || pk.styles[Math.floor(Math.random() * pk.styles.length)]) : null;
+    const cb = pk ? challengeBrief(pk, challenge, style) : null;
     return {
+      pack: pk ? { id: pk.id, set: pk.set, name: pk.name } : null, challenge, style,
       v: 2, id: nextMatchId(), modeId: mode.id, modeName: mode.name, modeIcon: mode.icon, modeColor: mode.color, pathway: mode.pathway,
       difficulty: diffId, playMode, title: (opts.title || '').trim() || mode.name + (playMode === 'solo' ? ' Practice' : ' Battle'),
-      prompt: opts.prompt || getRandomPrompt(mode), materialKit: opts.kit || generateMaterialKit(mode.id),
+      prompt: opts.prompt || (cb && cb.prompt) || getRandomPrompt(mode), materialKit: opts.kit || (cb && cb.kit) || generateMaterialKit(mode.id),
       twist: opts.twist === undefined ? pickTwist(mode.id) : opts.twist,
       swapsLeft: playMode === 'solo' && !opts.daily ? 1 : 0, daily: opts.daily || null,
       tools: tier.tools, timeMins: mins, timeLeft: mins * 60, xcMult: getEsportsXcMult(mode.id, diffId), baseXC,
@@ -334,14 +415,14 @@
   };
   window.csStartDaily = function () {
     const b = dailyBrief(); if (!b || !me()) return;
-    const m = buildMatch({ mode: b.mode, diff: 'cadet', play: 'solo', prompt: b.prompt, kit: b.kit, twist: b.twist, daily: b.key, title: "Today's Brief" });
+    const m = buildMatch({ mode: b.mode, diff: 'cadet', play: 'solo', prompt: b.prompt, kit: b.kit, twist: b.twist, daily: b.key, title: "Today's Brief", challenge: b.challenge, style: b.style, noPack: !b.pack });
     esportsState.selectedMode = b.mode;
     open(m); sfx('modeSelect'); commit(m);
   };
   window.csRematch = function (matchId) {
     const old = esportsState.matches.find((x) => x.id === matchId); const mode = old && modeOf(old.modeId); if (!mode) return;
     esportsState.selectedMode = mode; esportsState.selectedDiff = old.difficulty; esportsState.selectedPlay = old.playMode;
-    const m = buildMatch({ mode, diff: old.difficulty, play: old.playMode, title: old.title });
+    const m = buildMatch({ mode, diff: old.difficulty, play: old.playMode, title: old.title, challenge: old.challenge || undefined });
     open(m); sfx('modeSelect'); commit(m);
   };
   window.esportsJoinMatch = function (matchId) {
@@ -398,9 +479,17 @@
   window.csSwapBrief = function (matchId) {
     const m = esportsState.matches.find((x) => x.id === matchId); if (!m || m.playMode !== 'solo' || !(m.swapsLeft > 0)) return;
     if (m.status === 'in_progress' && now() - (m.startedAt || 0) > SWAP_WINDOW_MS) return;
-    const mode = modeOf(m.modeId); let p = m.prompt, guard = 0;
-    while (p === m.prompt && guard++ < 10) p = getRandomPrompt(mode);
-    m.prompt = p; m.materialKit = generateMaterialKit(m.modeId); m.twist = pickTwist(m.modeId); m.swapsLeft = 0;
+    const mode = modeOf(m.modeId); const pk = packOfMatch(m);
+    if (pk) { // same pack, another challenge type (and a new style)
+      const others = CHALLENGES.filter((c) => c.id !== m.challenge); m.challenge = others[Math.floor(Math.random() * others.length)].id;
+      const styles = pk.styles.filter((x) => x !== m.style); m.style = styles[Math.floor(Math.random() * styles.length)] || m.style;
+      const cb = challengeBrief(pk, m.challenge, m.style); m.prompt = cb.prompt; m.materialKit = cb.kit;
+    } else {
+      let p = m.prompt, guard = 0;
+      while (p === m.prompt && guard++ < 10) p = getRandomPrompt(mode);
+      m.prompt = p; m.materialKit = generateMaterialKit(m.modeId);
+    }
+    m.twist = pickTwist(m.modeId); m.swapsLeft = 0;
     delete checks[m.id]; saveChecks();
     sfx('keyCollect'); commit(m);
   };
@@ -463,7 +552,8 @@
       subCache[key] = file.dataUrl;
       fileRef = { name: file.name, type: file.type, isImage: file.isImage, key };
     }
-    c.submission = { link, notes, file: fileRef, twistClaimed, submittedAt: now(), secsLeft: Math.max(0, Math.round(((m.endsAt || now()) - now()) / 1000)) };
+    const dk = (drafts[matchId] || {}).kind; const fromNexus = !!(drafts[matchId] || {}).nexus && link === safeUrl((drafts[matchId] || {}).link);
+    c.submission = { link, notes, file: fileRef, twistClaimed, kind: fromNexus ? (dk || '') : '', nexus: fromNexus, submittedAt: now(), secsLeft: Math.max(0, Math.round(((m.endsAt || now()) - now()) / 1000)) };
     delete pendingFile[matchId]; delete drafts[matchId];
     sfx('correct');
     if (m.playMode === 'solo') { finishMatch(m, c.id); return; }
@@ -722,9 +812,9 @@
       ${mineRows ? `<div class="cs-resume-row">${mineRows}</div>` : ''}
       <div class="cs-split">
         ${b ? `<section class="cs-daily" style="--acc:${esc(b.mode.color)}" aria-labelledby="cs-daily-h">
-          <div class="cs-sec-kick">Today's Brief · ${esc(b.mode.icon)} ${esc(b.mode.name)}</div>
+          <div class="cs-sec-kick">Today's Brief · ${esc(b.mode.icon)} ${esc(b.mode.name)}${b.pack ? ' · ' + esc(challengeOf(b.challenge).name) : ''}</div>
           <h3 id="cs-daily-h" class="cs-daily-prompt">${esc(b.prompt)}</h3>
-          <div class="cs-daily-kit">${(b.kit ? b.kit.items : []).map((it) => `<span class="cs-chip"><b>${esc(it.label)}</b> ${esc(it.value)}</span>`).join('')}</div>
+          ${b.pack ? `<p class="cs-daily-pack">🎒 ${esc(b.pack.name)} · ${esc(b.pack.soFar)}</p>` : `<div class="cs-daily-kit">${(b.kit ? b.kit.items : []).map((it) => `<span class="cs-chip"><b>${esc(it.label)}</b> ${esc(it.value)}</span>`).join('')}</div>`}
           <div class="cs-daily-foot"><span>Same brief for every creator today · ${getEsportsTimer(b.mode.id, 'cadet')} min · +25% XC</span>
             ${s.dailyDone ? '<span class="cs-chip gold">Done today ✓</span>' : `<button type="button" class="cs-btn cs-btn-gold" onclick="csStartDaily()">Take today's brief</button>`}</div>
         </section>` : ''}
@@ -748,6 +838,7 @@
     const cfg = esportsHostConfig[mode.id] || {};
     const part = Math.round((cfg.participationXC || 100) * mult), win = Math.round((cfg.winnerXC || getEsportsBaseXc(mode.id)) * mult);
     const openHere = esportsState.matches.filter((m) => m.v && m.modeId === mode.id && m.status === 'open' && m.playMode !== 'solo');
+    const pk = packFor(mode.id), chal = esportsState.selectedChallenge || 'continue';
     const seg = (items, cur, fn) => items.map((x) => `<button type="button" class="cs-seg${x.id === cur ? ' on' : ''}" aria-pressed="${x.id === cur}" onclick="${fn}('${x.id}')">${x.html}</button>`).join('');
     const diffs = DIFF_TIERS.map((d) => ({ id: d.id, html: `<span class="cs-seg-t" style="${d.id === diff ? 'color:' + d.color : ''}">${esc(d.icon)} ${esc(d.name)}</span><span class="cs-seg-s">${getEsportsTimer(mode.id, d.id)} min · ${getEsportsXcMult(mode.id, d.id)}× XC</span>` }));
     const plays = PLAY_MODES.map((p) => ({ id: p.id, html: `<span class="cs-seg-t">${esc(p.icon)} ${esc(p.name)}</span><span class="cs-seg-s">${esc({ solo: 'Practice on your own', multiplayer: 'Free-for-all, 2 to 8', coop: 'Two squads, one entry each' }[p.id])}</span>` }));
@@ -764,6 +855,11 @@
         <div class="cs-lobby-main">
           <h3 class="cs-step">1 · Pick your level</h3><div class="cs-segs">${seg(diffs, diff, 'esportsSetDiff')}</div>
           <h3 class="cs-step">2 · Pick how to play</h3><div class="cs-segs">${seg(plays, play, 'esportsSetPlay')}</div>
+          ${pk ? `<h3 class="cs-step">3 · Pick the challenge</h3><div class="cs-segs">${seg(CHALLENGES.map((c) => ({ id: c.id, html: `<span class="cs-seg-t">${esc(c.icon)} ${esc(c.name)}</span><span class="cs-seg-s">${esc(c.sub)}</span>` })), chal, 'csSetChallenge')}</div>
+          <div class="cs-packcard"><div class="cs-sec-kick">🎒 Everyone gets the same pack</div><div class="cs-packcard-n">${esc(pk.name)}</div>
+            <p class="cs-packcard-p">${esc(chal === 'continue' ? 'The story so far: ' + pk.soFar : pk.world)}</p>
+            <div class="cs-packcard-thumbs">${packThumbs(pk, 6)}</div>
+            <p class="cs-sum-note">${chal === 'remix' ? 'You get a style when the brief opens.' : 'The full brief opens when the clock starts.'} Build with the pack in Nexus Studio${pk.studio ? ' (' + esc({ sound: 'Sound', art: 'Art', video: 'Video', world: '3D & Games', design: 'Design' }[pk.studio] || pk.studio) + ')' : ''}.</p></div>` : ''}
           ${play !== 'solo' ? `<label class="cs-field"><span>Room name (optional)</span><input id="esports-match-title" type="text" maxlength="40" value="${esc(drafts._title || '')}" oninput="csDraft('_title',null,this.value)" placeholder="${esc(mode.name)} Battle"></label>` : ''}
         </div>
         <aside class="cs-lobby-side">
@@ -801,6 +897,7 @@
         <h3 class="cs-sealed-h">Your brief is sealed</h3>
         <p class="cs-sealed-p">${solo ? 'When you start, the brief opens and the ' + m.timeMins + '-minute clock begins. Halfway through, a plot twist drops for bonus XC.' : esc(hype('open', m)) + ' The brief opens for everyone at the same moment.'}</p>
         <div class="cs-tools-row"><span>Tools:</span> ${m.tools.map((t) => `<span class="cs-chip">${esc(t)}</span>`).join('')}</div>
+        ${m.pack ? `<div class="cs-tools-row"><span>Challenge:</span> <span class="cs-chip">${esc(challengeOf(m.challenge).icon)} ${esc(challengeOf(m.challenge).name)}</span> <span class="cs-chip">🎒 ${esc(m.pack.name)}</span></div>` : ''}
         ${solo || isHost ? `<button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="esportsStartMatch('${m.id}')">Start the clock</button>` : '<div class="cs-wait"><span class="cs-spin" aria-hidden="true"></span>Waiting for the host to start…</div>'}
         ${m.playMode === 'coop' && mine ? `<button type="button" class="cs-btn cs-btn-ghost" onclick="csSwitchTeam('${m.id}')">Switch to Squad ${mine.team === 'B' ? 'A' : 'B'}</button>` : ''}
       </div>
@@ -828,11 +925,15 @@
       const sub = e.submission;
       entry = `<section class="cs-panel cs-done"><h3 class="cs-panel-h">✓ ${m.playMode === 'coop' ? 'Your squad is in' : 'You\u2019re in'}</h3>
         ${sub.file && sub.file.isImage ? (fileSrc(sub.file) ? `<img class="cs-shot" src="${esc(fileSrc(sub.file))}" alt="Your entry">` : '<div class="cs-shot-ph">Loading image…</div>') : ''}
+        ${sub.link ? mediaHtml(sub.link, sub.kind, 'Your entry') : ''}
         ${sub.link ? `<a class="cs-link" href="${esc(sub.link)}" target="_blank" rel="noopener">Open your link ↗</a>` : ''}
         ${sub.notes ? `<p class="cs-notes">${esc(sub.notes)}</p>` : ''}
         <p class="cs-sum-note">${m.playMode === 'solo' ? '' : 'Checking starts when everyone is in or the clock runs out.'}</p></section>`;
     } else {
+      const pkm = packOfMatch(m);
       entry = `<section class="cs-panel cs-entry" aria-labelledby="cs-entry-h"><h3 id="cs-entry-h" class="cs-panel-h">Your entry${m.playMode === 'coop' ? ' (one per squad)' : ''}</h3>
+        ${pkm ? `<div class="cs-nexus${dr.nexus ? ' got' : ''}">${dr.nexus ? `<div class="cs-nexus-got">✓ Your Nexus Studio export arrived.</div>${mediaHtml(dr.link, dr.kind, 'Your entry')}`
+          : `<button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="csOpenNexus('${m.id}')">Open in Nexus Studio</button><p class="cs-sum-note">The pack loads in Nexus Studio by itself. When you're done, export and pick <b>Submit to Showdown</b>; it lands here.</p>`}</div>` : ''}
         <label class="cs-field"><span>Link to your work</span><input id="cs-link" type="url" inputmode="url" value="${esc(dr.link || '')}" oninput="csDraft('${m.id}','link',this.value)" placeholder="https://…  (${esc(modeOf(m.modeId) ? modeOf(m.modeId).submissionLabel : 'Share link')})"></label>
         <div class="cs-file${f ? ' has' : ''}">
           ${f ? `${f.isImage ? `<img src="${esc(f.dataUrl)}" alt="">` : '<span class="cs-file-ic" aria-hidden="true">📄</span>'}<span class="cs-file-n">${esc(f.name)}</span><button type="button" class="cs-btn cs-btn-ghost" onclick="clearSubmissionFile('${m.id}')">Remove</button>`
@@ -860,6 +961,7 @@
               : `<div class="cs-twist"><div class="cs-twist-k">🔒 Plot twist</div><div class="cs-twist-t">Drops at ${fmtClock(half)} on the clock. Meet it for bonus XC.</div></div>`) : ''}
             <div class="cs-tools-row"><span>Tools:</span> ${m.tools.map((t) => `<span class="cs-chip">${esc(t)}</span>`).join('')}</div>
           </section>
+          ${packPanel(m)}
           ${m.playMode !== 'solo' ? `<section class="cs-panel"><h3 class="cs-panel-h">${m.playMode === 'coop' ? 'Squads' : 'Creators'}</h3><div class="cs-people${m.playMode === 'coop' ? ' two' : ''}">${people(m)}</div></section>` : ''}
         </div>
         <div>${entry}
@@ -874,8 +976,39 @@
     const src = s.file && s.file.isImage ? fileSrc(s.file) : '';
     return `${s.file && s.file.isImage ? (src ? `<img class="cs-shot${big ? '' : ' sm'}" src="${esc(src)}" alt="Entry from ${esc(e.label)}">` : '<div class="cs-shot-ph">Loading image…</div>') : ''}
       ${s.file && !s.file.isImage ? `<div class="cs-filechip">📄 ${esc(s.file.name)}${fileSrc(s.file) ? ` · <a href="${esc(fileSrc(s.file))}" download="${esc(s.file.name)}">Download</a>` : ''}</div>` : ''}
-      ${s.link ? `<a class="cs-link" href="${esc(s.link)}" target="_blank" rel="noopener">Open link ↗</a>` : ''}
+      ${s.link ? mediaHtml(s.link, s.kind, 'Entry from ' + e.label) : ''}
+      ${s.link ? `<a class="cs-link" href="${esc(s.link)}" target="_blank" rel="noopener">Open ${mediaKind(s.link, s.kind) ? 'full size' : 'link'} ↗</a>` : ''}
       ${s.notes ? `<p class="cs-notes">${esc(s.notes)}</p>` : ''}`;
+  }
+
+  function packThumbs(pk, max) {
+    return pk.items.filter((it) => it.kind === 'image' || it.kind === 'audio' || it.kind === 'video' || it.kind === 'nexus-kit' || it.kind === 'nexus-scene' || it.kind === 'text').slice(0, max).map((it) => {
+      const ic = { audio: '🎵', video: '🎬', 'nexus-kit': '🧊', 'nexus-scene': '🧊', text: '📄' }[it.kind];
+      return it.kind === 'image' ? `<img src="${esc(packFile(it.file))}" alt="${esc(it.name)}" title="${esc(it.name)}" loading="lazy">` : `<span class="cs-thumb-ic" title="${esc(it.name)}">${ic}<small>${esc(it.name)}</small></span>`;
+    }).join('');
+  }
+  function packItem(it) {
+    const name = `<div class="cs-pi-n">${esc(it.name)}${it.start ? ' <span class="cs-chip gold">Story so far</span>' : ''}</div>`;
+    if (it.kind === 'image') return `<figure class="cs-pi">${name}<img src="${esc(packFile(it.file))}" alt="${esc(it.name)}" loading="lazy"><a href="${esc(packFile(it.file))}" download>Download</a></figure>`;
+    if (it.kind === 'audio') return `<figure class="cs-pi wide">${name}<audio controls preload="none" src="${esc(packFile(it.file))}"></audio><a href="${esc(packFile(it.file))}" download>Download</a></figure>`;
+    if (it.kind === 'video') return `<figure class="cs-pi wide">${name}<video controls preload="metadata" playsinline src="${esc(packFile(it.file))}"></video><a href="${esc(packFile(it.file))}" download>Download</a></figure>`;
+    if (it.kind === 'text') { const t = packText(it); return `<figure class="cs-pi wide">${name}<pre class="cs-pi-text">${esc(t || 'Loading…')}</pre>${it.file ? `<a href="${esc(packFile(it.file))}" download>Download</a>` : ''}</figure>`; }
+    if (it.kind === 'palette') return `<figure class="cs-pi">${name}<div class="cs-pi-pal">${(it.colors || []).map((c) => `<span style="background:${esc(c)}" title="${esc(c)}"></span>`).join('')}</div></figure>`;
+    if (it.kind === 'nexus-kit') return `<figure class="cs-pi wide">${name}<div class="cs-pi-kit">${(it.assets || []).map((a) => `<span class="cs-chip">${esc(a)}</span>`).join('')}</div><small>Built into Nexus Studio's 3D library.</small></figure>`;
+    if (it.kind === 'nexus-scene') return `<figure class="cs-pi wide">${name}<div class="cs-pi-kit">${(it.place || []).map((a) => `<span class="cs-chip">${esc(a[0])}</span>`).join('')}</div><small>Opens already placed in Nexus Studio.</small></figure>`;
+    return '';
+  }
+  function packPanel(m) {
+    const pk = packOfMatch(m); if (!pk) return m.pack ? '<section class="cs-panel"><div class="cs-empty-s">Loading the asset pack…</div></section>' : '';
+    const ch = challengeOf(m.challenge);
+    const items = pk.items.filter((it) => m.challenge === 'continue' || !it.start || it.kind !== 'nexus-scene');
+    return `<section class="cs-panel cs-pack" aria-labelledby="cs-pack-h">
+      <div class="cs-sec-kick">${esc(ch.icon)} ${esc(ch.name)}${m.challenge === 'remix' && m.style ? ' · Style: ' + esc(m.style) : ''}</div>
+      <h3 id="cs-pack-h" class="cs-panel-h">🎒 ${esc(pk.name)}</h3>
+      <p class="cs-pack-story">${esc(m.challenge === 'continue' ? 'The story so far: ' + pk.soFar : pk.world)}</p>
+      <details class="cs-pack-det"${m.challenge === 'continue' ? ' open' : ''}><summary>See every asset (${items.length})</summary><div class="cs-pi-grid">${items.map(packItem).join('')}</div></details>
+      <p class="cs-sum-note">Everyone in this battle has exactly these assets. Add your own drawing, recording or code on top.</p>
+    </section>`;
   }
 
   function review(m) {
@@ -974,7 +1107,7 @@
   }
 
   window.renderEsportsScreen = function () {
-    ensureCss();
+    ensureCss(); loadPacks();
     if (esportsState.view === 'lobby') return lobby();
     if (esportsState.view === 'hub' || !esportsState.activeMatch) { esportsState.view = esportsState.view === 'lobby' ? 'lobby' : 'hub'; return hub(); }
     const m = esportsState.matches.find((x) => x.id === esportsState.activeMatch);
@@ -1249,6 +1382,31 @@
 @keyframes csSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion: reduce){.cs-disc,.cs-bar-fill{transition:none}.cs-clock.urgent .cs-clock-val,.cs-twist.open,.cs-res-trophy,.cs-spin{animation:none}}
 @media (max-width:900px){.cs-split,.cs-lobby,.cs-match-grid{grid-template-columns:1fr}.cs-top{grid-template-columns:1fr auto}.cs-top .cs-back{grid-column:1/-1;justify-self:start}.cs-rail{grid-column:1/-1;order:5;justify-content:flex-start}}
+.cs-packcard{margin-top:18px;padding:16px 18px;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc,#25e4ff) 40%,transparent);background:rgba(255,255,255,.03)}
+.cs-packcard-n{font:700 17px/1.3 'Orbitron',sans-serif;color:#fff;margin:4px 0 6px}
+.cs-packcard-p,.cs-pack-story,.cs-daily-pack{font:500 14px/1.5 'Inter',system-ui,sans-serif;color:#c9d3e2;margin:0 0 10px}
+.cs-packcard-thumbs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.cs-packcard-thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;background:#0b1024;border:1px solid rgba(255,255,255,.1)}
+.cs-thumb-ic{width:64px;height:64px;border-radius:10px;background:#0b1024;border:1px solid rgba(255,255,255,.1);display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:22px;text-align:center;overflow:hidden}
+.cs-thumb-ic small{font:500 10px/1.1 'Inter',sans-serif;color:#9aa6ba;padding:2px 3px;max-height:24px;overflow:hidden}
+.cs-pack-det summary{cursor:pointer;font:700 13px 'Inter',sans-serif;color:var(--acc,#25e4ff);padding:6px 0;min-height:32px}
+.cs-pi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-top:8px}
+.cs-pi{margin:0;padding:10px;border-radius:12px;background:#0b1024;border:1px solid rgba(255,255,255,.08);display:flex;flex-direction:column;gap:6px;min-width:0}
+.cs-pi.wide{grid-column:1/-1}
+.cs-pi img{width:100%;max-height:160px;object-fit:contain;border-radius:8px;background:repeating-conic-gradient(#141a30 0 25%,#0f1428 0 50%) 0 0/16px 16px}
+.cs-pi video{width:100%;max-height:240px;border-radius:8px;background:#000}
+.cs-pi audio{width:100%}
+.cs-pi a,.cs-pi small{font:600 12px 'Inter',sans-serif;color:#9aa6ba}
+.cs-pi a{color:var(--acc,#25e4ff)}
+.cs-pi-n{font:700 13px/1.3 'Inter',sans-serif;color:#eaf2ff}
+.cs-pi-text{margin:0;max-height:220px;overflow:auto;white-space:pre-wrap;font:500 12px/1.5 ui-monospace,Menlo,monospace;color:#c9d3e2;background:#060912;padding:10px;border-radius:8px}
+.cs-pi-pal{display:flex;gap:4px}.cs-pi-pal span{flex:1;height:28px;border-radius:6px;border:1px solid rgba(255,255,255,.15)}
+.cs-pi-kit{display:flex;flex-wrap:wrap;gap:6px}
+.cs-nexus{margin:0 0 14px;padding:14px;border-radius:12px;background:rgba(37,228,255,.06);border:1px dashed rgba(37,228,255,.4)}
+.cs-nexus.got{border-style:solid;border-color:rgba(57,255,136,.5);background:rgba(57,255,136,.06)}
+.cs-nexus-got{font:700 14px 'Inter',sans-serif;color:#39ff88;margin-bottom:8px}
+.cs-media{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#000;margin:8px 0}
+.cs-media-a{display:block;width:100%;margin:8px 0}
 @media (max-width:640px){.cs-wrap{padding:12px 12px 120px}.cs-hero{padding:22px 18px;background-position:70% center}.cs-segs{grid-template-columns:1fr}.cs-stat{min-width:0;flex:1 1 40%}.cs-people.two{grid-template-columns:1fr}.cs-cards{grid-template-columns:1fr}.cs-brief-prompt{font-size:19px}.cs-clock-val{font-size:24px}.cs-pod{width:30%}.cs-submit-row .cs-btn{width:100%}#cs-countdown .csc-num,#cs-countdown .csc-go{font-size:100px}}
 `;
     document.head.appendChild(st);
