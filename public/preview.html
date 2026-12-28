@@ -1535,10 +1535,9 @@ function getRankInfo(ap) {
 // In production, both apps will read from the same Supabase backend.
 // Battle Arena extends each user with arena-specific stats & badge counts.
 // ═══════════════════════════════════════════════════════════════════════════
-// ── X-Coin Roster: Fetched dynamically from X-Coin app seed data ──
+// ── Roster and badges: the live PFLX rows every other app reads ──
 let XCOIN_ROSTER = [];
 let PLAYERS = [];
-const XCOIN_SEED_URL = 'https://pflx-xcoin-app.vercel.app/seed-data.json';
 
 // ── Supabase Direct Access (shared with X-Coin app) ──
 const SUPABASE_URL = 'https://hyxiagexyptzvetqjmnj.supabase.co';
@@ -2672,20 +2671,19 @@ function buildPlayers(roster) {
   });
 }
 
-// Fetch roster from X-Coin app
+// Load the live roster (pflx_mc_players, the same row the Console and X-Live read)
 async function loadRoster() {
   try {
-    const res = await fetch(XCOIN_SEED_URL);
-    if (!res.ok) throw new Error('Fetch failed');
-    const data = await res.json();
-    if (data.users && data.users.length > 0) {
-      buildPlayers(data.users);
-      console.log(`✅ Loaded ${data.users.length} players from X-Coin`);
+    const live = await supabaseLoad('pflx_mc_players');
+    const users = (live && Array.isArray(live.items) ? live.items : []).filter(u => u && u.id && (u.brandName || u.name));
+    if (users.length > 0) {
+      buildPlayers(users.map(u => Object.assign({}, u, { name: u.name || u.brandName, email: '' })));
+      console.log(`✅ Loaded ${users.length} players from PFLX`);
     } else {
-      throw new Error('No users in response');
+      throw new Error('No players in the live roster');
     }
   } catch (e) {
-    console.warn('⚠️ Could not fetch X-Coin roster, using fallback:', e.message);
+    console.warn('⚠️ Could not load the live roster, using fallback:', e.message);
     buildPlayers(FALLBACK_ROSTER);
   }
   render();
@@ -11064,7 +11062,7 @@ const PLAY_MODES = [
 // ═══════════════════════════════════════════════════════════════════
 // ESPORTS HOST CONFIG — Per-mode overrides for timers, XC, badges
 // ═══════════════════════════════════════════════════════════════════
-// ── Digital Badges: fetched from X-Coin app, with fallback ──
+// ── Digital Badges: the live X-Coin badge list, with fallback ──
 let PFLX_BADGES = [
   { id: 'positive_participant', name: 'Positive Participant', icon: '🏅', image: '', type: 'primary', category: 'Primary Badges (Behavior)', desc: 'Consistent participation', xc: 100 },
   { id: 'arena_champion', name: 'Battle Arena Champion', icon: '🏆', image: '', type: 'primary', category: 'Primary Badges (Behavior)', desc: 'Won a Battle Arena challenge', xc: 300 },
@@ -11073,12 +11071,12 @@ let PFLX_BADGES = [
 // Fetch live badges from X-Coin
 async function loadXCoinBadges() {
   try {
-    const res = await fetch(XCOIN_SEED_URL);
-    if (!res.ok) throw new Error('Fetch failed');
-    const data = await res.json();
-    if (data.coinCategories && data.coinCategories.length > 0) {
+    const cats = await supabaseLoad('coinCategories');
+    // Old Classcraft badges are history, not rewards a host can pick.
+    const coinCategories = (Array.isArray(cats) ? cats : []).filter(c => c && c.name && !/legacy/i.test(c.name));
+    if (coinCategories.length > 0) {
       const badges = [];
-      data.coinCategories.forEach(cat => {
+      coinCategories.forEach(cat => {
         const catName = cat.name;
         const catType = catName.toLowerCase().includes('primary') ? 'primary' :
                         catName.toLowerCase().includes('premium') ? 'premium' :
