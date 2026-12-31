@@ -1,0 +1,14 @@
+# Not served by Cloudflare (repo-only files)
+.git
+.git_broken_backup
+.github
+_worker
+wrangler.jsonc
+.assetsignore
+node_modules
+app
+tests
+docs
+deploy
+test_*.js
+*.md
