@@ -12,3 +12,4 @@ docs
 deploy
 test_*.js
 *.md
+.wrangler

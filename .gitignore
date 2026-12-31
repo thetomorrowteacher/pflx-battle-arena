@@ -17,3 +17,4 @@ tsconfig.tsbuildinfo
 .fuse_hidden*
 .evo10_stage/
 .need_evo_*.txt
+.wrangler
