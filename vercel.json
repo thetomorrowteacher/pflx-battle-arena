@@ -36,6 +36,10 @@
       "destination": "/public/assets/:path*"
     },
     {
+      "source": "/creator-sprint.js",
+      "destination": "/public/creator-sprint.js"
+    },
+    {
       "source": "/creator-showdown.js",
       "destination": "/public/creator-showdown.js"
     },
