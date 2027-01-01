@@ -18,7 +18,7 @@ export function checkpoints(map) {
   }));
 }
 // terms: [{id, term, definition, checkpoints:[key], project, weight}] in the order they should be learned.
-export function build(map, terms) {
+export function build(map, terms, notes = {}) {
   const problems = [];
   const decks = checkpoints(map).map(cp => {
     const seenT = new Set(), seenD = new Set(), cards = [];
@@ -27,7 +27,7 @@ export function build(map, terms) {
       if (!term || !definition) { problems.push(at + ': empty'); continue; }
       if (term.length > LIMITS.term) { problems.push(at + `: term over ${LIMITS.term} characters`); continue; }
       if (definition.length > LIMITS.def) { problems.push(at + `: meaning over ${LIMITS.def} characters`); continue; }
-      if (norm(definition).split(' ').length && (' ' + norm(definition) + ' ').includes(' ' + norm(term) + ' ')) { problems.push(at + ': meaning gives the answer away'); continue; }
+      if ((' ' + norm(definition) + ' ').includes(' ' + norm(term) + ' ')) { problems.push(at + ': meaning gives the answer away'); continue; }
       if (seenT.has(norm(term)) || seenD.has(norm(definition))) { problems.push(at + ': repeat'); continue; }
       seenT.add(norm(term)); seenD.add(norm(definition));
       cards.push({ id: `${cp.key}_${t.id}`.replace(/[^A-Za-z0-9_-]/g, '_'), term, definition, tags: [t.project, t.id].filter(Boolean) });
@@ -37,16 +37,16 @@ export function build(map, terms) {
     const empty = cp.projects.filter(p => !kept.some(c => c.tags[0] === p.key)).map(p => p.name);
     const d = { id: 'pflx_' + cp.key.replace('-', '_'), name: `${cp.letters.join(' + ')}: ${cp.projects.map(p => p.name).join(' / ')}`,
       subject: 'PFLX ' + cp.seasonName, season: cp.season, checkpoint: cp.key, letters: cp.letters, projects: cp.projects.map(p => p.key),
-      status: kept.length ? 'draft' : 'waiting', note: empty.length && kept.length ? `No cards yet for ${empty.join(', ')}` : '', cards: kept };
+      status: kept.length ? 'draft' : 'waiting', note: !kept.length ? '' : notes[cp.key] || (empty.length ? `No cards yet for ${empty.join(', ')}` : ''), cards: kept };
     d.version = crypto.createHash('sha1').update(JSON.stringify([d.name, d.cards])).digest('hex').slice(0, 10);
     return d;
   });
   return { out: { format: 'pflx.season-decks.v1', status: 'draft', decks }, problems };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { adapt } = await import('./adapt.mjs');
+  const { adapt, NOTES } = await import('./adapt.mjs');
   const map = JSON.parse(fs.readFileSync(path.join(HERE, 'map.json'), 'utf8'));
-  const { out, problems } = build(map, adapt(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), map));
+  const { out, problems } = build(map, adapt(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), map), NOTES);
   fs.writeFileSync(path.join(HERE, '../../public/decks/season-decks.json'), JSON.stringify(out, null, 1) + '\n');
   out.decks.forEach(d => console.log(d.checkpoint, d.cards.length, d.name, d.note));
   if (problems.length) console.log('\nLeft out:\n' + problems.join('\n'));
