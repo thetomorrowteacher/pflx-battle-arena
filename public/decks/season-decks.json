@@ -173,12 +173,138 @@
    "note": "",
    "cards": [
     {
-     "id": "s1-c2_cs-digital-citizen_footprint",
-     "term": "Footprint",
-     "definition": "What you leave behind online",
+     "id": "s1-c2_digital-citizen_digital-citizen",
+     "term": "Digital citizen",
+     "definition": "Someone who is safe, kind and smart online.",
      "tags": [
       "digital-citizen",
-      "cs-digital-citizen.footprint"
+      "digital-citizen.digital-citizen"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_digital-footprint",
+     "term": "Digital footprint",
+     "definition": "Everything people can find about you online.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-footprint"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_digital-citizen-code",
+     "term": "Digital Citizen Code",
+     "definition": "Your own 6 rules for being online. Each rule starts with “I will…”.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-citizen-code"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_source",
+     "term": "Source",
+     "definition": "Where a fact comes from. Check who said it and when.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.source"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_ai",
+     "term": "AI",
+     "definition": "A computer program that learns from many examples. It can write, draw and answer, and it can be wrong.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_prompt",
+     "term": "Prompt",
+     "definition": "The words you type to tell an AI what you want.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.prompt"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_ai-mistake",
+     "term": "AI mistake",
+     "definition": "When an AI sounds sure but is wrong. Always check.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-mistake"
+     ]
+    },
+    {
+     "id": "s1-c2_digital-citizen_ai-promise",
+     "term": "AI Promise",
+     "definition": "Your own rules for AI: when you use it, when you do it yourself, and how you say it helped.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-promise"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_role",
+     "term": "Role",
+     "definition": "Who should answer",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.role"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_task",
+     "term": "Task",
+     "definition": "What you want",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.task"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_context",
+     "term": "Context",
+     "definition": "What it needs to know",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.context"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_format",
+     "term": "Format",
+     "definition": "How the answer should look",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.format"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_limits",
+     "term": "Limits",
+     "definition": "What it must not do",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.limits"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_iterate",
+     "term": "Iterate",
+     "definition": "Look, change, ask again",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.iterate"
+     ]
+    },
+    {
+     "id": "s1-c2_cs-prompt_make-a-prompt-better",
+     "term": "Make a prompt better",
+     "definition": "Write a first try. Read the answer. Find what is wrong. Add context or limits. Try again. Check the facts.",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.make-a-prompt-better"
      ]
     },
     {
@@ -229,7 +355,7 @@
     {
      "id": "s1-c2_cs-digital-citizen_before-you-share",
      "term": "Before you share",
-     "definition": "Stop. Is it true?. Is it kind?. Is it private?. Share it, or not.",
+     "definition": "Stop. Is it true? Is it kind? Is it private? Share it, or not.",
      "tags": [
       "digital-citizen",
       "cs-digital-citizen.before-you-share"
@@ -245,7 +371,7 @@
      ]
     }
    ],
-   "version": "c5183e4f3b"
+   "version": "308e2a5af2"
   },
   {
    "id": "pflx_s1_c3",
@@ -355,6 +481,24 @@
      ]
     },
     {
+     "id": "s1-c3_brandbuilder_thinks",
+     "term": "Thinks",
+     "definition": "Empathy Map box: the ideas and worries in your client’s head that they may not say.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.thinks"
+     ]
+    },
+    {
+     "id": "s1-c3_brandbuilder_does",
+     "term": "Does",
+     "definition": "Empathy Map box: the actions your client takes because of the problem.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.does"
+     ]
+    },
+    {
      "id": "s1-c3_brandbuilder_feels",
      "term": "Feels",
      "definition": "Empathy Map box: the emotions the problem gives your client.",
@@ -373,12 +517,102 @@
      ]
     },
     {
-     "id": "s1-c3_cs-digital-citizen_footprint",
-     "term": "Footprint",
-     "definition": "What you leave behind online",
+     "id": "s1-c3_digital-citizen_campaign",
+     "term": "Campaign",
+     "definition": "Posts or pages with one clear message that ask people to do something.",
      "tags": [
       "digital-citizen",
-      "cs-digital-citizen.footprint"
+      "digital-citizen.campaign"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_rumor",
+     "term": "Rumor",
+     "definition": "A story people share before anyone checks if it is true.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.rumor"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_fake-ai-picture",
+     "term": "Fake AI picture",
+     "definition": "A picture made by AI that tries to look like a real photo.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.fake-ai-picture"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_digital-citizen",
+     "term": "Digital citizen",
+     "definition": "Someone who is safe, kind and smart online.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-citizen"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_digital-footprint",
+     "term": "Digital footprint",
+     "definition": "Everything people can find about you online.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-footprint"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_digital-citizen-code",
+     "term": "Digital Citizen Code",
+     "definition": "Your own 6 rules for being online. Each rule starts with “I will…”.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-citizen-code"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_source",
+     "term": "Source",
+     "definition": "Where a fact comes from. Check who said it and when.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.source"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_ai",
+     "term": "AI",
+     "definition": "A computer program that learns from many examples. It can write, draw and answer, and it can be wrong.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_prompt",
+     "term": "Prompt",
+     "definition": "The words you type to tell an AI what you want.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.prompt"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_ai-mistake",
+     "term": "AI mistake",
+     "definition": "When an AI sounds sure but is wrong. Always check.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-mistake"
+     ]
+    },
+    {
+     "id": "s1-c3_digital-citizen_ai-promise",
+     "term": "AI Promise",
+     "definition": "Your own rules for AI: when you use it, when you do it yourself, and how you say it helped.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-promise"
      ]
     },
     {
@@ -429,7 +663,7 @@
     {
      "id": "s1-c3_cs-digital-citizen_before-you-share",
      "term": "Before you share",
-     "definition": "Stop. Is it true?. Is it kind?. Is it private?. Share it, or not.",
+     "definition": "Stop. Is it true? Is it kind? Is it private? Share it, or not.",
      "tags": [
       "digital-citizen",
       "cs-digital-citizen.before-you-share"
@@ -454,7 +688,7 @@
      ]
     }
    ],
-   "version": "135ea618ba"
+   "version": "5e5cebd07f"
   },
   {
    "id": "pflx_s1_c4",
@@ -636,6 +870,51 @@
      ]
     },
     {
+     "id": "s1-c5_pitch-stage_pitch",
+     "term": "Pitch",
+     "definition": "A short talk that makes people want to know more about your idea.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch"
+     ]
+    },
+    {
+     "id": "s1-c5_pitch-stage_pitch-deck",
+     "term": "Pitch deck",
+     "definition": "The slides for your pitch. One slide for each step, with 10 words or fewer.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch-deck"
+     ]
+    },
+    {
+     "id": "s1-c5_pitch-stage_script",
+     "term": "Script",
+     "definition": "The words you plan to say, written down.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.script"
+     ]
+    },
+    {
+     "id": "s1-c5_pitch-stage_audience",
+     "term": "Audience",
+     "definition": "The people who watch or listen to you.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.audience"
+     ]
+    },
+    {
+     "id": "s1-c5_pitch-stage_tell-back-test",
+     "term": "Tell-back test",
+     "definition": "Give your pitch, then ask someone to say it back in 1 sentence. If they can, it is clear.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.tell-back-test"
+     ]
+    },
+    {
      "id": "s1-c5_pe-pitch_greeting-and-tagline",
      "term": "Greeting and tagline",
      "definition": "Say who you are in one strong line",
@@ -708,7 +987,7 @@
      ]
     }
    ],
-   "version": "d1cc3b3256"
+   "version": "5cb62a6735"
   },
   {
    "id": "pflx_s2_c1",
@@ -1674,7 +1953,7 @@
     "creators-showdown"
    ],
    "status": "draft",
-   "note": "Mostly Exhibit Design review. Creator’s Showdown is waiting for its guide page",
+   "note": "Mostly Exhibit Design review, plus the first Creator’s Showdown words",
    "cards": [
     {
      "id": "s2-c4_season_creators-showdown",
@@ -1683,6 +1962,51 @@
      "tags": [
       "creators-showdown",
       "season.creators-showdown"
+     ]
+    },
+    {
+     "id": "s2-c4_creators-showdown_sprint",
+     "term": "Sprint",
+     "definition": "A short, timed build. In the Showdown: 60, 45 or 30 minutes, by level.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.sprint"
+     ]
+    },
+    {
+     "id": "s2-c4_creators-showdown_squad",
+     "term": "Squad",
+     "definition": "A small team in a Battle Arena challenge.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.squad"
+     ]
+    },
+    {
+     "id": "s2-c4_creators-showdown_demo",
+     "term": "Demo",
+     "definition": "Showing your build while it works.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.demo"
+     ]
+    },
+    {
+     "id": "s2-c4_creators-showdown_vote",
+     "term": "Vote",
+     "definition": "How creators pick the builds they like best in a Showdown.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.vote"
+     ]
+    },
+    {
+     "id": "s2-c4_creators-showdown_small-and-working",
+     "term": "Small and working",
+     "definition": "A tiny build that works beats a big one that is broken.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.small-and-working"
      ]
     },
     {
@@ -1830,7 +2154,7 @@
      ]
     }
    ],
-   "version": "b001ea66a9"
+   "version": "3869281193"
   },
   {
    "id": "pflx_s2_c5",
@@ -1846,10 +2170,209 @@
     "creators-showdown",
     "final-reload"
    ],
-   "status": "waiting",
+   "status": "draft",
    "note": "",
-   "cards": [],
-   "version": "97632eb56c"
+   "cards": [
+    {
+     "id": "s2-c5_season_final-reload",
+     "term": "Final Reload",
+     "definition": "The last project of Season 2. Your last chance to finish strong.",
+     "tags": [
+      "final-reload",
+      "season.final-reload"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launchpad",
+     "term": "Launchpad",
+     "definition": "The weeks when you get ready to show your project to the world.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launchpad"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch",
+     "term": "Launch",
+     "definition": "The moment you share your project with real people.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch-sentence",
+     "term": "Launch sentence",
+     "definition": "One sentence: what it is, who it is for and why it matters.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-sentence"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch-post",
+     "term": "Launch post",
+     "definition": "A post or 30-second video that tells people about your project. Ask your host before you post it.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-post"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch-check",
+     "term": "Launch check",
+     "definition": "The last list before you launch.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-check"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch-kit",
+     "term": "Launch Kit",
+     "definition": "What you turn in before launch day: your launch post or video and your finished launch check.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-kit"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_backup-plan",
+     "term": "Backup plan",
+     "definition": "What you will do if something stops working, like a saved video of your build.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.backup-plan"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_hard-visitor",
+     "term": "Hard visitor",
+     "definition": "Someone who asks you tough questions so you can practice.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.hard-visitor"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_launch-day",
+     "term": "Launch Day",
+     "definition": "The day visitors see your exhibit, hear your talk and try your prototype.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-day"
+     ]
+    },
+    {
+     "id": "s2-c5_creators-showdown_proof",
+     "term": "Proof",
+     "definition": "Photos, videos or words that show what you did. Ask people before you film them.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.proof"
+     ]
+    },
+    {
+     "id": "s2-c5_final-reload_reload-your-portfolio",
+     "term": "Reload your portfolio",
+     "definition": "Move your best 3 to 6 pieces to the front and say what, why and how for each.",
+     "tags": [
+      "final-reload",
+      "final-reload.reload-your-portfolio"
+     ]
+    },
+    {
+     "id": "s2-c5_final-reload_before-and-after",
+     "term": "Before and after",
+     "definition": "Two pictures that show how much your work changed.",
+     "tags": [
+      "final-reload",
+      "final-reload.before-and-after"
+     ]
+    },
+    {
+     "id": "s2-c5_final-reload_future-steps",
+     "term": "Future Steps",
+     "definition": "One thing to keep building, one pathway to try and one person to help next season.",
+     "tags": [
+      "final-reload",
+      "final-reload.future-steps"
+     ]
+    },
+    {
+     "id": "s2-c5_final-reload_strongest-skill",
+     "term": "Strongest skill",
+     "definition": "The skill you can show with the best proof.",
+     "tags": [
+      "final-reload",
+      "final-reload.strongest-skill"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_profile",
+     "term": "Profile",
+     "definition": "Who you are, in 2 sentences",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.profile"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_work-sample",
+     "term": "Work sample",
+     "definition": "Your best pieces, not all of them",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.work-sample"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_project-details",
+     "term": "Project details",
+     "definition": "What, why, how",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.project-details"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_process",
+     "term": "Process",
+     "definition": "Show how you got there",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.process"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_badges",
+     "term": "Badges",
+     "definition": "Proof of your skills",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.badges"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_safe-contact",
+     "term": "Safe contact",
+     "definition": "How to reach you, safely",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.safe-contact"
+     ]
+    },
+    {
+     "id": "s2-c5_pe-portfolio_build-a-portfolio",
+     "term": "Build a portfolio",
+     "definition": "Collect your work. Pick the best. Write the details. Design the pages. Get FeedForward. Ask a teacher. Then share it.",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.build-a-portfolio"
+     ]
+    }
+   ],
+   "version": "e52b2c9c72"
   }
  ]
 }

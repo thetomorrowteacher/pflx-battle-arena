@@ -1,6 +1,5 @@
 import fs from 'fs';
 const d=JSON.parse(fs.readFileSync(new URL('../../public/decks/season-decks.json',import.meta.url))).decks.map(x=>({k:x.checkpoint,l:x.letters.join(' + '),n:x.name.split(': ').slice(1).join(': '),s:x.subject.replace('PFLX ',''),t:x.note,c:x.cards.map(c=>[c.term,c.definition])}));
-d[9].t='Waiting: its projects have only two terms so far';
 fs.writeFileSync(process.argv[2],`<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Checkpoint flash decks</title>
 <meta name="claude:search" content="A flashcard study page with one deck for each two-week checkpoint. Pick a deck, tap the big card to flip between word and meaning, go to the next card, shuffle, or read the whole list below. Dark space look with a glowing cyan card. Like Quizlet.">
 <meta name="viewport" content="width=device-width"><link href="https://fonts.googleapis.com/css2?family=Michroma&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>
