@@ -4680,6 +4680,7 @@ function renderDecks() {
       <div style="display:flex;gap:8px;align-items:center">
         <input placeholder="Search decks…" value="${dkEsc(ui.search)}" oninput="deckSearch(this.value)" style="background:rgba(0,0,0,0.4);border:1px solid rgba(0,229,255,0.2);border-radius:6px;padding:8px 12px;font-size:0.75rem;color:#e6f8ff;outline:none;width:170px" />
         <button class="btn-arena btn-arena-gold" style="font-size:var(--pflx-fs-label,12px);padding:10px 20px" onclick="deckOpenImport()">⬆ IMPORT DECK</button>
+        ${window.baSeason ? baSeason.buttonHtml() : ''}
       </div>
     </div>
     <div id="deckGrid" style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px">${deckGridHtml()}</div>
@@ -4728,6 +4729,7 @@ function renderDecks() {
         </div>
       </div>
     </div>` : ''}
+    ${window.baSeason ? baSeason.modalHtml() : ''}
   </main>`;
 }
 
@@ -11969,6 +11971,7 @@ function renderEsportsScreen() { return '<div style="padding:40px;text-align:cen
 render();
 </script>
 <script src="/creator-showdown.js"></script>
+<script src="/season-decks.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════════
      PFLX BATTLE ARENA · PLATFORM SSO BRIDGE

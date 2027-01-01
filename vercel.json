@@ -40,6 +40,10 @@
       "destination": "/public/creator-showdown.js"
     },
     {
+      "source": "/season-decks.js",
+      "destination": "/public/season-decks.js"
+    },
+    {
       "source": "/showdown-packs/:path*",
       "destination": "/public/showdown-packs/:path*"
     }
