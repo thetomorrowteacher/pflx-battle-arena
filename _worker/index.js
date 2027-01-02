@@ -8,7 +8,8 @@ const EXACT = {
   '/creator.html': '/public/creator.html',
   '/xrush': '/public/xrush.html',
   '/creator-sprint.js': '/public/creator-sprint.js',
-  '/creator-showdown.js': '/public/creator-showdown.js'
+  '/creator-showdown.js': '/public/creator-showdown.js',
+  '/season-decks.js': '/public/season-decks.js'
 };
 const PREFIX = ['/games/', '/vendor/', '/assets/', '/showdown-packs/'];
 

@@ -1,0 +1,2743 @@
+{
+ "format": "pflx.season-decks.v1",
+ "status": "draft",
+ "decks": [
+  {
+   "id": "pflx_alpha",
+   "name": "Alpha: The Alter Ego Project",
+   "subject": "PFLX Season 1",
+   "season": "s1",
+   "checkpoint": "s1-c1",
+   "letters": [
+    "Alpha"
+   ],
+   "projects": [
+    "alter-ego"
+   ],
+   "status": "draft",
+   "note": "Short deck, only 6 words so far",
+   "cards": [
+    {
+     "id": "alpha_alter-ego_alter-ego",
+     "term": "Alter ego",
+     "definition": "Another side of you that you design.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.alter-ego"
+     ]
+    },
+    {
+     "id": "alpha_alter-ego_personality-trait-inventory",
+     "term": "Personality Trait Inventory",
+     "definition": "A page of questions that helps you see what you are like.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.personality-trait-inventory"
+     ]
+    },
+    {
+     "id": "alpha_alter-ego_character-forge",
+     "term": "Character Forge",
+     "definition": "The X-Gem that turns your traits into a character.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.character-forge"
+     ]
+    },
+    {
+     "id": "alpha_alter-ego_character-prompt",
+     "term": "Character Prompt",
+     "definition": "The words you give an AI so it can draw your character.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.character-prompt"
+     ]
+    },
+    {
+     "id": "alpha_alter-ego_character-profile",
+     "term": "Character Profile",
+     "definition": "The slide with your character’s picture, name, powers and story.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.character-profile"
+     ]
+    },
+    {
+     "id": "alpha_alter-ego_digital-portfolio",
+     "term": "Digital Portfolio",
+     "definition": "Your slides in Canva with all your best work.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.digital-portfolio"
+     ]
+    }
+   ],
+   "version": "35bec4952c"
+  },
+  {
+   "id": "pflx_beta",
+   "name": "Beta: The Alter Ego Project",
+   "subject": "PFLX Season 1",
+   "season": "s1",
+   "checkpoint": "s1-c2",
+   "letters": [
+    "Beta"
+   ],
+   "projects": [
+    "alter-ego"
+   ],
+   "status": "draft",
+   "note": "9 new words, 1 for review",
+   "cards": [
+    {
+     "id": "beta_alter-ego_brand-board",
+     "term": "Brand Board",
+     "definition": "One page with your brand name, logo, slogan, vision, colors and fonts.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.brand-board"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_brand-name-for-your-board",
+     "term": "Brand name for your board",
+     "definition": "A name that is easy to say, easy to spell and easy to remember.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.brand-name-for-your-board"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_logo",
+     "term": "Logo",
+     "definition": "A simple picture or word that stands for your brand. Make 3: color, white and black.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.logo"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_slogan",
+     "term": "Slogan",
+     "definition": "A short, strong line that says what your brand promises.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.slogan"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_vision-statement",
+     "term": "Vision statement",
+     "definition": "One sentence that says why your brand exists: “We help ___ to ___ so that ___.”",
+     "tags": [
+      "alter-ego",
+      "alter-ego.vision-statement"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_color-palette",
+     "term": "Color palette",
+     "definition": "The 3 to 5 colors your brand always uses.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.color-palette"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_hex-code",
+     "term": "Hex code",
+     "definition": "A code for one exact color, like #FF8800.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.hex-code"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_typography",
+     "term": "Typography",
+     "definition": "The fonts you choose. Pick 1 for headlines and 1 for reading.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.typography"
+     ]
+    },
+    {
+     "id": "beta_pe-branding_build-a-personal-brand",
+     "term": "Build a personal brand",
+     "definition": "Know yourself. Make your alter ego. Pick a look. Write your story. Ask how people see you. Share it.",
+     "tags": [
+      "alter-ego",
+      "pe-branding.build-a-personal-brand"
+     ]
+    },
+    {
+     "id": "beta_alter-ego_alter-ego",
+     "term": "Alter ego",
+     "definition": "Another side of you that you design.",
+     "tags": [
+      "alter-ego",
+      "alter-ego.alter-ego"
+     ]
+    }
+   ],
+   "version": "389d0b30ca"
+  },
+  {
+   "id": "pflx_gamma",
+   "name": "Gamma: The Digital Citizen and the Age of AI",
+   "subject": "PFLX Season 1",
+   "season": "s1",
+   "checkpoint": "s1-c3",
+   "letters": [
+    "Gamma"
+   ],
+   "projects": [
+    "digital-citizen"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "gamma_digital-citizen_digital-citizen",
+     "term": "Digital citizen",
+     "definition": "Someone who is safe, kind and smart online.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-citizen"
+     ]
+    },
+    {
+     "id": "gamma_digital-citizen_digital-footprint",
+     "term": "Digital footprint",
+     "definition": "Everything people can find about you online.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-footprint"
+     ]
+    },
+    {
+     "id": "gamma_digital-citizen_digital-citizen-code",
+     "term": "Digital Citizen Code",
+     "definition": "Your own 6 rules for being online. Each rule starts with “I will…”.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.digital-citizen-code"
+     ]
+    },
+    {
+     "id": "gamma_digital-citizen_source",
+     "term": "Source",
+     "definition": "Where a fact comes from. Check who said it and when.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.source"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_privacy",
+     "term": "Privacy",
+     "definition": "What you keep to yourself",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.privacy"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_kindness",
+     "term": "Kindness",
+     "definition": "Real people read your words",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.kindness"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_check-facts",
+     "term": "Check facts",
+     "definition": "Is it true? Who says so?",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.check-facts"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_credit",
+     "term": "Credit",
+     "definition": "Say who made it",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.credit"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_balance",
+     "term": "Balance",
+     "definition": "Time with and without a screen",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.balance"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_before-you-share",
+     "term": "Before you share",
+     "definition": "Stop. Is it true? Is it kind? Is it private? Share it, or not.",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.before-you-share"
+     ]
+    },
+    {
+     "id": "gamma_cs-digital-citizen_a-strong-password-is",
+     "term": "A strong password is…",
+     "definition": "Long and only yours",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.a-strong-password-is"
+     ]
+    }
+   ],
+   "version": "384b4158ea"
+  },
+  {
+   "id": "pflx_delta",
+   "name": "Delta: The Digital Citizen and the Age of AI",
+   "subject": "PFLX Season 1",
+   "season": "s1",
+   "checkpoint": "s1-c4",
+   "letters": [
+    "Delta"
+   ],
+   "projects": [
+    "digital-citizen"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "delta_digital-citizen_ai",
+     "term": "AI",
+     "definition": "A computer program that learns from many examples. It can write, draw and answer, and it can be wrong.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai"
+     ]
+    },
+    {
+     "id": "delta_digital-citizen_prompt",
+     "term": "Prompt",
+     "definition": "The words you type to tell an AI what you want.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.prompt"
+     ]
+    },
+    {
+     "id": "delta_digital-citizen_ai-mistake",
+     "term": "AI mistake",
+     "definition": "When an AI sounds sure but is wrong. Always check.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-mistake"
+     ]
+    },
+    {
+     "id": "delta_digital-citizen_ai-promise",
+     "term": "AI Promise",
+     "definition": "Your own rules for AI: when you use it, when you do it yourself, and how you say it helped.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-promise"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_role",
+     "term": "Role",
+     "definition": "Who should answer",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.role"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_task",
+     "term": "Task",
+     "definition": "What you want",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.task"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_context",
+     "term": "Context",
+     "definition": "What it needs to know",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.context"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_format",
+     "term": "Format",
+     "definition": "How the answer should look",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.format"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_limits",
+     "term": "Limits",
+     "definition": "What it must not do",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.limits"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_iterate",
+     "term": "Iterate",
+     "definition": "Look, change, ask again",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.iterate"
+     ]
+    },
+    {
+     "id": "delta_cs-prompt_make-a-prompt-better",
+     "term": "Make a prompt better",
+     "definition": "Write a first try. Read the answer. Find what is wrong. Add context or limits. Try again. Check the facts.",
+     "tags": [
+      "digital-citizen",
+      "cs-prompt.make-a-prompt-better"
+     ]
+    }
+   ],
+   "version": "6bed54c2e9"
+  },
+  {
+   "id": "pflx_epsilon",
+   "name": "Epsilon: The Digital Citizen and the Age of AI",
+   "subject": "PFLX Season 1",
+   "season": "s1",
+   "checkpoint": "s1-c5",
+   "letters": [
+    "Epsilon"
+   ],
+   "projects": [
+    "digital-citizen"
+   ],
+   "status": "draft",
+   "note": "3 new words, 7 for review",
+   "cards": [
+    {
+     "id": "epsilon_digital-citizen_campaign",
+     "term": "Campaign",
+     "definition": "Posts or pages with one clear message that ask people to do something.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.campaign"
+     ]
+    },
+    {
+     "id": "epsilon_digital-citizen_rumor",
+     "term": "Rumor",
+     "definition": "A story people share before anyone checks if it is true.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.rumor"
+     ]
+    },
+    {
+     "id": "epsilon_digital-citizen_fake-ai-picture",
+     "term": "Fake AI picture",
+     "definition": "A picture made by AI that tries to look like a real photo.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.fake-ai-picture"
+     ]
+    },
+    {
+     "id": "epsilon_cs-digital-citizen_kindness",
+     "term": "Kindness",
+     "definition": "Real people read your words",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.kindness"
+     ]
+    },
+    {
+     "id": "epsilon_cs-digital-citizen_check-facts",
+     "term": "Check facts",
+     "definition": "Is it true? Who says so?",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.check-facts"
+     ]
+    },
+    {
+     "id": "epsilon_cs-digital-citizen_credit",
+     "term": "Credit",
+     "definition": "Say who made it",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.credit"
+     ]
+    },
+    {
+     "id": "epsilon_cs-digital-citizen_before-you-share",
+     "term": "Before you share",
+     "definition": "Stop. Is it true? Is it kind? Is it private? Share it, or not.",
+     "tags": [
+      "digital-citizen",
+      "cs-digital-citizen.before-you-share"
+     ]
+    },
+    {
+     "id": "epsilon_digital-citizen_prompt",
+     "term": "Prompt",
+     "definition": "The words you type to tell an AI what you want.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.prompt"
+     ]
+    },
+    {
+     "id": "epsilon_digital-citizen_ai-mistake",
+     "term": "AI mistake",
+     "definition": "When an AI sounds sure but is wrong. Always check.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-mistake"
+     ]
+    },
+    {
+     "id": "epsilon_digital-citizen_ai-promise",
+     "term": "AI Promise",
+     "definition": "Your own rules for AI: when you use it, when you do it yourself, and how you say it helped.",
+     "tags": [
+      "digital-citizen",
+      "digital-citizen.ai-promise"
+     ]
+    }
+   ],
+   "version": "7bdcc2db3b"
+  },
+  {
+   "id": "pflx_zeta",
+   "name": "Zeta: BrandBuilder Phase 1",
+   "subject": "PFLX Season 2",
+   "season": "s2",
+   "checkpoint": "s2-c1",
+   "letters": [
+    "Zeta"
+   ],
+   "projects": [
+    "brandbuilder-1"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "zeta_season_brandbuilder",
+     "term": "BrandBuilder",
+     "definition": "The big project. Help a client, build your idea and show it.",
+     "tags": [
+      "brandbuilder-1",
+      "season.brandbuilder"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_empathize",
+     "term": "Empathize",
+     "definition": "Step 1. Understand how someone else feels and what they need.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.empathize"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_define",
+     "term": "Define",
+     "definition": "Step 2. Say the problem clearly in one sentence.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.define"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_client",
+     "term": "Client",
+     "definition": "The person you build for. Their problem is your project.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.client"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_client-briefing",
+     "term": "Client Briefing",
+     "definition": "The story that tells you about your client and their problem.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.client-briefing"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_nexus-narratives",
+     "term": "Nexus Narratives",
+     "definition": "Short picture stories about the clients and their cities.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.nexus-narratives"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_clientcall",
+     "term": "ClientCall",
+     "definition": "The X-Gem that lets you interview your client.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.clientcall"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_client-profile",
+     "term": "Client Profile",
+     "definition": "A page with the key facts about your client. Fill it in with your team.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.client-profile"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_empathy-map",
+     "term": "Empathy Map",
+     "definition": "A chart of what your client says, thinks, does and feels about the problem.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.empathy-map"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_says",
+     "term": "Says",
+     "definition": "Empathy Map box: the words your client tells you about the problem.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.says"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_thinks",
+     "term": "Thinks",
+     "definition": "Empathy Map box: the ideas and worries in your client’s head that they may not say.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.thinks"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_does",
+     "term": "Does",
+     "definition": "Empathy Map box: the actions your client takes because of the problem.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.does"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_feels",
+     "term": "Feels",
+     "definition": "Empathy Map box: the emotions the problem gives your client.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.feels"
+     ]
+    },
+    {
+     "id": "zeta_brandbuilder_problem-statement",
+     "term": "Problem Statement",
+     "definition": "One short sentence: who needs what, and why.",
+     "tags": [
+      "brandbuilder-1",
+      "brandbuilder.problem-statement"
+     ]
+    },
+    {
+     "id": "zeta_pe-brandbuilder_how-a-brandbuilder-works",
+     "term": "How a BrandBuilder works",
+     "definition": "Know your client. Get ideas. Build it. Test it. Make it better. Show it.",
+     "tags": [
+      "brandbuilder-1",
+      "pe-brandbuilder.how-a-brandbuilder-works"
+     ]
+    }
+   ],
+   "version": "491b3c879b"
+  },
+  {
+   "id": "pflx_theta",
+   "name": "Theta: SparkLab",
+   "subject": "PFLX Season 2",
+   "season": "s2",
+   "checkpoint": "s2-c2",
+   "letters": [
+    "Theta"
+   ],
+   "projects": [
+    "sparklab"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "theta_sparklab_sparklab",
+     "term": "SparkLab",
+     "definition": "The ideation development game. You turn bad ideas into 1 great idea.",
+     "tags": [
+      "sparklab",
+      "sparklab.sparklab"
+     ]
+    },
+    {
+     "id": "theta_sparklab_ideate",
+     "term": "Ideate",
+     "definition": "Step 3. Think of many ideas before you pick one.",
+     "tags": [
+      "sparklab",
+      "sparklab.ideate"
+     ]
+    },
+    {
+     "id": "theta_sparklab_flipped-idea",
+     "term": "Flipped idea",
+     "definition": "A bad idea turned around to make a good one.",
+     "tags": [
+      "sparklab",
+      "sparklab.flipped-idea"
+     ]
+    },
+    {
+     "id": "theta_sparklab_ideation-development-form",
+     "term": "Ideation Development Form",
+     "definition": "The page where your team keeps its 3 ideas and sketches.",
+     "tags": [
+      "sparklab",
+      "sparklab.ideation-development-form"
+     ]
+    },
+    {
+     "id": "theta_sparklab_thinktable",
+     "term": "ThinkTable",
+     "definition": "The X-Gem that helps you make your ideas better in SparkLab.",
+     "tags": [
+      "sparklab",
+      "sparklab.thinktable"
+     ]
+    },
+    {
+     "id": "theta_sparklab_brainstorming",
+     "term": "Brainstorming",
+     "definition": "Say many ideas fast.",
+     "tags": [
+      "sparklab",
+      "sparklab.brainstorming"
+     ]
+    },
+    {
+     "id": "theta_sparklab_worst-idea",
+     "term": "Worst Idea",
+     "definition": "Think of bad ideas. Then flip them.",
+     "tags": [
+      "sparklab",
+      "sparklab.worst-idea"
+     ]
+    },
+    {
+     "id": "theta_sparklab_mind-mapping",
+     "term": "Mind Mapping",
+     "definition": "Draw how ideas connect.",
+     "tags": [
+      "sparklab",
+      "sparklab.mind-mapping"
+     ]
+    },
+    {
+     "id": "theta_sparklab_brainwriting",
+     "term": "Brainwriting",
+     "definition": "Write quietly. Then pass it on.",
+     "tags": [
+      "sparklab",
+      "sparklab.brainwriting"
+     ]
+    },
+    {
+     "id": "theta_sparklab_questioning-assumptions",
+     "term": "Questioning Assumptions",
+     "definition": "Ask: is that really true?",
+     "tags": [
+      "sparklab",
+      "sparklab.questioning-assumptions"
+     ]
+    },
+    {
+     "id": "theta_sparklab_scamper",
+     "term": "SCAMPER",
+     "definition": "Change one part of an idea.",
+     "tags": [
+      "sparklab",
+      "sparklab.scamper"
+     ]
+    },
+    {
+     "id": "theta_sparklab_sketching",
+     "term": "Sketching",
+     "definition": "Draw first. Talk later.",
+     "tags": [
+      "sparklab",
+      "sparklab.sketching"
+     ]
+    }
+   ],
+   "version": "f3118d692f"
+  },
+  {
+   "id": "pflx_iota",
+   "name": "Iota: SparkLab",
+   "subject": "PFLX Season 2",
+   "season": "s2",
+   "checkpoint": "s2-c3",
+   "letters": [
+    "Iota"
+   ],
+   "projects": [
+    "sparklab"
+   ],
+   "status": "draft",
+   "note": "3 new words, 7 for review",
+   "cards": [
+    {
+     "id": "iota_sparklab_concept-art",
+     "term": "Concept art",
+     "definition": "A first picture of how your idea could look.",
+     "tags": [
+      "sparklab",
+      "sparklab.concept-art"
+     ]
+    },
+    {
+     "id": "iota_sparklab_different-angle",
+     "term": "Different angle",
+     "definition": "The same idea from another side, like the top or inside. It helps you plan how to build it.",
+     "tags": [
+      "sparklab",
+      "sparklab.different-angle"
+     ]
+    },
+    {
+     "id": "iota_sparklab_project-development-infographic",
+     "term": "Project Development Infographic",
+     "definition": "One slide that shows your final idea from different angles, with short notes.",
+     "tags": [
+      "sparklab",
+      "sparklab.project-development-infographic"
+     ]
+    },
+    {
+     "id": "iota_sparklab_sparklab",
+     "term": "SparkLab",
+     "definition": "The ideation development game. You turn bad ideas into 1 great idea.",
+     "tags": [
+      "sparklab",
+      "sparklab.sparklab"
+     ]
+    },
+    {
+     "id": "iota_sparklab_ideate",
+     "term": "Ideate",
+     "definition": "Step 3. Think of many ideas before you pick one.",
+     "tags": [
+      "sparklab",
+      "sparklab.ideate"
+     ]
+    },
+    {
+     "id": "iota_sparklab_scamper",
+     "term": "SCAMPER",
+     "definition": "Change one part of an idea.",
+     "tags": [
+      "sparklab",
+      "sparklab.scamper"
+     ]
+    },
+    {
+     "id": "iota_sparklab_sketching",
+     "term": "Sketching",
+     "definition": "Draw first. Talk later.",
+     "tags": [
+      "sparklab",
+      "sparklab.sketching"
+     ]
+    },
+    {
+     "id": "iota_sparklab_flipped-idea",
+     "term": "Flipped idea",
+     "definition": "A bad idea turned around to make a good one.",
+     "tags": [
+      "sparklab",
+      "sparklab.flipped-idea"
+     ]
+    },
+    {
+     "id": "iota_sparklab_thinktable",
+     "term": "ThinkTable",
+     "definition": "The X-Gem that helps you make your ideas better in SparkLab.",
+     "tags": [
+      "sparklab",
+      "sparklab.thinktable"
+     ]
+    },
+    {
+     "id": "iota_sparklab_worst-idea",
+     "term": "Worst Idea",
+     "definition": "Think of bad ideas. Then flip them.",
+     "tags": [
+      "sparklab",
+      "sparklab.worst-idea"
+     ]
+    }
+   ],
+   "version": "7b4dc3d3e9"
+  },
+  {
+   "id": "pflx_kappa",
+   "name": "Kappa: Pitch Stage",
+   "subject": "PFLX Season 2",
+   "season": "s2",
+   "checkpoint": "s2-c4",
+   "letters": [
+    "Kappa"
+   ],
+   "projects": [
+    "pitch-stage"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "kappa_season_pitch-stage",
+     "term": "Pitch Stage",
+     "definition": "The part of the season where you say your idea out loud in a short pitch.",
+     "tags": [
+      "pitch-stage",
+      "season.pitch-stage"
+     ]
+    },
+    {
+     "id": "kappa_pitch-stage_pitch",
+     "term": "Pitch",
+     "definition": "A short talk that makes people want to know more about your idea.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch"
+     ]
+    },
+    {
+     "id": "kappa_pitch-stage_pitch-deck",
+     "term": "Pitch deck",
+     "definition": "The slides for your pitch. One slide for each step, with 10 words or fewer.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch-deck"
+     ]
+    },
+    {
+     "id": "kappa_pitch-stage_script",
+     "term": "Script",
+     "definition": "The words you plan to say, written down.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.script"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_greeting-and-tagline",
+     "term": "Greeting and tagline",
+     "definition": "Say who you are in one strong line",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.greeting-and-tagline"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_problem",
+     "term": "Problem",
+     "definition": "Why this matters now",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.problem"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_solution",
+     "term": "Solution",
+     "definition": "What you made and how it helps",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.solution"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_call-to-action",
+     "term": "Call to action",
+     "definition": "What you want them to do",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.call-to-action"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_wrap-up",
+     "term": "Wrap-up",
+     "definition": "End with your strongest words",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.wrap-up"
+     ]
+    },
+    {
+     "id": "kappa_pe-pitch_a-tagline-is",
+     "term": "A tagline is…",
+     "definition": "One short line people remember",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.a-tagline-is"
+     ]
+    }
+   ],
+   "version": "fedcc03a2f"
+  },
+  {
+   "id": "pflx_lambda",
+   "name": "Lambda: Pitch Stage",
+   "subject": "PFLX Season 2",
+   "season": "s2",
+   "checkpoint": "s2-c5",
+   "letters": [
+    "Lambda"
+   ],
+   "projects": [
+    "pitch-stage"
+   ],
+   "status": "draft",
+   "note": "4 new words, 6 for review",
+   "cards": [
+    {
+     "id": "lambda_pitch-stage_audience",
+     "term": "Audience",
+     "definition": "The people who watch or listen to you.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.audience"
+     ]
+    },
+    {
+     "id": "lambda_pitch-stage_tell-back-test",
+     "term": "Tell-back test",
+     "definition": "Give your pitch, then ask someone to say it back in 1 sentence. If they can, it is clear.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.tell-back-test"
+     ]
+    },
+    {
+     "id": "lambda_pe-pitch_give-the-pitch",
+     "term": "Give the pitch",
+     "definition": "Greeting and tagline. Problem. Solution. Call to action. Wrap-up.",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.give-the-pitch"
+     ]
+    },
+    {
+     "id": "lambda_pe-pitch_how-do-you-get-better",
+     "term": "How do you get better?",
+     "definition": "Practice, record, watch, change",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.how-do-you-get-better"
+     ]
+    },
+    {
+     "id": "lambda_season_pitch-stage",
+     "term": "Pitch Stage",
+     "definition": "The part of the season where you say your idea out loud in a short pitch.",
+     "tags": [
+      "pitch-stage",
+      "season.pitch-stage"
+     ]
+    },
+    {
+     "id": "lambda_pitch-stage_pitch",
+     "term": "Pitch",
+     "definition": "A short talk that makes people want to know more about your idea.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch"
+     ]
+    },
+    {
+     "id": "lambda_pitch-stage_pitch-deck",
+     "term": "Pitch deck",
+     "definition": "The slides for your pitch. One slide for each step, with 10 words or fewer.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.pitch-deck"
+     ]
+    },
+    {
+     "id": "lambda_pitch-stage_script",
+     "term": "Script",
+     "definition": "The words you plan to say, written down.",
+     "tags": [
+      "pitch-stage",
+      "pitch-stage.script"
+     ]
+    },
+    {
+     "id": "lambda_pe-pitch_problem",
+     "term": "Problem",
+     "definition": "Why this matters now",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.problem"
+     ]
+    },
+    {
+     "id": "lambda_pe-pitch_solution",
+     "term": "Solution",
+     "definition": "What you made and how it helps",
+     "tags": [
+      "pitch-stage",
+      "pe-pitch.solution"
+     ]
+    }
+   ],
+   "version": "3f77efc8c7"
+  },
+  {
+   "id": "pflx_nu",
+   "name": "Nu: Developer’s Workshop 1 with ProtoDev",
+   "subject": "PFLX Season 3",
+   "season": "s3",
+   "checkpoint": "s3-c1",
+   "letters": [
+    "Nu"
+   ],
+   "projects": [
+    "developers-workshop-1"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "nu_pflx_entry-number",
+     "term": "Entry number",
+     "definition": "The number on each Growth Log entry. Keep counting up. Never start again at 1.",
+     "tags": [
+      "developers-workshop-1",
+      "pflx.entry-number"
+     ]
+    },
+    {
+     "id": "nu_workshop_developers-workshop",
+     "term": "Developer’s Workshop",
+     "definition": "The Prototype stage. You learn and use the skills to build your idea.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.developers-workshop"
+     ]
+    },
+    {
+     "id": "nu_workshop_prototype",
+     "term": "Prototype",
+     "definition": "An early working version of your idea that proves how it works.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.prototype"
+     ]
+    },
+    {
+     "id": "nu_workshop_protodev",
+     "term": "ProtoDev",
+     "definition": "Your build coach. It scans your idea, picks your tools and gives you a Build Map.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.protodev"
+     ]
+    },
+    {
+     "id": "nu_workshop_build-map",
+     "term": "Build Map",
+     "definition": "ProtoDev’s plan for your build: your main tool, your first 3 steps and your sprints.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.build-map"
+     ]
+    },
+    {
+     "id": "nu_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.daily-growth-log"
+     ]
+    },
+    {
+     "id": "nu_workshop_starting-state",
+     "term": "Starting State",
+     "definition": "Your entry number, a photo of your project now, the details and your goals for today.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.starting-state"
+     ]
+    },
+    {
+     "id": "nu_workshop_x-gem-md-file",
+     "term": "X-Gem MD file",
+     "definition": "The file you download and attach to an AI chat to turn it into your own X-Gem.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.x-gem-md-file"
+     ]
+    },
+    {
+     "id": "nu_workshop_x-gem-start-prompt",
+     "term": "X-Gem start prompt",
+     "definition": "The first message that starts an X-Gem: “You are now (name). Read the attached file and follow it exactly for the rest of this chat. Start now.”",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.x-gem-start-prompt"
+     ]
+    },
+    {
+     "id": "nu_workshop_design-thinking",
+     "term": "Design thinking",
+     "definition": "A way to solve problems for people, step by step.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.design-thinking"
+     ]
+    },
+    {
+     "id": "nu_workshop_3d-modeling",
+     "term": "3D modeling",
+     "definition": "Building objects in 3D space. Tools: Tinkercad, Blender, Onshape, Fusion 360.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.3d-modeling"
+     ]
+    },
+    {
+     "id": "nu_workshop_animation",
+     "term": "Animation",
+     "definition": "Making images and characters move. Tools: Canva animations, Blender, After Effects.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.animation"
+     ]
+    },
+    {
+     "id": "nu_workshop_app-design-ui-ux",
+     "term": "App design (UI/UX)",
+     "definition": "Designing an app’s screens and how you move between them. Tools: Figma, Canva, Code.org App Lab.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.app-design-ui-ux"
+     ]
+    },
+    {
+     "id": "nu_workshop_digital-illustration",
+     "term": "Digital illustration",
+     "definition": "Drawing and painting art on a computer or tablet. Tools: Affinity Designer, Canva, Procreate.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.digital-illustration"
+     ]
+    },
+    {
+     "id": "nu_workshop_game-design",
+     "term": "Game design",
+     "definition": "Designing how a game plays. Tools: Scratch, MakeCode Arcade, Roblox Studio, Godot, Unity.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.game-design"
+     ]
+    },
+    {
+     "id": "nu_workshop_graphic-design",
+     "term": "Graphic design",
+     "definition": "Making visuals that communicate: logos, posters, layouts. Tools: Canva, Adobe Express, Affinity Designer.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.graphic-design"
+     ]
+    },
+    {
+     "id": "nu_workshop_photo-editing",
+     "term": "Photo editing",
+     "definition": "Cropping, color grading and cutting out backgrounds. Tools: Canva, Affinity Photo.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.photo-editing"
+     ]
+    },
+    {
+     "id": "nu_workshop_robotics",
+     "term": "Robotics",
+     "definition": "Building machines that move and sense.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.robotics"
+     ]
+    },
+    {
+     "id": "nu_workshop_sound-design",
+     "term": "Sound design",
+     "definition": "Making and mixing music, effects and voice. Tools: GarageBand, BandLab.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.sound-design"
+     ]
+    },
+    {
+     "id": "nu_workshop_video-production",
+     "term": "Video production",
+     "definition": "Filming and editing video. Tools: CapCut, Premiere Pro.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.video-production"
+     ]
+    },
+    {
+     "id": "nu_workshop_web-design",
+     "term": "Web design",
+     "definition": "Building a site’s pages and layout. Tools: Google Sites, CodeHS (HTML/CSS/JS).",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.web-design"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_theme",
+     "term": "Theme",
+     "definition": "The big idea of the story.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.theme"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_characters",
+     "term": "Characters",
+     "definition": "Who is in the story. Every main character wants something.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.characters"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_setting",
+     "term": "Setting",
+     "definition": "Where and when the story happens.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.setting"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_plot",
+     "term": "Plot",
+     "definition": "What happens, in order. One thing makes the next thing happen, like dominoes.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.plot"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_conflict",
+     "term": "Conflict",
+     "definition": "The big problem that makes it hard. It can come from outside or inside the character.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.conflict"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_point-of-view",
+     "term": "Point of view",
+     "definition": "Who tells the story.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.point-of-view"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_style",
+     "term": "Style",
+     "definition": "How the story looks and feels. It is your own voice.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.style"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_story-loop",
+     "term": "Story loop",
+     "definition": "4 steps that keep people watching. Great stories join many loops.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.story-loop"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_stakes",
+     "term": "Stakes",
+     "definition": "Make us care. Who do we cheer for, what can they lose, and why must they hurry?",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.stakes"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_big-question",
+     "term": "Big question",
+     "definition": "Tell us enough to make us ask: what will happen?",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.big-question"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_head-fake",
+     "term": "Head fake",
+     "definition": "Let us think one thing will happen. Then surprise us.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.head-fake"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_rehook",
+     "term": "Rehook",
+     "definition": "Right after the surprise, open a new question.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.rehook"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_climax",
+     "term": "Climax",
+     "definition": "The biggest moment, near the end. The main problem gets solved here.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.climax"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_story-beats",
+     "term": "Story beats",
+     "definition": "The big moments of a story.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.story-beats"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_chapter",
+     "term": "Chapter",
+     "definition": "One part of the story, like the start, the middle or the end.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.chapter"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_storyboard",
+     "term": "Storyboard",
+     "definition": "Your story as pictures and words in boxes, like a comic strip. One box is one shot.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.storyboard"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_panel",
+     "term": "Panel",
+     "definition": "One box of a storyboard.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.panel"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_animatic",
+     "term": "Animatic",
+     "definition": "Your storyboard panels playing like a video.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.animatic"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_wide-shot",
+     "term": "Wide shot",
+     "definition": "Shows the whole place, so we know where we are.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.wide-shot"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_medium-shot",
+     "term": "Medium shot",
+     "definition": "Shows a person from the waist up.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.medium-shot"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_close-up",
+     "term": "Close-up",
+     "definition": "Gets close to a face to show a strong feeling.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.close-up"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_over-the-shoulder",
+     "term": "Over the shoulder",
+     "definition": "The camera is behind one person and looks past their shoulder.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.over-the-shoulder"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_point-of-view-shot",
+     "term": "Point of view shot",
+     "definition": "We see what the character sees.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.point-of-view-shot"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_high-angle",
+     "term": "High angle",
+     "definition": "The camera looks down. The person looks small.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.high-angle"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_low-angle",
+     "term": "Low angle",
+     "definition": "The camera looks up. The person looks powerful.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.low-angle"
+     ]
+    },
+    {
+     "id": "nu_storybuilding-nexus_storyboard-pro",
+     "term": "Storyboard Pro",
+     "definition": "A pro app for making storyboards and animatics.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.storyboard-pro"
+     ]
+    },
+    {
+     "id": "nu_pe-brandbuilder_core-pathway",
+     "term": "Core Pathway",
+     "definition": "The skill you build with",
+     "tags": [
+      "developers-workshop-1",
+      "pe-brandbuilder.core-pathway"
+     ]
+    }
+   ],
+   "version": "44e4d5a0f6"
+  },
+  {
+   "id": "pflx_omicron",
+   "name": "Omicron: Developer’s Workshop 1 with ProtoDev",
+   "subject": "PFLX Season 3",
+   "season": "s3",
+   "checkpoint": "s3-c2",
+   "letters": [
+    "Omicron"
+   ],
+   "projects": [
+    "developers-workshop-1"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "omicron_workshop_ending-state",
+     "term": "Ending State",
+     "definition": "A photo of your new progress, what you got done and your goals for next session.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.ending-state"
+     ]
+    },
+    {
+     "id": "omicron_workshop_adobe-express",
+     "term": "Adobe Express",
+     "definition": "A quick graphic and social design app in the browser. Good for posters and short video.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.adobe-express"
+     ]
+    },
+    {
+     "id": "omicron_workshop_affinity-by-canva",
+     "term": "Affinity (by Canva)",
+     "definition": "A free pro design app for Mac and Windows. Best for vector logos and laser-ready files.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.affinity-by-canva"
+     ]
+    },
+    {
+     "id": "omicron_workshop_blender",
+     "term": "Blender",
+     "definition": "A free 3D app for modeling, animation and rendering. Needs a capable computer.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.blender"
+     ]
+    },
+    {
+     "id": "omicron_workshop_cad",
+     "term": "CAD",
+     "definition": "Computer-aided design. Designing real parts with exact measurements. Tools: Tinkercad, Onshape, Fusion 360.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.cad"
+     ]
+    },
+    {
+     "id": "omicron_workshop_canva",
+     "term": "Canva",
+     "definition": "A design app for slides, posters, mock-ups and simple video. Works on any device.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.canva"
+     ]
+    },
+    {
+     "id": "omicron_workshop_capcut",
+     "term": "CapCut",
+     "definition": "A free video editor on web, phone and desktop. Good for demo videos and campaigns.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.capcut"
+     ]
+    },
+    {
+     "id": "omicron_workshop_figma",
+     "term": "Figma",
+     "definition": "A free app-design tool in the browser. Build screens and click through them like a real app.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.figma"
+     ]
+    },
+    {
+     "id": "omicron_workshop_fusion-360",
+     "term": "Fusion 360",
+     "definition": "Pro CAD for Mac and Windows. Precise parts, moving joints and photoreal renders.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.fusion-360"
+     ]
+    },
+    {
+     "id": "omicron_workshop_godot",
+     "term": "Godot",
+     "definition": "A free game engine for Mac and Windows. 2D first, then 3D.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.godot"
+     ]
+    },
+    {
+     "id": "omicron_workshop_makecode-arcade",
+     "term": "MakeCode Arcade",
+     "definition": "A free browser tool for making retro arcade games with blocks or JavaScript.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.makecode-arcade"
+     ]
+    },
+    {
+     "id": "omicron_workshop_minecraft-education",
+     "term": "Minecraft Education",
+     "definition": "Build cities, environments and simulations in Minecraft with a school license.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.minecraft-education"
+     ]
+    },
+    {
+     "id": "omicron_workshop_onshape",
+     "term": "Onshape",
+     "definition": "Pro CAD that runs in the browser, so it works on a Chromebook. Exact parts and assemblies.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.onshape"
+     ]
+    },
+    {
+     "id": "omicron_workshop_premiere-pro",
+     "term": "Premiere Pro",
+     "definition": "Professional video editing software for longer, more advanced edits.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.premiere-pro"
+     ]
+    },
+    {
+     "id": "omicron_workshop_roblox-studio",
+     "term": "Roblox Studio",
+     "definition": "Build and publish 3D worlds and games in Roblox. Ask your host first.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.roblox-studio"
+     ]
+    },
+    {
+     "id": "omicron_workshop_scratch",
+     "term": "Scratch",
+     "definition": "A free block-coding site. The fastest way to prototype a game or interactive story.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.scratch"
+     ]
+    },
+    {
+     "id": "omicron_workshop_tinkercad",
+     "term": "Tinkercad",
+     "definition": "Free 3D design in the browser. Drag shapes, group them and export an STL to print.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.tinkercad"
+     ]
+    },
+    {
+     "id": "omicron_workshop_unity",
+     "term": "Unity",
+     "definition": "A professional game engine for bigger 3D games. Large install, Mac or Windows.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.unity"
+     ]
+    },
+    {
+     "id": "omicron_pe-brandbuilder_sprint",
+     "term": "Sprint",
+     "definition": "A short time to build one part",
+     "tags": [
+      "developers-workshop-1",
+      "pe-brandbuilder.sprint"
+     ]
+    },
+    {
+     "id": "omicron_pflx_entry-number",
+     "term": "Entry number",
+     "definition": "The number on each Growth Log entry. Keep counting up. Never start again at 1.",
+     "tags": [
+      "developers-workshop-1",
+      "pflx.entry-number"
+     ]
+    },
+    {
+     "id": "omicron_workshop_developers-workshop",
+     "term": "Developer’s Workshop",
+     "definition": "The Prototype stage. You learn and use the skills to build your idea.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.developers-workshop"
+     ]
+    },
+    {
+     "id": "omicron_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.daily-growth-log"
+     ]
+    }
+   ],
+   "version": "6fc6bdfb75"
+  },
+  {
+   "id": "pflx_pi",
+   "name": "Pi: Developer’s Workshop 1 with ProtoDev",
+   "subject": "PFLX Season 3",
+   "season": "s3",
+   "checkpoint": "s3-c3",
+   "letters": [
+    "Pi"
+   ],
+   "projects": [
+    "developers-workshop-1"
+   ],
+   "status": "draft",
+   "note": "8 new words, 9 for review",
+   "cards": [
+    {
+     "id": "pi_workshop_3d-printer",
+     "term": "3D printer",
+     "definition": "A machine that builds your part by melting plastic layer by layer from a 3D file.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.3d-printer"
+     ]
+    },
+    {
+     "id": "pi_workshop_digital-fabrication",
+     "term": "Digital fabrication",
+     "definition": "Turning a digital file into a real part with 3D printing or laser cutting.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.digital-fabrication"
+     ]
+    },
+    {
+     "id": "pi_workshop_laser-cutter",
+     "term": "Laser cutter",
+     "definition": "A machine that cuts and engraves flat material with a focused laser beam.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.laser-cutter"
+     ]
+    },
+    {
+     "id": "pi_workshop_slicer",
+     "term": "Slicer",
+     "definition": "Software that turns your 3D file into printer instructions: layer height, infill, supports.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.slicer"
+     ]
+    },
+    {
+     "id": "pi_workshop_stl-3mf",
+     "term": "STL / 3MF",
+     "definition": "The file types you export from CAD for 3D printing.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.stl-3mf"
+     ]
+    },
+    {
+     "id": "pi_workshop_vector-file-svg-dxf-pdf",
+     "term": "Vector file (SVG, DXF, PDF)",
+     "definition": "The line-based file a laser cutter follows. Turn text into curves before you send it.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.vector-file-svg-dxf-pdf"
+     ]
+    },
+    {
+     "id": "pi_workshop-help_side-quest",
+     "term": "Side quest",
+     "definition": "Extra practice for when you are done or stuck, like coding or video editing.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop-help.side-quest"
+     ]
+    },
+    {
+     "id": "pi_pe-brandbuilder_tester",
+     "term": "Tester",
+     "definition": "A person who tries your work",
+     "tags": [
+      "developers-workshop-1",
+      "pe-brandbuilder.tester"
+     ]
+    },
+    {
+     "id": "pi_pflx_entry-number",
+     "term": "Entry number",
+     "definition": "The number on each Growth Log entry. Keep counting up. Never start again at 1.",
+     "tags": [
+      "developers-workshop-1",
+      "pflx.entry-number"
+     ]
+    },
+    {
+     "id": "pi_workshop_developers-workshop",
+     "term": "Developer’s Workshop",
+     "definition": "The Prototype stage. You learn and use the skills to build your idea.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.developers-workshop"
+     ]
+    },
+    {
+     "id": "pi_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.daily-growth-log"
+     ]
+    },
+    {
+     "id": "pi_workshop_ending-state",
+     "term": "Ending State",
+     "definition": "A photo of your new progress, what you got done and your goals for next session.",
+     "tags": [
+      "developers-workshop-1",
+      "workshop.ending-state"
+     ]
+    },
+    {
+     "id": "pi_storybuilding-nexus_wide-shot",
+     "term": "Wide shot",
+     "definition": "Shows the whole place, so we know where we are.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.wide-shot"
+     ]
+    },
+    {
+     "id": "pi_storybuilding-nexus_medium-shot",
+     "term": "Medium shot",
+     "definition": "Shows a person from the waist up.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.medium-shot"
+     ]
+    },
+    {
+     "id": "pi_storybuilding-nexus_close-up",
+     "term": "Close-up",
+     "definition": "Gets close to a face to show a strong feeling.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.close-up"
+     ]
+    },
+    {
+     "id": "pi_storybuilding-nexus_high-angle",
+     "term": "High angle",
+     "definition": "The camera looks down. The person looks small.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.high-angle"
+     ]
+    },
+    {
+     "id": "pi_storybuilding-nexus_low-angle",
+     "term": "Low angle",
+     "definition": "The camera looks up. The person looks powerful.",
+     "tags": [
+      "developers-workshop-1",
+      "storybuilding-nexus.low-angle"
+     ]
+    }
+   ],
+   "version": "260d2eb18e"
+  },
+  {
+   "id": "pflx_rho",
+   "name": "Rho: FeedForward",
+   "subject": "PFLX Season 3",
+   "season": "s3",
+   "checkpoint": "s3-c4",
+   "letters": [
+    "Rho"
+   ],
+   "projects": [
+    "feedforward"
+   ],
+   "status": "draft",
+   "note": "8 new words, 5 for review",
+   "cards": [
+    {
+     "id": "rho_feedforward_test",
+     "term": "Test",
+     "definition": "Let real people try your build. Watch where they stop.",
+     "tags": [
+      "feedforward",
+      "feedforward.test"
+     ]
+    },
+    {
+     "id": "rho_feedforward_feedforward",
+     "term": "FeedForward",
+     "definition": "Advice that helps you make the next version better. It looks forward, not back.",
+     "tags": [
+      "feedforward",
+      "feedforward.feedforward"
+     ]
+    },
+    {
+     "id": "rho_feedforward_feedforward-force",
+     "term": "Feedforward Force",
+     "definition": "The Beta Tester’s Network. Other students test your prototype and help you make it better.",
+     "tags": [
+      "feedforward",
+      "feedforward.feedforward-force"
+     ]
+    },
+    {
+     "id": "rho_feedforward_criteria",
+     "term": "Criteria",
+     "definition": "The things you want testers to check.",
+     "tags": [
+      "feedforward",
+      "feedforward.criteria"
+     ]
+    },
+    {
+     "id": "rho_feedforward_tester-card",
+     "term": "Tester Card",
+     "definition": "A card with questions for 1 tester. You need 4 testers: 2 peers, 1 adult and 1 professional.",
+     "tags": [
+      "feedforward",
+      "feedforward.tester-card"
+     ]
+    },
+    {
+     "id": "rho_feedforward_revision-plan",
+     "term": "Revision Plan",
+     "definition": "A list of what you will change after people test your build.",
+     "tags": [
+      "feedforward",
+      "feedforward.revision-plan"
+     ]
+    },
+    {
+     "id": "rho_feedforward_self-evaluation",
+     "term": "Self-Evaluation",
+     "definition": "You check your own work with the same points your host uses.",
+     "tags": [
+      "feedforward",
+      "feedforward.self-evaluation"
+     ]
+    },
+    {
+     "id": "rho_feedforward_exit-ticket",
+     "term": "Exit Ticket",
+     "definition": "The last thing you turn in to show what you did.",
+     "tags": [
+      "feedforward",
+      "feedforward.exit-ticket"
+     ]
+    },
+    {
+     "id": "rho_pflx_entry-number",
+     "term": "Entry number",
+     "definition": "The number on each Growth Log entry. Keep counting up. Never start again at 1.",
+     "tags": [
+      "feedforward",
+      "pflx.entry-number"
+     ]
+    },
+    {
+     "id": "rho_workshop_prototype",
+     "term": "Prototype",
+     "definition": "An early working version of your idea that proves how it works.",
+     "tags": [
+      "feedforward",
+      "workshop.prototype"
+     ]
+    },
+    {
+     "id": "rho_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "feedforward",
+      "workshop.daily-growth-log"
+     ]
+    },
+    {
+     "id": "rho_workshop-help_side-quest",
+     "term": "Side quest",
+     "definition": "Extra practice for when you are done or stuck, like coding or video editing.",
+     "tags": [
+      "feedforward",
+      "workshop-help.side-quest"
+     ]
+    },
+    {
+     "id": "rho_pe-brandbuilder_tester",
+     "term": "Tester",
+     "definition": "A person who tries your work",
+     "tags": [
+      "feedforward",
+      "pe-brandbuilder.tester"
+     ]
+    }
+   ],
+   "version": "28b443f2f1"
+  },
+  {
+   "id": "pflx_sigma",
+   "name": "Sigma: Developer’s Workshop 2 with Exhibit Design, Part 1",
+   "subject": "PFLX Season 3",
+   "season": "s3",
+   "checkpoint": "s3-c5",
+   "letters": [
+    "Sigma"
+   ],
+   "projects": [
+    "developers-workshop-2"
+   ],
+   "status": "draft",
+   "note": "8 new words, 1 for review",
+   "cards": [
+    {
+     "id": "sigma_exhibit_exhibit-design",
+     "term": "Exhibit Design",
+     "definition": "Planning a space that shows your project and your story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-design"
+     ]
+    },
+    {
+     "id": "sigma_exhibit_exhibit-plan",
+     "term": "Exhibit Plan",
+     "definition": "A drawing of your stand: what people see, touch and do.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-plan"
+     ]
+    },
+    {
+     "id": "sigma_exhibit_immersive",
+     "term": "Immersive",
+     "definition": "It feels like you are inside the story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.immersive"
+     ]
+    },
+    {
+     "id": "sigma_exhibit_innovative",
+     "term": "Innovative",
+     "definition": "It is new. People have not seen it before.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.innovative"
+     ]
+    },
+    {
+     "id": "sigma_exhibit_engaging",
+     "term": "Engaging",
+     "definition": "People can do something, not only look.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.engaging"
+     ]
+    },
+    {
+     "id": "sigma_exhibit_mindful",
+     "term": "Mindful",
+     "definition": "It is kind and fair to the people in the story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.mindful"
+     ]
+    },
+    {
+     "id": "sigma_pe-exhibit_a-visitors-trip",
+     "term": "A visitor’s trip",
+     "definition": "Something catches their eye. They come closer. They meet the person. They touch or try it. They scan and remember.",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.a-visitors-trip"
+     ]
+    },
+    {
+     "id": "sigma_pe-exhibit_visitor-flow-means",
+     "term": "Visitor flow means…",
+     "definition": "How people move",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.visitor-flow-means"
+     ]
+    },
+    {
+     "id": "sigma_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-2",
+      "workshop.daily-growth-log"
+     ]
+    }
+   ],
+   "version": "ae69f410e8"
+  },
+  {
+   "id": "pflx_tau",
+   "name": "Tau: Developer’s Workshop 2 with Exhibit Design, Part 2",
+   "subject": "PFLX Season 4",
+   "season": "s4",
+   "checkpoint": "s4-c1",
+   "letters": [
+    "Tau"
+   ],
+   "projects": [
+    "developers-workshop-2"
+   ],
+   "status": "draft",
+   "note": "5 new words, 5 for review",
+   "cards": [
+    {
+     "id": "tau_pe-exhibit_character-poster",
+     "term": "Character poster",
+     "definition": "Who is this story about?",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.character-poster"
+     ]
+    },
+    {
+     "id": "tau_pe-exhibit_empathy-poster",
+     "term": "Empathy poster",
+     "definition": "What they think, feel, say and do",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.empathy-poster"
+     ]
+    },
+    {
+     "id": "tau_pe-exhibit_brand-poster-with-a-code",
+     "term": "Brand poster with a code",
+     "definition": "Scan it to see more",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.brand-poster-with-a-code"
+     ]
+    },
+    {
+     "id": "tau_pe-exhibit_a-focal-point-is",
+     "term": "A focal point is…",
+     "definition": "The first thing people see",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.a-focal-point-is"
+     ]
+    },
+    {
+     "id": "tau_pe-exhibit_a-qr-code-lets-people",
+     "term": "A QR code lets people…",
+     "definition": "Open a link with a phone",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.a-qr-code-lets-people"
+     ]
+    },
+    {
+     "id": "tau_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-2",
+      "workshop.daily-growth-log"
+     ]
+    },
+    {
+     "id": "tau_exhibit_exhibit-design",
+     "term": "Exhibit Design",
+     "definition": "Planning a space that shows your project and your story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-design"
+     ]
+    },
+    {
+     "id": "tau_exhibit_exhibit-plan",
+     "term": "Exhibit Plan",
+     "definition": "A drawing of your stand: what people see, touch and do.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-plan"
+     ]
+    },
+    {
+     "id": "tau_exhibit_immersive",
+     "term": "Immersive",
+     "definition": "It feels like you are inside the story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.immersive"
+     ]
+    },
+    {
+     "id": "tau_exhibit_innovative",
+     "term": "Innovative",
+     "definition": "It is new. People have not seen it before.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.innovative"
+     ]
+    }
+   ],
+   "version": "16d9aa8b2b"
+  },
+  {
+   "id": "pflx_chi",
+   "name": "Chi: Developer’s Workshop 2 with Exhibit Design, Part 2",
+   "subject": "PFLX Season 4",
+   "season": "s4",
+   "checkpoint": "s4-c2",
+   "letters": [
+    "Chi"
+   ],
+   "projects": [
+    "developers-workshop-2"
+   ],
+   "status": "draft",
+   "note": "3 new words, 7 for review",
+   "cards": [
+    {
+     "id": "chi_exhibit_pitch-card",
+     "term": "Pitch Card",
+     "definition": "A small card with what you will say about your project.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.pitch-card"
+     ]
+    },
+    {
+     "id": "chi_pe-exhibit_a-thing-to-touch",
+     "term": "A thing to touch",
+     "definition": "Something visitors can hold",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.a-thing-to-touch"
+     ]
+    },
+    {
+     "id": "chi_pe-exhibit_exhibition-model",
+     "term": "Exhibition model",
+     "definition": "The full space in small",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.exhibition-model"
+     ]
+    },
+    {
+     "id": "chi_workshop_daily-growth-log",
+     "term": "Daily Growth Log",
+     "definition": "The slide you fill in every session. Starting State at the start, Ending State at the end.",
+     "tags": [
+      "developers-workshop-2",
+      "workshop.daily-growth-log"
+     ]
+    },
+    {
+     "id": "chi_exhibit_exhibit-design",
+     "term": "Exhibit Design",
+     "definition": "Planning a space that shows your project and your story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-design"
+     ]
+    },
+    {
+     "id": "chi_pe-exhibit_a-qr-code-lets-people",
+     "term": "A QR code lets people…",
+     "definition": "Open a link with a phone",
+     "tags": [
+      "developers-workshop-2",
+      "pe-exhibit.a-qr-code-lets-people"
+     ]
+    },
+    {
+     "id": "chi_exhibit_exhibit-plan",
+     "term": "Exhibit Plan",
+     "definition": "A drawing of your stand: what people see, touch and do.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.exhibit-plan"
+     ]
+    },
+    {
+     "id": "chi_exhibit_immersive",
+     "term": "Immersive",
+     "definition": "It feels like you are inside the story.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.immersive"
+     ]
+    },
+    {
+     "id": "chi_exhibit_innovative",
+     "term": "Innovative",
+     "definition": "It is new. People have not seen it before.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.innovative"
+     ]
+    },
+    {
+     "id": "chi_exhibit_engaging",
+     "term": "Engaging",
+     "definition": "People can do something, not only look.",
+     "tags": [
+      "developers-workshop-2",
+      "exhibit.engaging"
+     ]
+    }
+   ],
+   "version": "c8c0e7350e"
+  },
+  {
+   "id": "pflx_xi",
+   "name": "Xi: Creator’s Showdown / Launchpad",
+   "subject": "PFLX Season 4",
+   "season": "s4",
+   "checkpoint": "s4-c3",
+   "letters": [
+    "Xi"
+   ],
+   "projects": [
+    "creators-showdown"
+   ],
+   "status": "draft",
+   "note": "Short deck, only 6 words so far",
+   "cards": [
+    {
+     "id": "xi_season_creators-showdown",
+     "term": "Creator’s Showdown",
+     "definition": "The part of the season where creators show and compete with their work.",
+     "tags": [
+      "creators-showdown",
+      "season.creators-showdown"
+     ]
+    },
+    {
+     "id": "xi_creators-showdown_sprint",
+     "term": "Sprint",
+     "definition": "A short, timed build. In the Showdown: 60, 45 or 30 minutes, by level.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.sprint"
+     ]
+    },
+    {
+     "id": "xi_creators-showdown_squad",
+     "term": "Squad",
+     "definition": "A small team in a Battle Arena challenge.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.squad"
+     ]
+    },
+    {
+     "id": "xi_creators-showdown_demo",
+     "term": "Demo",
+     "definition": "Showing your build while it works.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.demo"
+     ]
+    },
+    {
+     "id": "xi_creators-showdown_vote",
+     "term": "Vote",
+     "definition": "How creators pick the builds they like best in a Showdown.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.vote"
+     ]
+    },
+    {
+     "id": "xi_creators-showdown_small-and-working",
+     "term": "Small and working",
+     "definition": "A tiny build that works beats a big one that is broken.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.small-and-working"
+     ]
+    }
+   ],
+   "version": "de8e7bd03b"
+  },
+  {
+   "id": "pflx_psi",
+   "name": "Psi: Creator’s Showdown / Launchpad",
+   "subject": "PFLX Season 4",
+   "season": "s4",
+   "checkpoint": "s4-c4",
+   "letters": [
+    "Psi"
+   ],
+   "projects": [
+    "creators-showdown"
+   ],
+   "status": "draft",
+   "note": "8 new words, 2 for review",
+   "cards": [
+    {
+     "id": "psi_creators-showdown_launchpad",
+     "term": "Launchpad",
+     "definition": "The weeks when you get ready to show your project to the world.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launchpad"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_launch",
+     "term": "Launch",
+     "definition": "The moment you share your project with real people.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_launch-sentence",
+     "term": "Launch sentence",
+     "definition": "One sentence: what it is, who it is for and why it matters.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-sentence"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_launch-post",
+     "term": "Launch post",
+     "definition": "A post or 30-second video that tells people about your project. Ask your host before you post it.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-post"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_launch-check",
+     "term": "Launch check",
+     "definition": "The last list before you launch.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-check"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_launch-kit",
+     "term": "Launch Kit",
+     "definition": "What you turn in before launch day: your launch post or video and your finished launch check.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-kit"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_backup-plan",
+     "term": "Backup plan",
+     "definition": "What you will do if something stops working, like a saved video of your build.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.backup-plan"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_hard-visitor",
+     "term": "Hard visitor",
+     "definition": "Someone who asks you tough questions so you can practice.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.hard-visitor"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_sprint",
+     "term": "Sprint",
+     "definition": "A short, timed build. In the Showdown: 60, 45 or 30 minutes, by level.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.sprint"
+     ]
+    },
+    {
+     "id": "psi_creators-showdown_squad",
+     "term": "Squad",
+     "definition": "A small team in a Battle Arena challenge.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.squad"
+     ]
+    }
+   ],
+   "version": "d4a9b44f87"
+  },
+  {
+   "id": "pflx_omega",
+   "name": "Omega: Creator’s Showdown / Launchpad / Final Reload",
+   "subject": "PFLX Season 4",
+   "season": "s4",
+   "checkpoint": "s4-c5",
+   "letters": [
+    "Omega"
+   ],
+   "projects": [
+    "creators-showdown",
+    "final-reload"
+   ],
+   "status": "draft",
+   "note": "",
+   "cards": [
+    {
+     "id": "omega_season_final-reload",
+     "term": "Final Reload",
+     "definition": "The last project of all 4 seasons. Your last chance to finish strong.",
+     "tags": [
+      "final-reload",
+      "season.final-reload"
+     ]
+    },
+    {
+     "id": "omega_creators-showdown_launch-day",
+     "term": "Launch Day",
+     "definition": "The day visitors see your exhibit, hear your talk and try your prototype.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.launch-day"
+     ]
+    },
+    {
+     "id": "omega_creators-showdown_proof",
+     "term": "Proof",
+     "definition": "Photos, videos or words that show what you did. Ask people before you film them.",
+     "tags": [
+      "creators-showdown",
+      "creators-showdown.proof"
+     ]
+    },
+    {
+     "id": "omega_final-reload_reload-your-portfolio",
+     "term": "Reload your portfolio",
+     "definition": "Move your best 3 to 6 pieces to the front and say what, why and how for each.",
+     "tags": [
+      "final-reload",
+      "final-reload.reload-your-portfolio"
+     ]
+    },
+    {
+     "id": "omega_final-reload_before-and-after",
+     "term": "Before and after",
+     "definition": "Two pictures that show how much your work changed.",
+     "tags": [
+      "final-reload",
+      "final-reload.before-and-after"
+     ]
+    },
+    {
+     "id": "omega_final-reload_future-steps",
+     "term": "Future Steps",
+     "definition": "One thing to keep building, one pathway to try and one person to help next season.",
+     "tags": [
+      "final-reload",
+      "final-reload.future-steps"
+     ]
+    },
+    {
+     "id": "omega_final-reload_strongest-skill",
+     "term": "Strongest skill",
+     "definition": "The skill you can show with the best proof.",
+     "tags": [
+      "final-reload",
+      "final-reload.strongest-skill"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_profile",
+     "term": "Profile",
+     "definition": "Who you are, in 2 sentences",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.profile"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_work-sample",
+     "term": "Work sample",
+     "definition": "Your best pieces, not all of them",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.work-sample"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_project-details",
+     "term": "Project details",
+     "definition": "What, why, how",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.project-details"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_process",
+     "term": "Process",
+     "definition": "Show how you got there",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.process"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_badges",
+     "term": "Badges",
+     "definition": "Proof of your skills",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.badges"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_safe-contact",
+     "term": "Safe contact",
+     "definition": "How to reach you, safely",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.safe-contact"
+     ]
+    },
+    {
+     "id": "omega_pe-portfolio_build-a-portfolio",
+     "term": "Build a portfolio",
+     "definition": "Collect your work. Pick the best. Write the details. Design the pages. Get FeedForward. Ask a teacher. Then share it.",
+     "tags": [
+      "final-reload",
+      "pe-portfolio.build-a-portfolio"
+     ]
+    }
+   ],
+   "version": "08061892f6"
+  }
+ ]
+}
