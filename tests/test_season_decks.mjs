@@ -5,7 +5,7 @@ const S = createRequire(import.meta.url)('../public/season-decks.js');
 let pass = 0, fail = 0; const check = (l, c, x) => { c ? pass++ : fail++; console.log((c ? 'PASS: ' : 'FAIL: ') + l + (c ? '' : ' -> ' + JSON.stringify(x))); };
 const map = JSON.parse(fs.readFileSync(new URL('../scripts/season-decks/map.json', import.meta.url)));
 const T = (id, term, definition, cps = ['s1-c1']) => ({ id, term, definition, checkpoints: cps, project: 'alter-ego' });
-check('10 checkpoints, two letters each', checkpoints(map).length === 10 && checkpoints(map).every(c => c.letters.length === 2));
+check('20 checkpoints, one letter each', checkpoints(map).length === 20 && checkpoints(map).every(c => c.letters.length === 1 && c.projects.length));
 const good = [1, 2, 3, 4].map(n => T('t' + n, 'Word ' + 'abcd'[n - 1], 'Meaning number ' + n));
 let r = build(map, [...good, T('x', 'Logo', 'A logo is a picture'), T('y', 'z'.repeat(41), 'long'), T('w', 'word A', 'Other'), T('q', 'Solo', 'Only one here', ['s1-c2'])]);
 check('drops giveaways, long terms and repeats', r.out.decks[0].cards.length === 4 && r.problems.length === 3, r.problems);

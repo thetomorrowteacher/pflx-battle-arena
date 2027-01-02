@@ -27,7 +27,7 @@ dl{margin:0;border-top:1px solid #22354a}dl div{display:grid;grid-template-colum
 <h2 id="lh"></h2><dl id="list"></dl></main><script>{
 const D=${JSON.stringify(d).replace(/</g,'\\u003c')};
 const $=i=>document.getElementById(i),e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');let k=0,i=0,b=false,o=[];
-const nav=()=>{$('nav').innerHTML=['Season 1','Season 2'].map(s=>'<h3>'+s+'</h3><div>'+D.map((d,n)=>d.s===s?'<button data-n="'+n+'" aria-pressed="'+(n===k)+'">'+e(d.l)+'<span>'+(d.c.length||'Waiting')+'</span></button>':'').join('')+'</div>').join('')};
+const nav=()=>{$('nav').innerHTML=[...new Set(D.map(d=>d.s))].map(s=>'<h3>'+s+'</h3><div>'+D.map((d,n)=>d.s===s?'<button data-n="'+n+'" aria-pressed="'+(n===k)+'">'+e(d.l)+'<span>'+(d.c.length||'Waiting')+'</span></button>':'').join('')+'</div>').join('')};
 const show=()=>{const d=D[k],c=d.c[o[i]];$('name').textContent=d.n+(d.t?'. '+d.t+'.':'');$('card').className=b?'back':'';$('face').textContent=c?c[b?1:0]:'No cards yet';$('side').textContent=c?(b?'Meaning':'Tap to see the meaning'):'This deck is waiting for its projects';$('pos').textContent=c?'Card '+(i+1)+' of '+d.c.length:''};
 const pick=n=>{k=n;i=0;b=false;o=D[k].c.map((_,x)=>x);nav();show();$('lh').textContent=D[k].c.length?'All '+D[k].c.length+' cards in '+D[k].l:'';$('list').innerHTML=D[k].c.map(c=>'<div><dt>'+e(c[0])+'</dt><dd>'+e(c[1])+'</dd></div>').join('')};
 const go=s=>{const n=o.length;if(!n)return;i=(i+s+n)%n;b=false;show()};

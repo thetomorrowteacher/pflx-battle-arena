@@ -1,39 +1,35 @@
 // Picks deck cards out of X-Bot's knowledge brain (brain.json, format pflx.brain.v1). Every word and meaning comes
-// from the brain unchanged; this file only decides which cards go in which checkpoint. Edit here, never in the JSON.
-// Left out everywhere: open questions, each letter's step list (letter.*), help questions, ASBGV-only terms, and fixes (their prompts are sentences
-// that do not fit Helm's 40-character card).
+// from the brain unchanged, and the brain says which letters a word is taught in. This file only leaves cards out and
+// fills short decks with review words. Edit here, never in the JSON.
+// Left out everywhere: open questions, each letter's step list (letter.*), help questions, ASBGV-only terms, and fixes
+// (their prompts are sentences that do not fit Helm's 40-character card).
 const KINDS = ['term', 'tool', 'process'];
 // Quiz facts that fit a card and do not repeat a term already in the same deck.
 const FACTS = ['cs-digital-citizen.a-strong-password-is', 'pe-pitch.a-tagline-is', 'pe-pitch.how-do-you-get-better',
   'pe-exhibit.a-focal-point-is', 'pe-exhibit.visitor-flow-means', 'pe-exhibit.a-qr-code-lets-people'];
 // Same idea twice in one deck makes two right answers; or the meaning prints part of the answer.
 const SKIP = ['pe-brandbuilder.prototype', 'pe-brandbuilder.main-tool', 'pe-brandbuilder.first-step', 'workshop.garageband-bandlab', 'season.alter-ego-project', 'cs-digital-citizen.footprint'];
-const SHOP_CORE = ['workshop.developers-workshop', 'workshop.prototype', 'workshop.protodev', 'workshop.build-map', 'workshop.daily-growth-log',
-  'workshop.starting-state', 'workshop.ending-state', 'workshop.x-gem-md-file', 'workshop.x-gem-start-prompt', 'workshop.design-thinking'];
-const has = p => t => t.id.startsWith(p);
-// What each checkpoint holds. Epsilon finishes Digital Citizen, so its deck reviews those words but not the AI prompt ones. Developer's Workshop 1 runs three weeks across two checkpoints, so its cards are split:
-// ProtoDev and storybuilding first, making skills and tools next, beside FeedForward.
-const PICK = {
-  's1-c1': t => t.home === 's1-c1',
-  's1-c2': t => t.home === 's1-c2',
-  's1-c3': t => t.home === 's1-c3' || (t.home === 's1-c2' && !has('cs-prompt.')(t)) || t.id === 'pe-brandbuilder.how-a-brandbuilder-works',
-  's1-c4': t => t.home === 's1-c4',
-  's1-c5': t => t.home === 's1-c5',
-  's2-c1': t => SHOP_CORE.includes(t.id) || has('storybuilding-nexus.')(t) || ['pflx.entry-number', 'workshop-help.side-quest', 'pe-brandbuilder.core-pathway', 'pe-brandbuilder.sprint'].includes(t.id),
-  's2-c2': t => t.home === 's2-c2' || t.id === 'pe-brandbuilder.tester' || (has('workshop.')(t) && !SHOP_CORE.includes(t.id)),
-  's2-c3': t => t.home === 's2-c3',
-  's2-c4': t => t.home === 's2-c4' || t.home === 's2-c3',
-  's2-c5': t => t.home === 's2-c5',
-};
-export const NOTES = { 's2-c4': 'Mostly Exhibit Design review, plus the first Creator’s Showdown words' };
+// The big project's name runs through nine letters; it is taught once, in the first.
+const ONCE = ['season.brandbuilder'];
+// A deck shorter than this borrows words from earlier letters of the same project, nearest letter first.
+export const FILL = 10;
+// Helm's Coordinates game needs words of 4 to 12 letters, so those are borrowed first.
+const puzzle = t => /^[A-Za-z ]+$/.test(t.term) && /^.{4,12}$/.test(t.term.replace(/ /g, ''));
+const use = t => t.org !== 'asbgv' && !t.id.startsWith('letter.') && !SKIP.includes(t.id) && (KINDS.includes(t.kind) || FACTS.includes(t.id));
 export function adapt(brain, map) {
-  const out = [];
-  for (const [cp, pick] of Object.entries(PICK)) {
-    const picked = brain.terms.filter(t => t.org !== 'asbgv' && !t.id.startsWith('letter.') && !SKIP.includes(t.id) && (KINDS.includes(t.kind) || FACTS.includes(t.id)) && pick(t));
-    // the checkpoint's own cards first, carried-over ones after
-    picked.sort((a, b) => (b.home === cp) - (a.home === cp));
-    const here = map.seasons.find(s => s.key === cp.slice(0, 2)).projects.filter(p => p.weeks.some(w => Math.ceil(w / 2) === +cp.slice(-1))).map(p => p.key);
+  const out = [], notes = {};
+  for (const s of map.seasons) s.letters.forEach((letter, i) => {
+    const cp = `${s.key}-c${i + 1}`, here = s.projects.filter(p => p.letters.includes(letter)).map(p => p.key);
+    const words = brain.terms.filter(t => use(t) && (t.checkpoints || []).includes(cp) && (t.home === cp || !ONCE.includes(t.id)));
+    // words first taught here, then the ones carried over
+    const own = words.filter(t => t.home === cp), picked = [...own, ...words.filter(t => t.home !== cp)];
+    const all = map.seasons.flatMap(x => x.letters.map((l, n) => ({ l, cp: `${x.key}-c${n + 1}`, p: x.projects.filter(p => p.letters.includes(l)).map(p => p.key) })));
+    const before = all.slice(0, all.findIndex(x => x.l === letter)).reverse().filter(e => e.p.some(k => here.includes(k)))
+      .flatMap(e => brain.terms.filter(t => use(t) && t.home === e.cp && !ONCE.includes(t.id) && !picked.includes(t)));
+    before.sort((x, y) => puzzle(y) - puzzle(x));
+    picked.push(...before.slice(0, Math.max(0, FILL - picked.length)));
+    if (own.length < FILL) notes[cp] = picked.length > own.length ? `${own.length} new words, ${picked.length - own.length} for review` : `Short deck, only ${own.length} words so far`;
     for (const t of picked) out.push({ id: t.id, term: t.term, definition: t.def, checkpoints: [cp], project: here.find(k => (t.projects || []).includes(k)) || here[0] });
-  }
-  return out;
+  });
+  return { terms: out, notes };
 }

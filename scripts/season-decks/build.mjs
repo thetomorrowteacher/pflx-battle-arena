@@ -9,13 +9,10 @@ export const LIMITS = { term: 40, def: 170, cards: 80, min: 4 };
 const norm = s => String(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 const clean = s => String(s ?? '').replace(/[\t\r\n]+/g, ' ').replace(/\s+/g, ' ').trim();
 
-// 10 checkpoints: two letters each, holding whichever projects run in those weeks.
+// 20 checkpoints: one Greek letter each, two weeks long, holding whichever projects run in that letter.
 export function checkpoints(map) {
-  return map.seasons.flatMap(s => [1, 2, 3, 4, 5].map(n => {
-    const wk = [n * 2 - 1, n * 2];
-    return { key: `${s.key}-c${n}`, season: s.key, seasonName: s.name, letters: wk.map(w => s.letters[w - 1]),
-      projects: s.projects.filter(p => p.weeks.some(w => wk.includes(w))).map(p => ({ key: p.key, name: p.name })) };
-  }));
+  return map.seasons.flatMap(s => s.letters.map((letter, i) => ({ key: `${s.key}-c${i + 1}`, season: s.key, seasonName: s.name, letters: [letter],
+    projects: s.projects.filter(p => p.letters.includes(letter)).map(p => ({ key: p.key, name: p.name })) })));
 }
 // terms: [{id, term, definition, checkpoints:[key], project, weight}] in the order they should be learned.
 export function build(map, terms, notes = {}) {
@@ -30,12 +27,12 @@ export function build(map, terms, notes = {}) {
       if ((' ' + norm(definition) + ' ').includes(' ' + norm(term) + ' ')) { problems.push(at + ': meaning gives the answer away'); continue; }
       if (seenT.has(norm(term)) || seenD.has(norm(definition))) { problems.push(at + ': repeat'); continue; }
       seenT.add(norm(term)); seenD.add(norm(definition));
-      cards.push({ id: `${cp.key}_${t.id}`.replace(/[^A-Za-z0-9_-]/g, '_'), term, definition, tags: [t.project, t.id].filter(Boolean) });
+      cards.push({ id: `${cp.letters[0].toLowerCase()}_${t.id}`.replace(/[^A-Za-z0-9_-]/g, '_'), term, definition, tags: [t.project, t.id].filter(Boolean) });
     }
     if (cards.length > LIMITS.cards) problems.push(`${cp.key}: ${cards.length} cards, only the first ${LIMITS.cards} kept`);
     const kept = cards.length < LIMITS.min ? [] : cards.slice(0, LIMITS.cards);
     const empty = cp.projects.filter(p => !kept.some(c => c.tags[0] === p.key)).map(p => p.name);
-    const d = { id: 'pflx_' + cp.key.replace('-', '_'), name: `${cp.letters.join(' + ')}: ${cp.projects.map(p => p.name).join(' / ')}`,
+    const d = { id: 'pflx_' + cp.letters[0].toLowerCase(), name: `${cp.letters.join(' + ')}: ${cp.projects.map(p => p.name).join(' / ')}`,
       subject: 'PFLX ' + cp.seasonName, season: cp.season, checkpoint: cp.key, letters: cp.letters, projects: cp.projects.map(p => p.key),
       status: kept.length ? 'draft' : 'waiting', note: !kept.length ? '' : notes[cp.key] || (empty.length ? `No cards yet for ${empty.join(', ')}` : ''), cards: kept };
     d.version = crypto.createHash('sha1').update(JSON.stringify([d.name, d.cards])).digest('hex').slice(0, 10);
@@ -44,9 +41,10 @@ export function build(map, terms, notes = {}) {
   return { out: { format: 'pflx.season-decks.v1', status: 'draft', decks }, problems };
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const { adapt, NOTES } = await import('./adapt.mjs');
+  const { adapt } = await import('./adapt.mjs');
   const map = JSON.parse(fs.readFileSync(path.join(HERE, 'map.json'), 'utf8'));
-  const { out, problems } = build(map, adapt(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), map), NOTES);
+  const { terms, notes } = adapt(JSON.parse(fs.readFileSync(process.argv[2], 'utf8')), map);
+  const { out, problems } = build(map, terms, notes);
   fs.writeFileSync(path.join(HERE, '../../public/decks/season-decks.json'), JSON.stringify(out, null, 1) + '\n');
   out.decks.forEach(d => console.log(d.checkpoint, d.cards.length, d.name, d.note));
   if (problems.length) console.log('\nLeft out:\n' + problems.join('\n'));
