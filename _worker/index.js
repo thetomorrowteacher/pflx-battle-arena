@@ -2,7 +2,7 @@
 // Same routes as the old vercel.json rewrites (the app lives in /public).
 const FRAME = { 'X-Frame-Options': 'ALLOWALL', 'Content-Security-Policy': 'frame-ancestors *' };
 const EXACT = {
-  '/': '/public/preview.html',
+  '/': '/public/demo.html',
   '/pad': '/public/pad.html',
   '/pad.html': '/public/pad.html',
   '/creator.html': '/public/creator.html',
