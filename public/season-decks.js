@@ -40,7 +40,8 @@
     if (!r.ok) throw new Error('read ' + r.status);
     var rows = await r.json();
     if (!Array.isArray(rows)) throw new Error('read shape');
-    if (!rows.length) return { decks: [] };
+    // No row can mean "not allowed to see it" (signed out), so it is never treated as an empty library.
+    if (!rows.length) throw new Error('read empty');
     if (!rows[0].data || !Array.isArray(rows[0].data.decks)) throw new Error('read shape');
     return rows[0].data;
   }

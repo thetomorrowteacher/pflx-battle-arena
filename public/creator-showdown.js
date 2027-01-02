@@ -1,6 +1,7 @@
 /* ═══════════════════════════════════════════════════════════════════
    CREATOR SHOWDOWN v2  (Battle Arena · patch 323)
-   Timed creative battles across 8 disciplines.
+   Timed creative battles across 9 disciplines. The ProtoDev Sprint's words and
+   logic live in creator-sprint.js (window.CS_SPRINT), loaded before this file.
 
    What lives here (loaded after the main Arena script, so it can use
    ESPORTS_MODES, MATERIAL_KITS, DIFF_TIERS, PLAY_MODES, esportsState,
@@ -35,6 +36,9 @@
     { id: 'remix', icon: '🎛', name: 'New style', sub: 'Same pack, a brand new style' },
     { id: 'fresh', icon: '✨', name: 'Start fresh', sub: 'Build something new from the pack' },
   ];
+
+  const SP = window.CS_SPRINT;
+  const isSprint = (m) => !!(m && SP && m.modeId === SP.MODE);
 
   // ── small helpers ─────────────────────────────────────────────────
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -99,6 +103,8 @@
     pitch_arena: ['Your audience changes: pitch it to 12-year-olds', 'Add one number that surprises the judges', 'Your budget just got cut in half: show the new plan', 'Add a slide answering the toughest question a judge would ask', 'Your pitch must open with a story, not a stat', 'Name one competitor and say why you win'],
     form_lab: ['It must fold or pack flat', 'It must be safe for a five-year-old to use', 'Add one feature for a person using only one hand', 'Show how it is made with fewer than 6 parts', 'It must work without electricity', 'Design how it is recycled at end of life'],
   };
+
+  if (SP) TWISTS[SP.MODE] = SP.TWISTS;
 
   // ── stage lines: the Showdown has a voice ─────────────────────────
   const HYPE = {
@@ -188,6 +194,11 @@
     const pr = {};
     new Set(Object.keys(a.peerReviews || {}).concat(Object.keys(b.peerReviews || {}))).forEach((k) => { pr[k] = mergeStamped((a.peerReviews || {})[k], (b.peerReviews || {})[k]); });
     out.peerReviews = pr;
+    if (a.boards || b.boards) { // co-op sprint boards: newest edit per box wins
+      const bd = {};
+      new Set(Object.keys(a.boards || {}).concat(Object.keys(b.boards || {}))).forEach((k) => { bd[k] = mergeStamped((a.boards || {})[k], (b.boards || {})[k]); });
+      out.boards = bd;
+    }
     out.updatedAt = Math.max(a.updatedAt || 0, b.updatedAt || 0);
     return out;
   }
@@ -205,13 +216,26 @@
   const sync = { pushing: null, queued: false, lastPull: 0 };
   function mirrorLocal() { try { localStorage.setItem(KEY, JSON.stringify(esportsState.matches)); } catch (e) {} }
 
+  // Two devices saving in the same instant can overwrite each other. If the shared copy is
+  // missing something this player did (joined, entered, voted, wrote on the squad board), send it again.
+  function lostInCloud(mine, cloud) {
+    if (!mine || !cloud) return false;
+    const me = myId(), a = (mine.contestants || []).find((c) => c.id === me), b = (cloud.contestants || []).find((c) => c.id === me);
+    if (!a) return false;
+    if (!b || (a.submission && !b.submission)) return true;
+    const older = (x, y) => !!x && ((y && y.at) || 0) < (x.at || 0);
+    if (older((mine.votes || {})[me], (cloud.votes || {})[me])) return true;
+    return Object.keys(mine.boards || {}).some((k) => Object.keys(mine.boards[k]).some((f) => older(mine.boards[k][f], ((cloud.boards || {})[k] || {})[f])));
+  }
   async function pull() {
     sync.lastPull = now();
     const d = await supabaseLoad(KEY);
     if (!d || !Array.isArray(d.matches)) return false;
     const before = JSON.stringify(esportsState.matches);
+    const lost = esportsState.matches.some((m) => lostInCloud(m, d.matches.find((x) => x && x.id === m.id)));
     esportsState.matches = mergeLists(esportsState.matches, d.matches);
     mirrorLocal();
+    if (lost && !sync.pushing && !sync.resend) sync.resend = setTimeout(() => { sync.resend = null; push(); }, 300 + Math.random() * 1500);
     const changed = before !== JSON.stringify(esportsState.matches);
     if (changed) { autoAdvance(); if (state.screen === 'esports') rerender(); }
     return changed;
@@ -276,10 +300,11 @@
   // (messages use a nexus_ prefix: the Arena's guard drops pflx_* messages from origins outside PFLX)
   // Open Nexus Studio with this match's pack. Only the brief and pack go over; no tokens or player data.
   window.csOpenNexus = function (matchId) {
-    const m = esportsState.matches.find((x) => x.id === matchId); const pk = packOfMatch(m); if (!m || !pk) return;
+    const m = esportsState.matches.find((x) => x.id === matchId);
+    const pk = isSprint(m) ? { id: SP.PACK_ID, studio: 'world' } : packOfMatch(m); if (!m || !pk) return;
     const payload = { v: 1, match: m.id, mode: m.modeId, modeName: m.modeName, studio: pk.studio, title: m.title, prompt: m.prompt,
       rules: ((m.materialKit && m.materialKit.items) || []).map((it) => it.value), twist: (m.twist && Math.max(0, (m.endsAt || 0) - now()) <= (m.timeMins * 60000) / 2) ? m.twist : '',
-      challenge: m.challenge, style: m.style, pack: pk.id, packs: new URL(PACK_URL, location.href).href, endsAt: m.endsAt || 0, from: location.origin };
+      challenge: m.challenge || 'fresh', style: m.style, pack: pk.id, packs: new URL(isSprint(m) ? SP.PACK_URL : PACK_URL, location.href).href, endsAt: m.endsAt || 0, from: location.origin };
     const b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
     sfx('click');
     const w = window.open(NEXUS_URL + '#showdown=' + b64, 'pflx-nexus-' + m.id);
@@ -295,6 +320,7 @@
     dr.link = url; dr.kind = mediaKind(url, d.kind); dr.nexus = true;
     if (!dr.notes && d.title) dr.notes = 'Made in Nexus Studio: ' + String(d.title).slice(0, 80);
     try { ev.source && ev.source.postMessage({ type: 'nexus_showdown_received', match: m.id }, ev.origin); } catch (e) {}
+    if (isSprint(m)) setSprintStep(m.id, 'demo');
     sfx('keyCollect'); esportsState.activeMatch = m.id; rerender();
   });
   window.csDraft = function (matchId, field, value) { if (field === null) drafts[matchId] = value; else (drafts[matchId] = drafts[matchId] || {})[field] = value; };
@@ -351,7 +377,7 @@
     const key = dayKey();
     const seed = Number(key.replace(/-/g, ''));
     const rng = seeded(seed * 2654435761);
-    const modes = ESPORTS_MODES.filter((m) => isModeEnabled(m.id));
+    const modes = ESPORTS_MODES.filter((m) => m.daily !== false && isModeEnabled(m.id)); // an hour-long sprint is not a daily
     if (!modes.length) return null;
     const mode = modes[Math.floor(rng() * modes.length)];
     const prompt = mode.prompts[Math.floor(rng() * mode.prompts.length)];
@@ -385,11 +411,13 @@
     const challenge = pk ? (opts.challenge || esportsState.selectedChallenge || 'continue') : null;
     const style = pk ? (opts.style || pk.styles[Math.floor(Math.random() * pk.styles.length)]) : null;
     const cb = pk ? challengeBrief(pk, challenge, style) : null;
+    const sp = SP && mode.id === SP.MODE ? SP.spin() : null;
     return {
+      spin: sp,
       pack: pk ? { id: pk.id, set: pk.set, name: pk.name } : null, challenge, style,
       v: 2, id: nextMatchId(), modeId: mode.id, modeName: mode.name, modeIcon: mode.icon, modeColor: mode.color, pathway: mode.pathway,
       difficulty: diffId, playMode, title: (opts.title || '').trim() || mode.name + (playMode === 'solo' ? ' Practice' : ' Battle'),
-      prompt: opts.prompt || (cb && cb.prompt) || getRandomPrompt(mode), materialKit: opts.kit || (cb && cb.kit) || generateMaterialKit(mode.id),
+      prompt: opts.prompt || (sp && SP.promptOf(sp)) || (cb && cb.prompt) || getRandomPrompt(mode), materialKit: opts.kit || (sp && SP.kit()) || (cb && cb.kit) || generateMaterialKit(mode.id),
       twist: opts.twist === undefined ? pickTwist(mode.id) : opts.twist,
       swapsLeft: playMode === 'solo' && !opts.daily ? 1 : 0, daily: opts.daily || null,
       tools: tier.tools, timeMins: mins, timeLeft: mins * 60, xcMult: getEsportsXcMult(mode.id, diffId), baseXC,
@@ -480,7 +508,8 @@
     const m = esportsState.matches.find((x) => x.id === matchId); if (!m || m.playMode !== 'solo' || !(m.swapsLeft > 0)) return;
     if (m.status === 'in_progress' && now() - (m.startedAt || 0) > SWAP_WINDOW_MS) return;
     const mode = modeOf(m.modeId); const pk = packOfMatch(m);
-    if (pk) { // same pack, another challenge type (and a new style)
+    if (isSprint(m)) { m.spin = SP.spin(m.spin); m.prompt = SP.promptOf(m.spin); reelShown[m.id] = 0; }
+    else if (pk) { // same pack, another challenge type (and a new style)
       const others = CHALLENGES.filter((c) => c.id !== m.challenge); m.challenge = others[Math.floor(Math.random() * others.length)].id;
       const styles = pk.styles.filter((x) => x !== m.style); m.style = styles[Math.floor(Math.random() * styles.length)] || m.style;
       const cb = challengeBrief(pk, m.challenge, m.style); m.prompt = cb.prompt; m.materialKit = cb.kit;
@@ -509,9 +538,16 @@
     const g = checksDone(m); const btn = document.getElementById('cs-submit');
     const note = document.getElementById('cs-submit-note');
     const cnt = document.getElementById('cs-rule-count'); if (cnt) cnt.textContent = g.done + '/' + g.total;
-    if (btn) btn.disabled = g.done < g.total;
-    if (note) note.textContent = g.done < g.total ? 'Tick off ' + (g.total - g.done) + ' more brief ' + (g.total - g.done === 1 ? 'rule' : 'rules') + ' to submit.' : 'All rules ticked. Ready when you are.';
+    if (btn) btn.disabled = !!submitBlock(m);
+    if (note) note.textContent = submitNote(m);
   }
+  // what still stops this entry, in words ('' when it can go)
+  function submitBlock(m) {
+    if (isSprint(m)) { const x = SP.missing(boardOf(m, myEntry(m))); if (x) return 'Add ' + x.need + ' in ' + x.stepName + '.'; }
+    const g = checksDone(m);
+    return g.done < g.total ? 'Tick off ' + (g.total - g.done) + ' more brief ' + (g.total - g.done === 1 ? 'rule' : 'rules') + ' to submit.' : '';
+  }
+  const submitNote = (m) => submitBlock(m) || 'All rules ticked. Ready when you are.';
 
   // file picker
   window.handleSubmissionFileUpload = async function (matchId, input) {
@@ -534,7 +570,7 @@
 
   window.esportsSubmit = async function (matchId) {
     const m = esportsState.matches.find((x) => x.id === matchId); if (!m || m.status !== 'in_progress') return;
-    const g = checksDone(m); if (g.done < g.total) { sfx('loginError'); updateSubmitGate(matchId); return; }
+    if (submitBlock(m)) { sfx('loginError'); updateSubmitGate(matchId); return; }
     const link = safeUrl((document.getElementById('cs-link') || {}).value);
     const rawLink = ((document.getElementById('cs-link') || {}).value || '').trim();
     const notes = ((document.getElementById('cs-notes') || {}).value || '').trim().slice(0, 600);
@@ -542,6 +578,7 @@
     if (rawLink && !link) { alert('Links must start with https:// so judges can open them.'); return; }
     const file = pendingFile[matchId] || null;
     if (!link && !file) { sfx('loginError'); alert('Add a link to your work or upload a file, so judges can see it.'); return; }
+    if (isSprint(m) && !link) { sfx('loginError'); alert('Add a link to your demo, so people can try it.'); return; }
     const c = m.contestants.find((x) => x.id === myId()); if (!c) return;
     const btn = document.getElementById('cs-submit'); if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
     let fileRef = null;
@@ -554,6 +591,7 @@
     }
     const dk = (drafts[matchId] || {}).kind; const fromNexus = !!(drafts[matchId] || {}).nexus && link === safeUrl((drafts[matchId] || {}).link);
     c.submission = { link, notes, file: fileRef, twistClaimed, kind: fromNexus ? (dk || '') : '', nexus: fromNexus, submittedAt: now(), secsLeft: Math.max(0, Math.round(((m.endsAt || now()) - now()) / 1000)) };
+    if (isSprint(m)) c.submission.board = SP.cleanBoard(boardOf(m, myEntry(m), true));
     delete pendingFile[matchId]; delete drafts[matchId];
     sfx('correct');
     if (m.playMode === 'solo') { finishMatch(m, c.id); return; }
@@ -591,17 +629,19 @@
           touch(m); moved = true;
           if (m.id === esportsState.activeMatch) { sfx('timeout'); ann('timeout', m, true); }
         }
-      } else if (m.status === 'compliance_review' && t - (m.reviewAt || t) > REVIEW_AUTO_MS) {
+      } else if (m.status === 'compliance_review' && t - (m.reviewAt || t) > autoMs(m)) {
         entriesOf(m).forEach((e) => { if (e.submission && !statusOf(e)) { e.owner.complianceStatus = passRate(m, e).rate >= 0.5 ? 'approved' : 'flagged'; e.owner.complianceAt = t; } });
         m.status = 'judging'; m.judgingAt = t; touch(m); moved = true;
       } else if (m.status === 'judging') {
         const voters = votersOf(m); const votes = m.votes || {};
         const allVoted = voters.length > 0 && voters.every((id) => votes[id]);
-        if (allVoted || t - (m.judgingAt || t) > REVIEW_AUTO_MS) { decide(m); moved = true; }
+        if (allVoted || t - (m.judgingAt || t) > autoMs(m)) { decide(m); moved = true; }
       }
     });
     if (moved || force) { push(); rerender(); }
   }
+  // demos take longer to open than pictures, so a sprint gets a minute per entry
+  const autoMs = (m) => isSprint(m) ? SP.phaseMs(entriesOf(m).filter((e) => e.submission).length, REVIEW_AUTO_MS) : REVIEW_AUTO_MS;
   function votersOf(m) {
     // everyone who can vote for at least one entry that is not their own
     const es = entriesOf(m).filter((e) => e.submission && statusOf(e) !== 'disqualified');
@@ -725,7 +765,10 @@
     if (state.screen !== 'esports' || rerenderQueued) return;
     // don't wipe what a player is typing; the clock still updates in place
     const a = document.activeElement;
-    if (a && (a.id === 'cs-link' || a.id === 'cs-notes' || a.id === 'esports-match-title')) { rerenderQueued = true; a.addEventListener('blur', () => { rerenderQueued = false; rerender(); }, { once: true }); return; }
+    if (a && (a.id === 'cs-link' || a.id === 'cs-notes' || a.id === 'esports-match-title' || a.hasAttribute('data-cs-box'))) {
+      // wait a moment after leaving the box: a click on a button, or the next box, must land first
+      rerenderQueued = true; a.addEventListener('blur', () => setTimeout(() => { rerenderQueued = false; rerender(); }, 250), { once: true }); return;
+    }
     render();
   }
 
@@ -775,7 +818,8 @@
 
     const mineRows = mine.slice(0, 3).map((m) => `<button type="button" class="cs-resume" onclick="csOpenMatch('${m.id}')" style="--acc:${esc(m.modeColor)}"><span aria-hidden="true">${esc(m.modeIcon)}</span> Back to <b>${esc(m.title)}</b> <span class="cs-chip">${esc({ open: 'Lobby', in_progress: 'Creating', compliance_review: 'Check', judging: 'Vote' }[m.status] || '')}</span></button>`).join('');
 
-    const cards = ESPORTS_MODES.filter((m) => isModeEnabled(m.id)).map((m) => {
+    const feature = ESPORTS_MODES.find((m) => isSprint({ modeId: m.id }) && isModeEnabled(m.id));
+    const cards = ESPORTS_MODES.filter((m) => m !== feature && isModeEnabled(m.id)).map((m) => {
       const st = s.by[m.id] || { entries: 0, wins: 0 };
       const r = rankFor(st);
       return `<button type="button" class="cs-disc" onclick="esportsSelectMode('${m.id}')" style="--acc:${esc(m.color)}">
@@ -823,6 +867,7 @@
           ${liveRows || '<div class="cs-empty">No open battles right now. Pick a discipline below and open one; it shows up here for everyone.</div>'}
         </section>
       </div>
+      ${feature ? sprintFeature(feature, s.by[feature.id], isHostUser(p)) : ''}
       <div class="cs-sec-head"><h3 class="cs-sec-title">Disciplines</h3><span class="cs-sec-note">Rank up in each by entering and winning</span></div>
       <div class="cs-discs">${cards}</div>
       ${recentRows ? `<div class="cs-sec-head"><h3 class="cs-sec-title">Your recent battles</h3></div><div class="cs-recents">${recentRows}</div>` : ''}
@@ -860,6 +905,7 @@
             <p class="cs-packcard-p">${esc(chal === 'continue' ? 'The story so far: ' + pk.soFar : pk.world)}</p>
             <div class="cs-packcard-thumbs">${packThumbs(pk, 6)}</div>
             <p class="cs-sum-note">${chal === 'remix' ? 'You get a style when the brief opens.' : 'The full brief opens when the clock starts.'} Build with the pack in Nexus Studio${pk.studio ? ' (' + esc({ sound: 'Sound', art: 'Art', video: 'Video', world: '3D & Games', design: 'Design' }[pk.studio] || pk.studio) + ')' : ''}.</p></div>` : ''}
+          ${isSprint({ modeId: mode.id }) ? sprintPlan(mins) : ''}
           ${play !== 'solo' ? `<label class="cs-field"><span>Room name (optional)</span><input id="esports-match-title" type="text" maxlength="40" value="${esc(drafts._title || '')}" oninput="csDraft('_title',null,this.value)" placeholder="${esc(mode.name)} Battle"></label>` : ''}
         </div>
         <aside class="cs-lobby-side">
@@ -894,7 +940,7 @@
       <div class="cs-sealed">
         <div class="cs-seal" aria-hidden="true">🔒</div>
         <div class="cs-sec-kick">${esc(m.title)}</div>
-        <h3 class="cs-sealed-h">Your brief is sealed</h3>
+        <h3 class="cs-sealed-h">${isSprint(m) ? 'The spinner is ready' : 'Your brief is sealed'}</h3>
         <p class="cs-sealed-p">${solo ? 'When you start, the brief opens and the ' + m.timeMins + '-minute clock begins. Halfway through, a plot twist drops for bonus XC.' : esc(hype('open', m)) + ' The brief opens for everyone at the same moment.'}</p>
         <div class="cs-tools-row"><span>Tools:</span> ${m.tools.map((t) => `<span class="cs-chip">${esc(t)}</span>`).join('')}</div>
         ${m.pack ? `<div class="cs-tools-row"><span>Challenge:</span> <span class="cs-chip">${esc(challengeOf(m.challenge).icon)} ${esc(challengeOf(m.challenge).name)}</span> <span class="cs-chip">🎒 ${esc(m.pack.name)}</span></div>` : ''}
@@ -932,7 +978,7 @@
     } else {
       const pkm = packOfMatch(m);
       entry = `<section class="cs-panel cs-entry" aria-labelledby="cs-entry-h"><h3 id="cs-entry-h" class="cs-panel-h">Your entry${m.playMode === 'coop' ? ' (one per squad)' : ''}</h3>
-        ${pkm ? `<div class="cs-nexus${dr.nexus ? ' got' : ''}">${dr.nexus ? `<div class="cs-nexus-got">✓ Your Nexus Studio export arrived.</div>${mediaHtml(dr.link, dr.kind, 'Your entry')}`
+        ${pkm || dr.nexus ? `<div class="cs-nexus${dr.nexus ? ' got' : ''}">${dr.nexus ? `<div class="cs-nexus-got">✓ Your Nexus Studio export arrived.</div>${mediaHtml(dr.link, dr.kind, 'Your entry')}`
           : `<button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="csOpenNexus('${m.id}')">Open in Nexus Studio</button><p class="cs-sum-note">The pack loads in Nexus Studio by itself. When you're done, export and pick <b>Submit to Showdown</b>; it lands here.</p>`}</div>` : ''}
         <label class="cs-field"><span>Link to your work</span><input id="cs-link" type="url" inputmode="url" value="${esc(dr.link || '')}" oninput="csDraft('${m.id}','link',this.value)" placeholder="https://…  (${esc(modeOf(m.modeId) ? modeOf(m.modeId).submissionLabel : 'Share link')})"></label>
         <div class="cs-file${f ? ' has' : ''}">
@@ -942,11 +988,12 @@
         </div>
         <label class="cs-field"><span>Notes for the judges (optional)</span><textarea id="cs-notes" maxlength="600" rows="3" oninput="csDraft('${m.id}','notes',this.value)" placeholder="What should people notice?">${esc(dr.notes || '')}</textarea></label>
         ${twistOpen ? `<label class="cs-twist-claim"><input type="checkbox" id="cs-twist-claim" ${dr.twist ? 'checked' : ''} onchange="csDraft('${m.id}','twist',this.checked)"> I met the plot twist</label>` : ''}
-        <div class="cs-submit-row"><span id="cs-submit-note" class="cs-sum-note" aria-live="polite">${g.done < g.total ? 'Tick off ' + (g.total - g.done) + ' more brief ' + (g.total - g.done === 1 ? 'rule' : 'rules') + ' to submit.' : 'All rules ticked. Ready when you are.'}</span>
-          <button type="button" id="cs-submit" class="cs-btn cs-btn-gold cs-btn-big" ${g.done < g.total ? 'disabled' : ''} onclick="esportsSubmit('${m.id}')">Submit entry</button></div>
+        <div class="cs-submit-row"><span id="cs-submit-note" class="cs-sum-note" aria-live="polite">${esc(submitNote(m))}</span>
+          <button type="button" id="cs-submit" class="cs-btn cs-btn-gold cs-btn-big" ${submitBlock(m) ? 'disabled' : ''} onclick="esportsSubmit('${m.id}')">Submit entry</button></div>
         <details class="cs-rec"><summary>Record your process (optional, stays on this device)</summary>${renderRecordingControls(m.id)}</details>
       </section>`;
     }
+    if (isSprint(m)) return sprintView(m, { e, entry, kit, checks: c, g, canSwap, twistOpen, half, isHost });
     return `<div class="cs-wrap cs-match" style="--acc:${esc(m.modeColor)}">
       ${topBar(m)}
       <p class="cs-hype">${esc(hype('live', m))}</p>
@@ -965,16 +1012,179 @@
           ${m.playMode !== 'solo' ? `<section class="cs-panel"><h3 class="cs-panel-h">${m.playMode === 'coop' ? 'Squads' : 'Creators'}</h3><div class="cs-people${m.playMode === 'coop' ? ' two' : ''}">${people(m)}</div></section>` : ''}
         </div>
         <div>${entry}
+          ${SP && e && !e.submission ? coachPanel(m, anyCoach, {}) : ''}
           ${(isHost || m.playMode === 'solo') ? `<button type="button" class="cs-btn cs-btn-red" onclick="if(confirm('${m.playMode === 'solo' ? 'End this practice now?' : 'Stop the clock for everyone and start checking?'}'))esportsEndSubmissions('${m.id}')">${m.playMode === 'solo' ? 'End practice' : 'Stop the clock'}</button>` : ''}
         </div>
       </div>
     </div>`;
   }
 
+  // ═══════════════════ PROTODEV SPRINT (a quick BrandBuilder) ═══════════════════
+  // The board is what a player writes on the way: who, problem, idea, brand.
+  // Alone it stays on this device until they submit. In co-op it is shared with the squad on the match.
+  let sprintLocal = {}; try { sprintLocal = JSON.parse(localStorage.getItem('pflx_cs_sprint') || '{}') || {}; } catch (e) { sprintLocal = {}; }
+  function saveSprintLocal() {
+    const keys = Object.keys(sprintLocal).sort((a, b) => (sprintLocal[b].at || 0) - (sprintLocal[a].at || 0));
+    keys.slice(20).forEach((k) => delete sprintLocal[k]);
+    try { localStorage.setItem('pflx_cs_sprint', JSON.stringify(sprintLocal)); } catch (e) {}
+  }
+  const sprintKey = (id) => id + ':' + myId();
+  const sprintMine = (id) => sprintLocal[sprintKey(id)] || (sprintLocal[sprintKey(id)] = { board: {}, step: 'discover', at: now() });
+  function setSprintStep(id, step) { const x = sprintMine(id); x.step = step; x.at = now(); saveSprintLocal(); }
+  function boardOf(m, e, live) {
+    if (!e) return {};
+    if (!live && e.submission && e.submission.board) return e.submission.board;
+    if (m.playMode === 'coop') { const src = (m.boards || {})[e.key] || {}, out = {}; Object.keys(src).forEach((k) => { out[k] = src[k].v; }); return out; }
+    return e.members.some((c) => c.id === myId()) ? sprintMine(m.id).board : {};
+  }
+  let boardPush = null;
+  window.csBoard = function (matchId, field, value) {
+    const m = esportsState.matches.find((x) => x.id === matchId); const e = m && myEntry(m); if (!e || m.status !== 'in_progress') return;
+    if (m.playMode === 'coop') {
+      m.boards = m.boards || {}; (m.boards[e.key] = m.boards[e.key] || {})[field] = { v: value, at: now() }; touch(m); mirrorLocal();
+      clearTimeout(boardPush); boardPush = setTimeout(push, 1200);
+    } else { const x = sprintMine(matchId); x.board[field] = value; x.at = now(); saveSprintLocal(); }
+    document.querySelectorAll('[data-cs-live="' + field + '"]').forEach((el) => { el.textContent = value.trim() || el.getAttribute('data-empty') || ''; });
+  };
+  window.csSprintStep = function (matchId, step) {
+    setSprintStep(matchId, step); sfx('click');
+    if (document.activeElement && document.activeElement.blur) document.activeElement.blur();
+    rerender();
+    setTimeout(() => { const h = document.getElementById('cs-sp-h'); if (h) { h.focus({ preventScroll: true }); h.scrollIntoView({ block: 'nearest' }); } }, 30);
+  };
+
+  function pitchCard(b, live) {
+    const t = (id, empty) => `<span${live ? ` data-cs-live="${id}" data-empty="${esc(empty)}"` : ''}>${esc(b[id] || (live ? empty : ''))}</span>`;
+    const row = (k, id, empty) => b[id] || live ? `<div class="cs-pitch-row"><dt>${k}</dt><dd>${t(id, empty)}</dd></div>` : '';
+    return `<div class="cs-pitch"><div class="cs-pitch-n">${t('name', 'No name yet')}</div>${b.slogan || live ? `<div class="cs-pitch-s">${t('slogan', 'Slogan')}</div>` : ''}
+      <dl>${row('For', 'who', '…')}${row('Problem', 'problem', '…')}${row('How we know', 'proof', '…')}${row('What if', 'whatif', '…')}</dl></div>`;
+  }
+  function spinChips(m) {
+    const t = SP.topicOf(m.spin), i = SP.interestOf(m.spin);
+    return `<div class="cs-spin-chips"><span class="cs-spin-chip"><span aria-hidden="true">${t.icon}</span> ${esc(t.name)} <small>SDG ${t.sdg}</small></span><span class="cs-spin-x" aria-hidden="true">×</span><span class="cs-spin-chip"><span aria-hidden="true">${i.icon}</span> ${esc(i.name)}</span></div>`;
+  }
+  function sprintFeature(mode, st, host) {
+    st = st || { entries: 0, wins: 0 }; const r = rankFor(st);
+    return `<section class="cs-feature" style="--acc:${esc(mode.color)}" aria-labelledby="cs-feature-h">
+      <img class="cs-feature-art" src="${SP.ART}" alt="ProtoDev" loading="lazy">
+      <div class="cs-feature-b"><div class="cs-sec-kick">New challenge · quick BrandBuilder</div>
+        <h3 id="cs-feature-h" class="cs-mode-name">${esc(mode.name)}</h3><p>${esc(mode.desc)}</p>
+        <div class="cs-tools-row">${SP.STEPS.map((s) => `<span class="cs-chip"><span aria-hidden="true">${s.icon}</span> ${esc(s.name)}</span>`).join('')}</div>
+        <div class="cs-feature-foot"><button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="esportsSelectMode('${mode.id}')">Enter the sprint</button>
+          <span class="cs-rank cs-rank-${r.rank.id}">${r.rank.name}</span><span class="cs-disc-rec">${st.entries} ${st.entries === 1 ? 'entry' : 'entries'} · ${st.wins} ${st.wins === 1 ? 'win' : 'wins'}</span>
+          ${host ? `<button type="button" class="cs-btn cs-btn-ghost" onclick="openModeSettings('${mode.id}')">Settings</button>` : ''}</div>
+      </div></section>`;
+  }
+  function sprintPlan(mins) {
+    const p = SP.plan(mins * 60000);
+    return `<h3 class="cs-step">How the sprint runs</h3><ol class="cs-plan">${SP.STEPS.map((s, i) => `<li><span class="cs-plan-ic" aria-hidden="true">${s.icon}</span><span><b>${esc(s.name)}</b>${esc(s.goal)}</span><span class="cs-chip">${p[i].mins} min</span></li>`).join('')}</ol>`;
+  }
+
+  // ProtoDev: questions on screen at every step; the AI chat (X-Bot's ProtoDev X-Gem) opens once the idea is the player's own
+  function coachPanel(m, step, b) {
+    const making = !isSprint(m) || step.id === 'build' || step.id === 'demo';
+    const canChat = making && (!isSprint(m) || SP.stepDone('ideate', b));
+    const c = coachState[m.id] || '', p = packState[m.id] || '';
+    return `<section class="cs-panel cs-coach" aria-labelledby="cs-coach-h"><div class="cs-coach-top"><img src="${SP.ICON}" alt=""><h3 id="cs-coach-h" class="cs-panel-h">ProtoDev asks</h3></div>
+      <ul>${step.asks.map((q) => `<li>${esc(q)}</li>`).join('')}</ul>
+      ${canChat ? `<button type="button" class="cs-btn" onclick="csAskProtoDev('${m.id}')">Ask ProtoDev</button>` : making ? '<p class="cs-sum-note">Finish Ideate to open the ProtoDev chat. Your idea comes first.</p>' : ''}
+      <p class="cs-sum-note" role="status">${c === 'open' ? 'ProtoDev is open in X-Bot. Read the message, then press send.' : c === 'out' ? "X-Bot isn't here right now. Use the questions above, or the challenge pack." : ''}</p>
+      ${canChat ? `<div class="cs-cpack"><h4 class="cs-rules-h">Challenge pack</h4><p class="cs-sum-note">Allowed to use another AI? Give it this pack. It has no names in it.</p>
+        <div class="cs-cpack-row"><button type="button" class="cs-btn cs-btn-ghost" onclick="csPack('${m.id}','file')">Download .md</button><button type="button" class="cs-btn cs-btn-ghost" onclick="csPack('${m.id}','copy')">Copy text</button></div>
+        <p class="cs-sum-note" role="status" id="cs-cpack-s">${esc(p)}</p></div>` : ''}</section>`;
+  }
+  const anyCoach = { id: 'any', asks: SP ? SP.ANY_STEPS.map((s) => s.asks[0]) : [] };
+  const packState = {};
+  function copyText(t) { // the old way too: some embedded browsers block the clipboard API
+    const old = () => { const a = document.createElement('textarea'); a.value = t; a.setAttribute('readonly', ''); a.style.cssText = 'position:fixed;top:0;opacity:0'; document.body.appendChild(a); a.select(); let ok = false; try { ok = document.execCommand('copy'); } catch (e) {} a.remove(); return ok; };
+    return navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(t).then(() => true, old) : Promise.resolve(old());
+  }
+  window.csPack = function (matchId, how) {
+    const m = esportsState.matches.find((x) => x.id === matchId); if (!m) return; sfx('click');
+    const text = SP.matchPack(m, m.twist && (m.endsAt || 0) - now() <= m.timeMins * 30000);
+    const say = (t) => { packState[matchId] = t; const el = document.getElementById('cs-cpack-s'); if (el) el.textContent = t; };
+    if (how === 'copy') { copyText(text).then((ok) => say(ok ? 'Copied. Paste it into your AI chat.' : "Copy didn't work. Try the download.")); return; }
+    const url = URL.createObjectURL(new Blob([text], { type: 'text/markdown' })), a = document.createElement('a');
+    a.href = url; a.download = SP.packName(m); document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 5000);
+    say('Downloaded. Add the file to your AI chat. If it will not take it, use Copy text.');
+  };
+  const coachState = {}; let coachWait = null;
+  window.csAskProtoDev = function (matchId) {
+    const m = esportsState.matches.find((x) => x.id === matchId); if (!m) return; sfx('click');
+    const fail = () => { coachWait = null; coachState[matchId] = 'out'; rerender(); };
+    if (window.parent === window) { fail(); return; }
+    if (coachWait) clearTimeout(coachWait.t);
+    coachWait = { matchId, t: setTimeout(fail, 4000) };
+    try { window.parent.postMessage(JSON.stringify({ type: 'pflx_open_xgem', gem: SP.GEM_ID, draft: SP.coachDraft(m, boardOf(m, myEntry(m)), (m.endsAt || 0) - now()) }), '*'); } catch (e) { clearTimeout(coachWait.t); fail(); }
+  };
+  window.addEventListener('message', (ev) => {
+    if (!coachWait || ev.source !== window.parent) return;
+    let d = ev.data; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { return; } }
+    if (!d || d.type !== 'pflx_open_xgem_result') return;
+    clearTimeout(coachWait.t); coachState[coachWait.matchId] = d.ok ? 'open' : 'out'; coachWait = null; rerender();
+  });
+
+  function sprintView(m, o) {
+    const total = m.timeMins * 60000, left = Math.max(0, (m.endsAt || now()) - now());
+    const b = boardOf(m, o.e), plan = SP.plan(total), paceId = SP.stepAt(total, left);
+    const playing = o.e && !o.e.submission;
+    const stepId = playing ? sprintMine(m.id).step : paceId;
+    const step = SP.STEPS.find((s) => s.id === stepId) || SP.STEPS[0], i = SP.STEPS.indexOf(step), next = SP.STEPS[i + 1];
+    if (now() - (m.startedAt || 0) < 8000 && !reelShown[m.id]) { reelShown[m.id] = 1; setTimeout(() => showReel(m), 0); }
+    const tabs = SP.STEPS.map((s, n) => `<li><button type="button" class="cs-sp-tab${s === step ? ' on' : ''}${SP.stepDone(s.id, b) ? ' done' : ''}" ${s === step ? 'aria-current="step"' : ''} onclick="csSprintStep('${m.id}','${s.id}')">
+        <span class="cs-sp-ic" aria-hidden="true">${SP.stepDone(s.id, b) ? '✓' : s.icon}</span><span class="cs-sp-n">${esc(s.name)}</span><span class="cs-sp-t">${s.id === paceId ? '<b>Clock is here</b>' : 'until ' + fmtClock(plan[n].to)}</span></button></li>`).join('');
+    const boxes = step.fields.map((f) => `<label class="cs-field"><span>${esc(f.label)}</span><input type="text" id="cs-b-${f.id}" data-cs-box maxlength="${SP.maxOf(f)}" autocomplete="off" value="${esc(b[f.id] || '')}" placeholder="${esc(f.ph)}" oninput="csBoard('${m.id}','${f.id}',this.value)"></label>`).join('');
+    const build = step.id === 'build' ? `<div class="cs-nexus"><button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="csOpenNexus('${m.id}')">Open in Nexus Studio</button>
+        <p class="cs-sum-note">When it works, export and pick <b>Submit to Showdown</b>. It lands in Demo.</p></div>
+        <p class="cs-sum-note">Using another tool? Build there, then paste the link in Demo.</p>` : '';
+    const rules = step.id === 'demo' ? `<div class="cs-rules-h">Sprint rules · tick each one (<span id="cs-rule-count">${o.g.done}/${o.g.total}</span>)</div>
+        <div class="cs-rules">${o.kit.map((it, n) => `<button type="button" class="cs-rule${o.checks[n] ? ' done' : ''}" data-cs-check="${n}" aria-pressed="${o.checks[n] ? 'true' : 'false'}" onclick="csToggleCheck('${m.id}',${n})"><span class="cs-rule-box" aria-hidden="true"></span><span><b>${esc(it.label)}</b>${esc(it.value)}</span></button>`).join('')}</div>` : '';
+    const twist = !m.twist ? '' : o.twistOpen ? `<div class="cs-twist open" role="status"><div class="cs-twist-k">⚡ Plot twist · bonus XC</div><div class="cs-twist-t">${esc(m.twist)}</div></div>`
+      : `<div class="cs-twist"><div class="cs-twist-k">🔒 Plot twist</div><div class="cs-twist-t">Drops at ${fmtClock(o.half)} on the clock. Meet it for bonus XC.</div></div>`;
+    const main = !playing ? o.entry : `<section class="cs-panel cs-sp-main" aria-labelledby="cs-sp-h">
+        <div class="cs-sec-kick">Step ${i + 1} of ${SP.STEPS.length} · ${esc(step.name)}</div><h3 id="cs-sp-h" tabindex="-1" class="cs-sp-goal">${esc(step.goal)}</h3><p class="cs-sum-note">${esc(step.tip)}</p>
+        ${boxes}${build}${rules}
+        ${next ? `<div class="cs-submit-row"><button type="button" class="cs-btn cs-btn-big" onclick="csSprintStep('${m.id}','${next.id}')">Next: ${esc(next.name)}</button></div>` : ''}</section>${step.id === 'demo' ? o.entry : ''}`;
+    return `<div class="cs-wrap cs-match" style="--acc:${esc(m.modeColor)}">
+      ${topBar(m)}
+      <section class="cs-brief" aria-labelledby="cs-brief-h"><div class="cs-sec-kick">The brief${o.canSwap ? ` · <button type="button" class="cs-linkbtn" onclick="csSwapBrief('${m.id}')">Spin again (once)</button>` : ''}</div>
+        ${spinChips(m)}<h3 id="cs-brief-h" class="cs-brief-prompt">${esc(m.prompt)}</h3>${twist}</section>
+      ${playing ? `<ol class="cs-sp-tabs" aria-label="Sprint steps">${tabs}</ol>` : ''}
+      <div class="cs-match-grid"><div>${main}</div>
+        <div>${playing ? coachPanel(m, step, b) : ''}
+          ${playing ? `<section class="cs-panel"><h3 class="cs-panel-h">Your pitch${m.playMode === 'coop' ? ' (shared with your squad)' : ''}</h3>${pitchCard(b, true)}</section>` : ''}
+          ${m.playMode !== 'solo' ? `<section class="cs-panel"><h3 class="cs-panel-h">${m.playMode === 'coop' ? 'Squads' : 'Creators'}</h3><div class="cs-people${m.playMode === 'coop' ? ' two' : ''}">${people(m)}</div></section>` : ''}
+          ${(o.isHost || m.playMode === 'solo') ? `<button type="button" class="cs-btn cs-btn-red" onclick="if(confirm('${m.playMode === 'solo' ? 'End this practice now?' : 'Stop the clock for everyone and start checking?'}'))esportsEndSubmissions('${m.id}')">${m.playMode === 'solo' ? 'End practice' : 'Stop the clock'}</button>` : ''}
+        </div></div>
+    </div>`;
+  }
+  function sprintTick(m, left, f) { // a soft cue when the clock moves on to the next step
+    const id = SP.stepAt(m.timeMins * 60000, left);
+    if (!f.pace) { f.pace = id; return; }
+    if (f.pace !== id) { f.pace = id; sfx('timerTick'); rerender(); }
+  }
+
+  // the spinner: both reels land on the match's own brief, so every device shows the same one
+  const reelShown = {};
+  function showReel(m) {
+    const old = document.getElementById('cs-reel'); if (old) old.remove();
+    const t = SP.topicOf(m.spin), i = SP.interestOf(m.spin), calm = reducedMotion();
+    const strip = (list, hit) => { const a = []; for (let n = 0; n < 16; n++) a.push(list[(n * 7 + 3) % list.length]); a.push(hit); return a.map((x) => `<div>${x.icon} ${esc(x.name)}</div>`).join(''); };
+    const el = document.createElement('div'); el.id = 'cs-reel'; el.setAttribute('role', 'dialog'); el.setAttribute('aria-label', 'Your brief: ' + t.name + ' and ' + i.name);
+    el.innerHTML = `<div class="cs-reel-box"><div class="cs-sec-kick">Build for</div><div class="cs-reels"><div class="cs-reel"><div class="cs-reel-in${calm ? ' calm' : ''}">${strip(SP.TOPICS, t)}</div></div><span class="cs-spin-x" aria-hidden="true">×</span><div class="cs-reel"><div class="cs-reel-in two${calm ? ' calm' : ''}">${strip(SP.INTERESTS, i)}</div></div></div>
+      <button type="button" class="cs-btn cs-btn-gold cs-btn-big">Start with Discover</button></div>`;
+    document.body.appendChild(el);
+    const shut = () => { clearTimeout(tm); el.remove(); };
+    const btn = el.querySelector('button'); btn.onclick = () => { sfx('click'); shut(); }; btn.focus({ preventScroll: true });
+    el.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') shut(); else if (ev.key === 'Tab') { ev.preventDefault(); btn.focus(); } });
+    if (!calm) setTimeout(() => { if (el.isConnected) sfx('keyCollect'); }, 2900);
+    const tm = setTimeout(shut, 8000); // never leave anyone stuck behind it while the clock runs
+  }
+
   function entryPreview(e, big) {
     const s = e.submission || {};
     const src = s.file && s.file.isImage ? fileSrc(s.file) : '';
-    return `${s.file && s.file.isImage ? (src ? `<img class="cs-shot${big ? '' : ' sm'}" src="${esc(src)}" alt="Entry from ${esc(e.label)}">` : '<div class="cs-shot-ph">Loading image…</div>') : ''}
+    return `${s.board ? pitchCard(s.board) : ''}${s.file && s.file.isImage ? (src ? `<img class="cs-shot${big ? '' : ' sm'}" src="${esc(src)}" alt="Entry from ${esc(e.label)}">` : '<div class="cs-shot-ph">Loading image…</div>') : ''}
       ${s.file && !s.file.isImage ? `<div class="cs-filechip">📄 ${esc(s.file.name)}${fileSrc(s.file) ? ` · <a href="${esc(fileSrc(s.file))}" download="${esc(s.file.name)}">Download</a>` : ''}</div>` : ''}
       ${s.link ? mediaHtml(s.link, s.kind, 'Entry from ' + e.label) : ''}
       ${s.link ? `<a class="cs-link" href="${esc(s.link)}" target="_blank" rel="noopener">Open ${mediaKind(s.link, s.kind) ? 'full size' : 'link'} ↗</a>` : ''}
@@ -1015,7 +1225,7 @@
     const isHost = m.hostId === myId();
     const kit = (m.materialKit && m.materialKit.items) || [];
     const es = entriesOf(m).filter((e) => e.submission);
-    const autoIn = Math.max(0, REVIEW_AUTO_MS - (now() - (m.reviewAt || now())));
+    const autoIn = Math.max(0, autoMs(m) - (now() - (m.reviewAt || now())));
     const cards = es.map((e) => {
       const own = e.members.some((c) => c.id === myId());
       const pr = passRate(m, e); const mine = (pr.per[myId()] || { verdicts: {} });
@@ -1049,7 +1259,7 @@
     const allSeen = voteable.every((e) => seen.has(e.key));
     const myVote = (m.votes || {})[myId()];
     const voters = votersOf(m); const cast = voters.filter((id) => (m.votes || {})[id]).length;
-    const autoIn = Math.max(0, REVIEW_AUTO_MS - (now() - (m.judgingAt || now())));
+    const autoIn = Math.max(0, autoMs(m) - (now() - (m.judgingAt || now())));
     const inMatch = m.contestants.some((c) => c.id === myId());
     const cards = es.map((e) => {
       const own = e.members.some((c) => c.id === myId()); const dq = statusOf(e) === 'disqualified';
@@ -1063,7 +1273,7 @@
     }).join('');
     return `<div class="cs-wrap cs-match" style="--acc:${esc(m.modeColor)}">
       ${topBar(m)}
-      <div class="cs-phase-h"><h2>Vote</h2><p>${esc(hype('judging', m))}</p>
+      <div class="cs-phase-h"><h2>Vote</h2><p>${esc(isSprint(m) ? 'Try every demo. Who solved a real problem best?' : hype('judging', m))}</p>
         <p class="cs-sum-note" aria-live="polite">${inMatch ? (allSeen ? (myVote ? 'Vote in. You can change it until voting closes.' : 'You\u2019ve seen every entry. Pick your favourite.') : 'Open every entry to unlock voting (' + voteable.filter((e) => seen.has(e.key)).length + '/' + voteable.length + ').') : 'You\u2019re watching.'} ${cast}/${voters.length} votes in · closes by itself in <span id="cs-auto">${fmtClock(autoIn)}</span>.</p></div>
       <div class="cs-cards">${cards}</div>
       ${isHost ? `<div class="cs-bottom"><button type="button" class="cs-btn cs-btn-gold cs-btn-big" onclick="esportsFinalizeMatch('${m.id}')">Close voting and crown the winner</button></div>` : ''}
@@ -1139,6 +1349,7 @@
         const f = fired[m.id] = fired[m.id] || {};
         const half = m.timeMins * 30000;
         if (m.twist && left <= half && !f.twist && now() - (m.startedAt || 0) > 1500) { f.twist = 1; sfx('sabotageAlert'); rerender(); }
+        if (isSprint(m)) sprintTick(m, left, f);
         if (left <= 30000 && left > 25000 && m.timeMins >= 1 && !f.hurry) { f.hurry = 1; ann('hurry', m); }
         const sec = Math.ceil(left / 1000);
         if (sec >= 1 && sec <= 5 && !f['c' + sec]) { f['c' + sec] = 1; try { ANN.count(sec, { voice: m.announcer || undefined }); } catch (e) {} }
@@ -1146,8 +1357,8 @@
         if (left <= 0) autoAdvance();
       } else if (m.status === 'compliance_review' || m.status === 'judging') {
         const base = m.status === 'judging' ? m.judgingAt : m.reviewAt;
-        const a = document.getElementById('cs-auto'); if (a) a.textContent = fmtClock(REVIEW_AUTO_MS - (now() - (base || now())));
-        if (now() - (base || now()) > REVIEW_AUTO_MS) autoAdvance();
+        const a = document.getElementById('cs-auto'); if (a) a.textContent = fmtClock(autoMs(m) - (now() - (base || now())));
+        if (now() - (base || now()) > autoMs(m)) autoAdvance();
       }
     }
   }, 500);
@@ -1407,6 +1618,53 @@
 .cs-nexus-got{font:700 14px 'Inter',sans-serif;color:#39ff88;margin-bottom:8px}
 .cs-media{display:block;width:100%;max-height:340px;object-fit:contain;border-radius:10px;background:#000;margin:8px 0}
 .cs-media-a{display:block;width:100%;margin:8px 0}
+.cs-feature{display:grid;grid-template-columns:220px 1fr;background:rgba(10,14,23,.86);border:1px solid color-mix(in srgb,var(--acc) 55%,transparent);border-radius:16px;overflow:hidden;margin-bottom:26px}
+.cs-feature-art{width:100%;height:100%;min-height:220px;object-fit:cover;object-position:50% 15%;display:block}
+.cs-feature-b{padding:20px 24px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.cs-feature-b p{margin:0;color:#c3ccdb;font-size:14px}
+.cs-feature-foot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:6px}
+.cs-plan{list-style:none;margin:0 0 20px;padding:0;display:grid;gap:8px}
+.cs-plan li{display:flex;align-items:center;gap:12px;padding:10px 14px;border:1px solid rgba(255,255,255,.1);border-radius:12px;background:rgba(10,14,23,.86);font-size:14px;color:#c3ccdb}
+.cs-plan li>span:nth-child(2){flex:1}
+.cs-plan b{display:block;color:#fff}
+.cs-plan-ic{font-size:22px}
+.cs-spin-chips{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:10px 0 4px}
+.cs-spin-chip{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:12px;border:1px solid var(--acc);background:color-mix(in srgb,var(--acc) 14%,transparent);color:#fff;font:700 16px 'Orbitron',monospace}
+.cs-spin-chip small{font:600 12px 'Inter',system-ui,sans-serif;color:#cfd8e3}
+.cs-spin-x{color:#cfd8e3;font:700 20px 'Inter',system-ui,sans-serif}
+.cs-sp-tabs{list-style:none;margin:0 0 16px;padding:0;display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+.cs-sp-tab{width:100%;height:100%;display:grid;grid-template-columns:auto 1fr;column-gap:10px;align-items:center;text-align:left;padding:10px 12px;min-height:56px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:rgba(10,14,23,.86);color:#dfe6ee;cursor:pointer;font:500 12px 'Inter',system-ui,sans-serif}
+.cs-sp-tab:hover,.cs-sp-tab:focus-visible{border-color:var(--acc)}
+.cs-sp-tab.on{border-color:var(--acc);box-shadow:0 0 0 1px var(--acc) inset}
+.cs-sp-ic{grid-row:1/3;font-size:20px}
+.cs-sp-tab.done .cs-sp-ic{color:#00e676;font-weight:900}
+.cs-sp-n{font:700 13px 'Orbitron',monospace;text-transform:uppercase}
+.cs-sp-t{color:#97a1b5}.cs-sp-t b{color:#ffcf5a}
+.cs-sp-goal{font:700 22px/1.35 'Inter',system-ui,sans-serif;color:#fff;margin:8px 0 0;outline:none}
+.cs-coach-top{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.cs-coach-top img{width:48px;height:48px;border-radius:12px}
+.cs-coach-top .cs-panel-h{margin:0}
+.cs-coach ul{margin:0 0 12px;padding-left:20px;color:#dfe6ee;font-size:14px;line-height:1.5}
+.cs-coach li{margin-bottom:6px}
+.cs-cpack{border-top:1px solid rgba(255,255,255,.1);margin-top:12px;padding-top:12px}
+.cs-cpack-row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+.cs-pitch{border:1px solid color-mix(in srgb,var(--acc) 40%,transparent);border-radius:12px;padding:14px 16px;background:color-mix(in srgb,var(--acc) 7%,transparent);margin-bottom:10px;overflow-wrap:anywhere}
+.cs-pitch-n{font:800 18px 'Orbitron',monospace;color:#fff}
+.cs-pitch-s{color:#ffcf8a;font-size:14px;margin-top:2px}
+.cs-pitch dl{margin:10px 0 0}
+.cs-pitch-row{margin-top:8px}
+.cs-pitch dt{font-size:12px;color:#97a1b5}
+.cs-pitch dd{margin:0;color:#dfe6ee;font-size:14px;line-height:1.45}
+#cs-reel{position:fixed;inset:0;z-index:2147480001;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(3,5,10,.9)}
+.cs-reel-box{text-align:center;display:flex;flex-direction:column;align-items:center;gap:22px;width:100%}
+.cs-reels{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
+.cs-reel{width:min(340px,86vw);height:84px;overflow:hidden;border:2px solid #4c8dff;border-radius:16px;background:#0a0f24}
+.cs-reel-in{transform:translateY(-1280px);animation:csReel 2.2s cubic-bezier(.12,.7,.1,1)}
+.cs-reel-in.two{animation-duration:2.9s}.cs-reel-in.calm{animation:none}
+.cs-reel-in div{height:80px;display:flex;align-items:center;justify-content:center;gap:10px;font:800 24px 'Orbitron',monospace;color:#fff}
+@keyframes csReel{from{transform:translateY(0)}}
+@media (max-width:900px){.cs-feature{grid-template-columns:130px 1fr}.cs-sp-tabs{display:flex;overflow-x:auto;padding-bottom:6px}.cs-sp-tabs li{flex:0 0 150px}}
+@media (max-width:640px){.cs-feature{grid-template-columns:1fr}.cs-feature-art{height:180px;min-height:0}.cs-feature-b{padding:18px}.cs-reel-in div{font-size:20px}}
 @media (max-width:640px){.cs-wrap{padding:12px 12px 120px}.cs-hero{padding:22px 18px;background-position:70% center}.cs-segs{grid-template-columns:1fr}.cs-stat{min-width:0;flex:1 1 40%}.cs-people.two{grid-template-columns:1fr}.cs-cards{grid-template-columns:1fr}.cs-brief-prompt{font-size:19px}.cs-clock-val{font-size:24px}.cs-pod{width:30%}.cs-submit-row .cs-btn{width:100%}#cs-countdown .csc-num,#cs-countdown .csc-go{font-size:100px}}
 `;
     document.head.appendChild(st);
