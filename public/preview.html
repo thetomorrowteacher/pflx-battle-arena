@@ -2735,7 +2735,7 @@ exoEconBoot();
 
 // ── Top-level game categories ──
 const CATEGORIES = [
-  { id:"esports", name:"Creator Showdown", desc:"Timed design competitions across 9 disciplines. Solo practice, ranked multiplayer, or co-op team battles.", icon:"🏟️", tag:"beta", tagLabel:"New", art:"games/covers/creator-showdown.png" },
+  { id:"esports", name:"Creator Showdown", desc:"Timed design competitions across 8 disciplines. Solo practice, ranked multiplayer, or co-op team battles.", icon:"🏟️", tag:"beta", tagLabel:"New", art:"games/covers/creator-showdown.png" },
   { id:"side_quests", name:"Side Quests", desc:"17 game modes, host sessions, co-op rooms and player-made games. Earn XC at your own pace.", icon:"🗡️", tag:"beta", tagLabel:"Beta", art:"Cipher.png" },
   { id:"live_play", name:"Live Play", desc:"One-shot live events. The host launches a game mode and the whole cohort drops in together — by invite code or open join.", icon:"🔴", tag:"beta", tagLabel:"LIVE", art:"games/covers/nexus-legends.png" },
 ];
@@ -10910,7 +10910,7 @@ document.addEventListener('click', (e) => {
 
 // ═══════════════════════════════════════════════════════════════════════════
 // ESPORTS DESIGN CHALLENGE PLATFORM
-// 9 game modes × 3 difficulty tiers × 3 play modes (Solo/Multi/Co-op)
+// 8 game modes × 3 difficulty tiers × 3 play modes (Solo/Multi/Co-op)
 // ═══════════════════════════════════════════════════════════════════════════
 
 const ESPORTS_MODES = [
@@ -11073,18 +11073,6 @@ const ESPORTS_MODES = [
       'Design a public bench that also charges devices via solar',
       'Create a concept for a kids toy that teaches engineering principles',
     ]
-  },
-  {
-    // The brief, steps and rules come from /creator-sprint.js
-    id: 'proto_sprint', name: 'ProtoDev Sprint', icon: '🛠️', pathway: 'All Core Pathways',
-    color: '#4c8dff', desc: 'Spin a brief, find a real problem, and build a demo that works.', feature: true, daily: false,
-    tiers: [
-      { diff: 'cadet', tools: ['Nexus Studio','Scratch','Canva'], timeMins: 60, xcMult: 1 },
-      { diff: 'officer', tools: ['Nexus Studio','CodeHS','Figma'], timeMins: 45, xcMult: 1.5 },
-      { diff: 'commander', tools: ['Nexus Studio','Figma','Your own code'], timeMins: 30, xcMult: 2 },
-    ],
-    submissionType: 'demo_link', submissionLabel: 'Link to your working demo',
-    prompts: ['Help people who love volleyball to learn faster. Build a demo that works.']
   },
 ];
 
@@ -11981,7 +11969,7 @@ function renderEsportsScreen() { return '<div style="padding:40px;text-align:cen
 // Init
 render();
 </script>
-<script src="/creator-sprint.js"></script>
+<script src="/creator-protodev.js"></script>
 <script src="/creator-showdown.js"></script>
 
 <!-- ═══════════════════════════════════════════════════════════════════
